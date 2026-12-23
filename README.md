@@ -96,5 +96,5 @@ Tests: `pytest`.
 | `deploy/cloudrun/` | Cloud Run job definition |
 | `docs/` | Methodology and orchestration |
 
-The ranking is [`dashboard/index.html`](dashboard/index.html). The top bar also opens Sounds and Methodology. [`dashboard/engagement_index.csv`](dashboard/engagement_index.csv) is the same mart filtered to the published scheme. Artist photos for the site live in `dashboard/stickers/artists/`.
+The ranking is [`dashboard/index.html`](dashboard/index.html). The top bar also opens Sounds and Methodology. [`dashboard/engagement_index.csv`](dashboard/engagement_index.csv) is the same mart filtered to the published scheme.
 
