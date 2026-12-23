@@ -1,6 +1,6 @@
 # Pop Off
 
-Pop Off scores 35 pop artists against each other on a 0–100 scale. The published site is a frozen snapshot: [mahi-pop-off.web.app](https://mahi-pop-off.web.app), dated 20 December 2026. The daily Cloud Scheduler job is paused, and the Mac 11pm job is not loaded.
+Pop Off scores 35 pop artists against each other on a 0–100 scale. The published site is a frozen snapshot: [mahi-pop-off.web.app](https://mahi-pop-off.web.app), dated 20 December 2026. The daily Cloud Scheduler job is paused.
 
 The tracked artists are in [`config/artists.yml`](config/artists.yml). The weights are in [`config/weights.yml`](config/weights.yml). How the score is built is in [docs/methodology.md](docs/methodology.md) and on the site's Methodology page.
 
@@ -19,7 +19,7 @@ The ranking shows raw values. The score uses percentile ranks of those values am
 
 A metric is scored only when every tracked artist has it. If a component cannot be scored, it drops for everyone and the remaining weights are rescaled to 100%. Missing values are not filled in. TikTok is the conditional input: on a collected day, an artist with no eligible single scores as no videos; one unread sound page drops TikTok for the whole set.
 
-Seven- and 28-day growth can join streaming reach when every artist has that exact lag. Likes are stored and shown. They are not scored. YouTube daily average views are stored, and they join social heat only when every tracked artist has them. Twelve artists have no Kworb YouTube page, so YouTube is out of the current score. Spotify is a same-run lookup for the current single. The API payload is discarded after matching. Follower counts are not fetched or stored.
+Seven- and 28-day growth can join streaming reach when every artist has that exact lag. Likes are stored and shown. They are not scored. Spotify is a same-run lookup for the current single. Follower counts are not fetched or stored.
 
 Monthly listeners come from Kworb's public listeners table, matched by Spotify artist ID. Past listener days come from Internet Archive captures of that same table.
 
@@ -31,9 +31,8 @@ Monthly listeners come from Kworb's public listeners table, matched by Spotify a
 4. Python writes Rankings and Sounds from the mart.
 5. Firebase Hosting serves the static site.
 
-The Cloud Run job and the Mac launchd job are both off. A manual `run` still updates BigQuery. It does not publish the website. After a warehouse update, rebuild the pages locally and deploy Hosting if you want the live site to change.
 
-Scheduling, the Cloud Run job, and the warehouse path are in [docs/orchestration.md](docs/orchestration.md). That note still describes how the jobs were set up. It does not mean they are running now.
+Scheduling, the Cloud Run job, and the warehouse path are in [docs/orchestration.md](docs/orchestration.md). This describes how the jobs were set up. 
 
 ## Setup
 
@@ -99,4 +98,3 @@ Tests: `pytest`.
 
 The ranking is [`dashboard/index.html`](dashboard/index.html). The top bar also opens Sounds and Methodology. [`dashboard/engagement_index.csv`](dashboard/engagement_index.csv) is the same mart filtered to the published scheme. Artist photos for the site live in `dashboard/stickers/artists/`.
 
-Raw HTML stays in `data/`, which is gitignored. The warehouse tables live in BigQuery. The site publishes aggregates, not a catalogue dump.
