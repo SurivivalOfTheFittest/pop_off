@@ -11,7 +11,7 @@ from pop_off_queens.config import Config
 from pop_off_queens.dashboard import render_pages, render_static_pages
 
 DAILY_PAGES = ("index.html", "sounds.html")
-STATIC_PAGES = ("methodology.html", "about.html")
+STATIC_PAGES = ("methodology.html",)
 from pop_off_queens.lead_lag import lead_lag_report
 from pop_off_queens.score import momentum_alignment
 from pop_off_queens.warehouse import MART_COLUMNS, connect, listener_series, query_dicts, table_exists
@@ -65,7 +65,7 @@ def publish(config: Config, scored: list[dict]) -> Path:
 
 
 def publish_static(config: Config) -> list[Path]:
-    """Rewrite Methodology and About. Daily runs leave these pages alone."""
+    """Rewrite Methodology. Daily runs leave this page alone."""
     out_dir = config.root / "dashboard"
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []

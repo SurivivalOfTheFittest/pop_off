@@ -6,7 +6,7 @@ The daily command is:
 python -m pop_off_queens run
 ```
 
-That fetches Kworb, reloads the snapshot date, rebuilds the mart, and rewrites `dashboard/index.html` and `dashboard/sounds.html`. Methodology and About are static. Add `--refresh` to ignore today's HTTP cache. Add `--no-wayback` to skip archived listener captures. Add `--skip-dbt` to keep the Python mart and not run the dbt mirror.
+That fetches Kworb, reloads the snapshot date, rebuilds the mart, and rewrites `dashboard/index.html` and `dashboard/sounds.html`. Methodology is static. Add `--refresh` to ignore today's HTTP cache. Add `--no-wayback` to skip archived listener captures. Add `--skip-dbt` to keep the Python mart and not run the dbt mirror.
 
 The installed schedule is 23:00 local time, every day. On this Mac that is launchd, loaded by:
 
@@ -56,7 +56,7 @@ gcloud run jobs replace deploy/cloudrun/job.yaml --region us-central1 --project 
 
 ## Dashboard
 
-`dashboard/index.html` is the ranking. The same top bar opens `sounds.html`, `methodology.html`, and `about.html`. Daily `run` and `report` rewrite Rankings and Sounds only. Methodology and About stay unchanged unless `python -m pop_off_queens static` is run on purpose. Shared images and crop settings are left in place. Each daily page is aggregates: the index, the component scores, the sound counts, and the listener series. It is not a raw dump. The published site is Firebase Hosting at `https://mahi-pop-off.web.app`.
+`dashboard/index.html` is the ranking. The same top bar opens `sounds.html` and `methodology.html`. Daily `run` and `report` rewrite Rankings and Sounds only. Methodology stays unchanged unless `python -m pop_off_queens static` is run on purpose. Shared images and crop settings are left in place. Each daily page is aggregates: the index, the component scores, the sound counts, and the listener series. It is not a raw dump. The published site is Firebase Hosting at `https://mahi-pop-off.web.app`.
 
 `dashboard/engagement_index.csv` is the same mart filtered to the primary scheme, which is the file you would drop into Power BI. In Looker Studio, connect the BigQuery mart `fct_engagement_index` and filter `scheme = 'primary'`.
 

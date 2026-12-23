@@ -66,7 +66,7 @@ python -m pop_off_queens static
 
 `report` rebuilds the score and those two pages from the warehouse without fetching again.
 
-`static` rewrites Methodology and About. Daily runs leave those pages, and the shared images, unchanged.
+`static` rewrites Methodology. Daily runs leave that page, and the shared images, unchanged.
 
 `--refresh` ignores today's HTTP cache. `--no-wayback` skips archived listener captures. `--skip-dbt` keeps the Python mart and does not run the dbt check. The default run fails if the Python score and the dbt mart disagree.
 
@@ -92,11 +92,11 @@ Tests: `pytest`.
 | --- | --- |
 | `src/pop_off_queens/` | Fetch, parse, score, and page generation |
 | `dbt/` | Independent SQL mart and data-quality tests |
-| `dashboard/` | Published Rankings, Sounds, Methodology, and About |
+| `dashboard/` | Published Rankings, Sounds, and Methodology |
 | `config/` | Artists, weights, TikTok profiles, and TikTok sounds |
 | `deploy/cloudrun/` | Cloud Run job definition |
 | `docs/` | Methodology and orchestration |
 
-The ranking is [`dashboard/index.html`](dashboard/index.html). The top bar also opens Sounds, Methodology, and About. [`dashboard/engagement_index.csv`](dashboard/engagement_index.csv) is the same mart filtered to the published scheme. Artist photos for the site live in `dashboard/stickers/artists/`.
+The ranking is [`dashboard/index.html`](dashboard/index.html). The top bar also opens Sounds and Methodology. [`dashboard/engagement_index.csv`](dashboard/engagement_index.csv) is the same mart filtered to the published scheme. Artist photos for the site live in `dashboard/stickers/artists/`.
 
 Raw HTML stays in `data/`, which is gitignored. The warehouse tables live in BigQuery. The site publishes aggregates, not a catalogue dump.

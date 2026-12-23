@@ -35,4 +35,4 @@ Python writes the score. dbt rebuilds the same mart independently. A full score 
 
 ## Publishing
 
-Daily `run` and `report` rewrite Rankings and Sounds. Methodology and About stay unchanged unless `python -m pop_off_queens static` is run on purpose. Shared images, fonts, and crop settings are left in place.
+Daily `run` and `report` rewrite Rankings and Sounds. Methodology stays unchanged unless `python -m pop_off_queens static` is run on purpose. Shared images, fonts, and crop settings are left in place.

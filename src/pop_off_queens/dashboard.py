@@ -78,7 +78,6 @@ def _nav(current: str) -> str:
         ("ranking", "index.html", "Rankings"),
         ("sounds", "sounds.html", "Sounds"),
         ("methodology", "methodology.html", "Methodology"),
-        ("about", "about.html", "About"),
     ):
         mark = ' aria-current="page"' if key == current else ""
         links.append(f'<a href="{href}"{mark}>{label}</a>')
@@ -371,43 +370,39 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     border: 1px solid var(--line);
     border-radius: 12px;
   }}
-  .about-built {{
-    margin-top: 2.2rem;
-  }}
-  .about-stack {{
+  .method-arch-run {{
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem 1.35rem;
-    margin: 0;
+    gap: 0.7rem 1rem;
+    margin: 0.85rem 0 0.45rem;
     padding: 0;
     list-style: none;
   }}
-  .about-stack li {{
+  .method-arch-run li {{
     display: grid;
-    grid-template-columns: 1.35rem minmax(0, 1fr);
-    gap: 0.6rem;
+    grid-template-columns: 1.2rem minmax(0, 1fr);
+    gap: 0.5rem;
     align-items: start;
     margin: 0;
   }}
-  .about-stack svg {{
-    width: 20px;
-    height: 20px;
-    margin-top: 0.08rem;
+  .method-arch-run svg {{
+    width: 18px;
+    height: 18px;
+    margin-top: 0.1rem;
     color: var(--accent);
     fill: currentColor;
   }}
-  .about-stack b {{
+  .method-arch-run b {{
     display: block;
-    font-size: 0.92rem;
-    font-weight: 600;
-  }}
-  .about-stack span {{
-    display: block;
-    margin-top: 0.12rem;
-    color: var(--muted);
     font-size: 0.86rem;
-    font-weight: 400;
-    line-height: 1.4;
+    font-weight: 650;
+  }}
+  .method-arch-run span {{
+    display: block;
+    margin-top: 0.08rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
   }}
   .about-contact {{
     margin-top: 2.1rem;
@@ -431,18 +426,33 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
   }}
   .method h2 {{
     display: block;
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.18rem;
+    font-size: 1.35rem;
   }}
   .method h3 {{
-    margin: 0 0 0.7rem;
+    margin: 0 0 0.45rem;
     color: var(--ink);
-    font-size: 1.05rem;
+    font-family: var(--serif);
+    font-size: 1.35rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     scroll-margin-top: 6.5rem;
   }}
   .method-hero {{
-    margin: 0.15rem 0 1rem;
+    margin: 0.15rem 0 0.95rem;
+  }}
+  .method-section {{
+    margin: 0 0 1.05rem;
+  }}
+  .method-pair {{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.9rem 1.6rem;
+    margin: 0 0 1.05rem;
+    align-items: start;
+  }}
+  .method-pair .method-section {{
+    margin: 0;
   }}
   .method-kicker {{
     margin: -0.25rem 0 0.75rem;
@@ -453,14 +463,16 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
   .method p,
   .method li {{
     color: var(--ink);
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 500;
-    line-height: 1.55;
+    line-height: 1.5;
   }}
-  .method p {{ margin: 0 0 0.7rem; max-width: 52rem; }}
+  .method p {{ margin: 0 0 0.55rem; max-width: none; }}
   .method p.method-lead {{
     max-width: none;
     color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
   }}
   .method a {{
     color: var(--accent);
@@ -494,12 +506,12 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
   }}
   .method-bars {{
     display: grid;
-    gap: 0.85rem;
-    margin: 0.6rem 0 0.4rem;
+    gap: 0.7rem;
+    margin: 0.15rem 0 0.55rem;
   }}
   .method-bar {{
     display: grid;
-    gap: 0.28rem;
+    gap: 0.18rem;
   }}
   .method-bar-top {{
     display: flex;
@@ -508,12 +520,14 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     align-items: baseline;
   }}
   .method-bar span {{
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 650;
   }}
   .method-bar b {{
+    color: var(--accent);
     text-align: right;
     font-variant-numeric: tabular-nums;
+    font-weight: 700;
   }}
   .method-bar p {{
     margin: 0;
@@ -522,10 +536,158 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     font-size: 0.82rem;
   }}
   .method-track {{
-    height: 10px;
+    height: 4px;
     background: var(--track);
     border-radius: 999px;
     overflow: hidden;
+  }}
+  .method-steps {{
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.15rem 0 0;
+    padding: 0;
+    list-style: none;
+  }}
+  .method-steps li {{
+    position: relative;
+    margin: 0;
+    padding: 0 0 0.15rem 0.9rem;
+  }}
+  .method-steps li::before {{
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: 0.42rem;
+    width: 0.38rem;
+    height: 0.38rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }}
+  .method-steps li:not(:last-child)::after {{
+    content: "";
+    position: absolute;
+    left: 0.32rem;
+    top: 0.9rem;
+    bottom: -0.45rem;
+    width: 1px;
+    background: var(--line);
+  }}
+  .method-steps b {{
+    display: block;
+    margin-bottom: 0.08rem;
+    font-size: 0.92rem;
+  }}
+  .method-steps span {{
+    display: block;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }}
+  .method-points {{
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.15rem 0 0;
+    padding: 0;
+    list-style: none;
+  }}
+  .method-points li {{
+    margin: 0;
+  }}
+  .method-points b {{
+    display: block;
+    margin-bottom: 0.08rem;
+    font-size: 0.92rem;
+  }}
+  .method-points span {{
+    display: block;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }}
+  .method-panel {{
+    padding: 0.72rem 0.95rem 0.8rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }}
+  .method-pipe {{
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.55rem 0.7rem;
+    margin: 0.7rem 0 0;
+    padding: 0;
+    list-style: none;
+  }}
+  .method-pipe li {{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+    margin: 0;
+    padding: 0 0.85rem 0 0;
+  }}
+  .method-pipe li:not(:last-child)::after {{
+    content: "";
+    position: absolute;
+    top: 0.52rem;
+    left: 1.35rem;
+    right: 0.2rem;
+    height: 1px;
+    background: var(--line);
+  }}
+  .method-pipe-logo {{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--accent);
+  }}
+  .method-pipe-logo svg {{
+    width: 16px;
+    height: 16px;
+  }}
+  .method-pipe-logo svg[fill="currentColor"] {{
+    fill: currentColor;
+  }}
+  .method-pipe b {{
+    display: block;
+    font-size: 0.86rem;
+  }}
+  .method-pipe em {{
+    display: block;
+    color: var(--muted);
+    font-style: normal;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }}
+  .method-run {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }}
+  .method-run li {{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }}
+  .method-run svg {{
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    fill: currentColor;
+  }}
+  .method-run b {{
+    color: var(--ink);
+    font-weight: 650;
   }}
   .method-track i {{
     display: block;
@@ -537,7 +699,7 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     overflow-x: auto;
     margin: 0.55rem 0 0.4rem;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
     background: var(--card);
   }}
   .method table {{
@@ -585,7 +747,7 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }}
-  .method-note {{
+  .method p.method-note {{
     color: var(--muted);
     font-size: 0.86rem;
   }}
@@ -661,7 +823,7 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     display: block;
   }}
   .method-fold {{
-    margin-top: 0.4rem;
+    margin-top: 0.15rem;
     border-top: 1px solid var(--line);
   }}
   .method-fold details {{
@@ -672,7 +834,7 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    padding: 0.95rem 0.15rem;
+    padding: 0.72rem 0.15rem;
     cursor: pointer;
     font-size: 0.98rem;
     font-weight: 650;
@@ -747,16 +909,18 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     padding: 0;
     list-style: none;
   }}
-  .method-arch li {{
+  .method-arch > li {{
     position: relative;
+    display: flex;
+    flex-direction: column;
     margin: 0;
-    padding: 0.85rem 0.7rem 0.75rem;
+    padding: 0.85rem 0.9rem 0.8rem;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 14px;
-    text-align: center;
+    text-align: left;
   }}
-  .method-arch li:not(:last-child)::after {{
+  .method-arch > li:not(:last-child)::after {{
     content: "›";
     position: absolute;
     top: 50%;
@@ -766,16 +930,8 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     font-size: 1.1rem;
     line-height: 1;
   }}
-  .method-arch li:nth-child(4n)::after,
-  .method-arch li:last-child::after {{ content: none; }}
-  .method-arch span {{
-    display: block;
-    color: var(--accent);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }}
+  .method-arch > li:nth-child(4n)::after,
+  .method-arch > li:last-child::after {{ content: none; }}
   .method-arch b {{
     display: block;
     margin: 0.18rem 0 0.28rem;
@@ -786,6 +942,29 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     max-width: none;
     color: var(--muted);
     font-size: 0.82rem;
+  }}
+  .method-arch-tech {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.45rem;
+    margin: auto 0 0;
+    padding: 0.55rem 0 0;
+    list-style: none;
+  }}
+  .method-arch-tech li {{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }}
+  .method-arch-tech svg {{
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
   }}
   .method table.method-metrics {{
     min-width: 52rem;
@@ -1624,6 +1803,8 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     }}
     .top-reach {{ height: auto; }}
     .top-reach svg {{ height: auto; min-height: 0; }}
+    .method-pipe {{ grid-template-columns: repeat(4, minmax(0, 1fr)); }}
+    .method-pipe li:nth-child(4n)::after {{ content: none; }}
   }}
   @media (max-width: 820px) {{
     main {{ width: auto; margin: 0.7rem 12px 32px; }}
@@ -1655,22 +1836,44 @@ def _html_page(current: str, page_name: str, body: str, when: str) -> str:
     .method-kpis,
     .method-flow,
     .method-grid,
+    .method-steps,
+    .method-bars,
+    .method-pair,
+    .method-pipe,
     .about-layout {{ grid-template-columns: 1fr; }}
+    .method-pipe li:not(:last-child)::after {{ content: none; }}
+    .method-pipe li {{
+      display: grid;
+      grid-template-columns: 1.35rem minmax(0, 1fr);
+      column-gap: 0.65rem;
+      padding: 0 0 0.85rem;
+    }}
+    .method-pipe li:not(:last-child)::before {{
+      content: "";
+      position: absolute;
+      left: 0.48rem;
+      top: 1.2rem;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+    }}
+    .method-pipe-logo {{ grid-row: 1 / span 2; }}
+    .method-pipe b,
+    .method-pipe em {{ grid-column: 2; }}
     .about-photo {{ max-width: 22rem; order: -1; }}
-    .about-stack {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    .method-arch-run {{ grid-template-columns: 1fr; }}
     .method-arch {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-    .method-arch li:not(:last-child)::after {{ content: none; }}
+    .method-arch > li:not(:last-child)::after {{ content: none; }}
     .method-cover-row {{ grid-template-columns: 7.5rem minmax(0, 1fr) 4.6rem; }}
   }}
   @media (max-width: 420px) {{
     .artist-search {{ width: 100%; }}
     .sounds-lead {{ white-space: normal; }}
-    .about-stack {{ grid-template-columns: 1fr; }}
     .method-kpis,
     .method-flow,
     .method-arch,
     .method-grid {{ grid-template-columns: 1fr; }}
-    .method-arch li:not(:last-child)::after {{ content: none; }}
+    .method-arch > li:not(:last-child)::after {{ content: none; }}
     .method-cover-row {{ grid-template-columns: minmax(0, 1fr) 4.6rem; }}
     .method-cover-row > span:first-child {{ grid-column: 1; grid-row: 1; }}
     .method-cover-row b {{ grid-column: 2; grid-row: 1; }}
@@ -2110,10 +2313,9 @@ def render_pages(
 
 
 def render_static_pages() -> dict[str, str]:
-    """Methodology and About. These pages do not read a snapshot."""
+    """Methodology. This page does not read a snapshot."""
     return {
         "methodology.html": _html_page("methodology", "Methodology", _methodology_page(), ""),
-        "about.html": _html_page("about", "About", _about_page(), ""),
     }
 
 
@@ -2172,38 +2374,42 @@ def _weight_pct(weight: float) -> str:
     return f"{pct:.2f}%"
 
 
+def _pipe_mark(kind: str) -> str:
+    if kind in {"python", "bigquery", "dbt", "firebase", "scheduler", "cloudrun"}:
+        return _about_icon(kind)
+    return _arch_icon(kind)
+
+
 def _methodology_page() -> str:
     config = load_config()
     weights = config.schemes["primary"]
     locked = (
         ("consumption", "Streaming reach", "Daily streams and monthly listeners."),
-        ("momentum", "Momentum", "Percent change in monthly listeners before this day."),
+        ("momentum", "Momentum", "Percentage change in monthly listeners over the observation period."),
         ("intensity", "Streams per listener", "Daily streams divided by monthly listeners."),
-        ("release_heat", "Song performance", "The larger of the recent single's streaming share and the biggest other lead song's streaming share."),
-        ("catalogue", "Catalogue engagement", "Share of streams left after the single and the biggest older track."),
-        ("social_heat", "TikTok sounds", "Videos using eligible recent singles."),
+        ("release_heat", "Song performance", "Stream share of the best-performing eligible song."),
+        ("catalogue", "Catalogue engagement", "Share of streams outside the recent single and biggest older track."),
+        ("social_heat", "TikTok sounds", "Videos using eligible singles released within the previous four calendar months."),
     )
-    shown = sum(weights[key] for key, _label, _note in locked)
-    peak = max(weights[key] for key, _label, _note in locked) or 1.0
     bars = "".join(
         '<div class="method-bar">'
         '<div class="method-bar-top">'
         f"<span>{_esc(label)}</span>"
         f"<b>{_weight_pct(weights[key])}</b>"
         "</div>"
-        f'<span class="method-track"><i style="width:{100 * weights[key] / peak:.0f}%"></i></span>'
+        f'<span class="method-track"><i style="width:{100 * weights[key] / max(weights[item[0]] for item in locked):.0f}%"></i></span>'
         f"<p>{_esc(note)}</p>"
         "</div>"
         for key, label, note in locked
     )
     metric_rows = (
-        ("Daily streams", "Streaming reach", "Consistent", "Kworb artist-header daily streams.", "Percentile among the tracked artists."),
-        ("Monthly listeners", "Streaming reach", "Consistent", "Kworb monthly listeners on the snapshot date.", "Percentile among the tracked artists."),
-        ("Momentum", "Momentum", "Consistent", "Percent change from the first listener day every tracked artist has to the last such day before the snapshot.", "Percentile of that raw change. The snapshot day's listeners are not used."),
-        ("Streams per listener", "Streams per listener", "Consistent", "Daily streams divided by monthly listeners.", "Percentile among the tracked artists."),
-        ("Song performance", "Song performance", "Consistent", "The larger of the recent single's streaming share and the biggest other lead song's streaming share.", "The two shares are not added. A feature is not the other lead song. The result is then percentile-ranked."),
-        ("Catalogue engagement", "Catalogue engagement", "Consistent", "Share of listed track streams left after the single and the single biggest older track.", "That older track can be a feature. The result is then percentile-ranked."),
-        ("TikTok sounds", "TikTok sounds", "Conditional", "Videos on configured sound pages for singles in the four calendar months before the snapshot.", "On a collected day, no eligible single scores as no videos. An unread page drops the metric for everyone."),
+        ("Daily streams", "Streaming reach", "Consistent", "Kworb artist-header daily streams.", "Percentile rank among the tracked artists."),
+        ("Monthly listeners", "Streaming reach", "Consistent", "Kworb monthly listeners on the snapshot date.", "Percentile rank among the tracked artists."),
+        ("Momentum", "Momentum", "Consistent", "Percentage change from the first observation date shared by every tracked artist to the last such date before the snapshot.", "Percentile rank of that change. Snapshot-day listeners are not used."),
+        ("Streams per listener", "Streams per listener", "Consistent", "Daily streams divided by monthly listeners.", "Percentile rank among the tracked artists."),
+        ("Song performance", "Song performance", "Consistent", "The larger of the recent single's stream share and the biggest other lead song's stream share.", "The two shares are not added. A feature is not treated as the other lead song. The result is then percentile-ranked."),
+        ("Catalogue engagement", "Catalogue engagement", "Consistent", "Share of listed track streams remaining after the recent single and the single biggest older track.", "That older track can be a feature. The result is then percentile-ranked."),
+        ("TikTok sounds", "TikTok sounds", "Conditional", "Videos on configured sound pages for singles released in the four calendar months before the snapshot.", "On a collected day, an artist with no eligible single scores as zero videos. An unread page excludes the metric for every artist."),
     )
     metric_html = "".join(
         "<tr>"
@@ -2215,70 +2421,95 @@ def _methodology_page() -> str:
         "</tr>"
         for name, piece, kind, definition, transform in metric_rows
     )
-    steps = (
-        ("sources", "Sources", "Public Kworb and TikTok pages."),
-        ("ingest", "Ingest", "Fetch and parse. A failed Kworb parse stops the run."),
-        ("warehouse", "Warehouse", "Raw rows are stored in BigQuery by snapshot date. A rerun replaces that partition."),
-        ("transform", "Transform", "SQL builds one artist-day row of raw scoring inputs."),
-        ("score", "Score", "Python percentile-ranks those inputs and writes the mart."),
-        ("validate", "Validate", "dbt rebuilds the mart independently. The run stops if the scores disagree or the build fails."),
-        ("report", "Report", "Rankings and Sounds are rewritten from the scored mart."),
+    pipe = (
+        ("sources", "Kworb · TikTok", "Collect"),
+        ("python", "Python", "Ingest"),
+        ("bigquery", "BigQuery", "Warehouse"),
+        ("bigquery", "BigQuery SQL", "Transform"),
+        ("python", "Python", "Score"),
+        ("dbt", "dbt", "Validate"),
+        ("python", "Python", "Report"),
+        ("firebase", "Firebase", "Publish"),
     )
-    arch_html = "".join(
+    pipe_html = "".join(
         "<li>"
-        f'<span class="method-arch-icon">{_arch_icon(kind)}</span>'
-        f"<b>{_esc(title)}</b>"
-        f"<p>{_esc(copy)}</p>"
+        f'<span class="method-pipe-logo">{_pipe_mark(kind)}</span>'
+        f"<b>{_esc(stage)}</b>"
+        f"<em>{_esc(tech)}</em>"
         "</li>"
-        for kind, title, copy in steps
+        for kind, tech, stage in pipe
+    )
+    run_html = "".join(
+        "<li>"
+        f"{_about_icon(kind)}"
+        f"<b>{_esc(name)}</b>"
+        f"{_esc(copy)}"
+        "</li>"
+        for kind, name, copy in (
+            ("scheduler", "Cloud Scheduler", "starts the daily run"),
+            ("cloudrun", "Cloud Run", "runs the pipeline"),
+        )
     )
     return f"""  <article class="method">
     <div class="method-hero">
       <h2>Methodology</h2>
-      <p class="method-lead">Pop Off scores each tracked artist against the others that day. Rankings show the raw metric values. The score uses percentile ranks of those values.</p>
+      <p class="method-lead">Pop Off ranks artists daily based on streaming performance, momentum and fan engagement. Each artist receives a weighted score out of 100 based on their performance relative to other artists on the chart.</p>
     </div>
-    <div class="method-grid">
-      <section class="method-card" aria-labelledby="score-composition">
+    <div class="method-pair">
+      <section class="method-section" aria-labelledby="score-composition">
         <h3 id="score-composition">Score composition</h3>
-        <p class="method-kicker">Configured weights</p>
         <div class="method-bars">{bars}</div>
-        <p class="method-note">These configured weights total {shown * 100:.0f}%. Unavailable components are excluded, and the remaining weights are rescaled to total 100%.</p>
+        <p class="method-note">If a category is unavailable, its weight is redistributed proportionally across the remaining categories.</p>
       </section>
-      <section class="method-card" aria-labelledby="reliability">
-        <h3 id="reliability">Reliability &amp; validation</h3>
-        <ul class="method-checks">
-          <li>
-            <b>Missing data handling</b>
-            <p>A raw metric is scored only when every tracked artist has a value. A missing value stays blank.</p>
-          </li>
-          <li>
-            <b>Independent score check</b>
-            <p>Python writes the score. dbt rebuilds the same mart on its own. The run stops if the two disagree.</p>
-          </li>
-          <li>
-            <b>Sensitivity check</b>
-            <p>An equal-weight scheme is scored beside the published ranking to test how sensitive the rankings are to the choice of weights.</p>
-          </li>
+      <section class="method-section" aria-labelledby="how-scores-work">
+        <h3 id="how-scores-work">How scores are calculated</h3>
+        <ol class="method-steps">
+          <li><b>Raw metrics</b><span>Collect streaming and engagement data.</span></li>
+          <li><b>Percentile ranks</b><span>Convert each metric into a percentile rank across artists.</span></li>
+          <li><b>Weighted score</b><span>Combine category scores using their assigned weights.</span></li>
+          <li><b>Final ranking</b><span>Rank artists by their overall score.</span></li>
+        </ol>
+      </section>
+    </div>
+    <section class="method-section" aria-labelledby="architecture">
+      <h3 id="architecture">Behind the scenes</h3>
+      <div class="method-panel">
+        <ul class="method-run">{run_html}</ul>
+        <ol class="method-pipe">{pipe_html}</ol>
+      </div>
+    </section>
+    <div class="method-pair">
+      <section class="method-section" aria-labelledby="reliability">
+        <h3 id="reliability">Data quality</h3>
+        <ul class="method-points">
+          <li><b>Missing data</b><span>Metrics are scored only when data is available for all tracked artists.</span></li>
+          <li><b>Independent validation</b><span>Scores are calculated independently in Python and dbt. Any mismatch stops the pipeline.</span></li>
+          <li><b>Automated tests</b><span>Verify scoring rules, data handling and snapshot reloads.</span></li>
+          <li><b>Sensitivity analysis</b><span>Compare the published rankings against an equal-weight alternative.</span></li>
+        </ul>
+      </section>
+      <section class="method-section" aria-labelledby="limitations">
+        <h3 id="limitations">Limitations</h3>
+        <ul class="method-points">
+          <li><b>Relative performance</b><span>Scores depend on the group of artists being tracked.</span></li>
+          <li><b>Data coverage</b><span>Rankings exclude radio, touring, ticket sales and private industry data.</span></li>
+          <li><b>Data availability</b><span>Missing values are not imputed. Unavailable metrics are excluded consistently across artists.</span></li>
+          <li><b>Weight selection</b><span>Weights are manually assigned, not statistically estimated.</span></li>
         </ul>
       </section>
     </div>
-    <section class="method-arch-wrap" aria-labelledby="architecture">
-      <h3 id="architecture">Data architecture</h3>
-      <ol class="method-arch">{arch_html}</ol>
-      <p class="method-note">Config rejects a weight scheme that does not total 100%. A missing single match, a failed parse, a failed dbt build, or a score mismatch stops the run.</p>
-    </section>
     <div class="method-fold">
       <details>
         <summary>Detailed scoring formula</summary>
-        <p>Rankings show raw values. The score does not add those values. Each raw input is percentile-ranked among the tracked artists. Rank 1 is the lowest value. Ties share that lower rank. The percentile is 0 for the lowest value and 100 for a unique highest value. A tied highest value stays below 100. A component score is the average of its scored metric percentiles. The published score is the weighted average of the component scores, using the renormalized weights when a component is unavailable. Chart rank follows that score. Scores that match to 10 decimals share a rank.</p>
+        <p>Rankings show raw values. The score uses percentile ranks of those values, not the raw counts. Each metric is ranked among the tracked artists. Rank 1 is the lowest value, and ties take that lower rank. The percentile is 0 for the lowest value and 100 for a unique highest value. A tied highest value stays below 100. A category score is the average of its scored metric percentiles. The published score is the weighted average of the category scores. If a category is unavailable, the remaining weights are redistributed proportionally. Chart rank follows that score. Scores that match to 10 decimal places share a rank.</p>
         <p class="method-formula">percentile = 100 × (rank − 1) / (n − 1)
 component score = mean of scored metric percentiles
 index = sum of weight × component score</p>
-        <p>An artist reaches 100 only by leading every scored component. The weights in {_source_link("config/weights.yml", "config/weights.yml")} are a stated judgment, not a fitted model. The score can move when the tracked artists change, even if an artist's own numbers do not.</p>
+        <p>An artist reaches 100 only by leading every scored category. The weights in {_source_link("config/weights.yml", "config/weights.yml")} are assigned manually, not statistically estimated. Scores can change when the tracked artists change, even if an artist's own figures do not. The ranking is a same-day comparison and is not a forecast.</p>
       </details>
       <details>
         <summary>Metric definitions</summary>
-        <p>The table lists the raw inputs. Each scored input is then percentile-ranked. Streaming reach averages the daily-stream percentile and the monthly-listener percentile. TikTok sounds enter only when every tracked artist can be scored.</p>
+        <p>The table lists each raw input. Each scored input is then converted to a percentile rank. Streaming reach averages the daily-stream percentile and the monthly-listener percentile. TikTok sounds are included only when every tracked artist can be scored.</p>
         <div class="method-table-wrap">
           <table class="method-metrics">
             <thead><tr><th>Metric</th><th>Component</th><th>Use</th><th>Raw value</th><th>Score</th></tr></thead>
@@ -2288,22 +2519,29 @@ index = sum of weight × component score</p>
       </details>
       <details>
         <summary>Edge cases and data limitations</summary>
-        <p>A component stays in the score if at least one of its raw metrics is available for every tracked artist. Missing values are not imputed.</p>
-        <p>Momentum needs at least two listener days on which every tracked artist has a reading. The lookback starts on the first such day and ends on the last such day before the snapshot. Missing days are not imputed. If fewer than two complete days exist, momentum is blank and the component drops.</p>
-        <p>Song performance and catalogue engagement use the listed Kworb track rows. Daily streams for streaming reach and streams per listener come from the artist header. Kworb's song table stops at 500 rows. A longer catalogue is accepted when the page itself stops at that cap.</p>
-        <p>TikTok sound pages are listed in {_source_link("config/tiktok_sounds.yml", "config/tiktok_sounds.yml")}. A day or chart-week release counts when that date falls inside the four calendar months before the snapshot. A month-only date counts when that month reaches the window. An unknown date does not count.</p>
-        <p>The score describes same-day behaviour in this group. It does not measure ticket sales, radio, touring, or a label's private data. It is not a forecast.</p>
+        <p>A category remains in the score if at least one of its metrics is available for every tracked artist. Missing values are not imputed.</p>
+        <p>Momentum requires at least two observation dates on which every tracked artist has a monthly-listener reading. The observation period starts on the first such date and ends on the last such date before the snapshot. Missing dates are not imputed. If fewer than two complete dates exist, momentum is unavailable and the category is excluded.</p>
+        <p>Song performance and catalogue engagement use the listed Kworb track rows. Daily streams for streaming reach and streams per listener come from the artist header. Kworb's song table stops at 500 rows. A longer catalogue is accepted when the page itself stops at that limit.</p>
+        <p>TikTok sound pages are listed in {_source_link("config/tiktok_sounds.yml", "config/tiktok_sounds.yml")}. A day or chart-week release counts when that date falls inside the four calendar months before the snapshot. A month-only release date counts when that month falls inside the window. An unknown date does not count. An unread TikTok page excludes TikTok sounds for every artist that day.</p>
       </details>
       <details>
         <summary>Engineering and tests</summary>
-        <p>The tracked artists, weights, single phrases, and sound list live in config. Raw snapshots stay in the warehouse, and the mart is rebuilt from them. Reloading a date replaces that partition, so a rerun does not duplicate the day.</p>
-        <p>Python and dbt score the same inputs independently. A full score run compares the index, rank, and component scores, and it stops if they disagree by more than 0.0001. dbt also checks that each mart key is present and unique, and that the scheme is primary or equal.</p>
-        <p>Daily runs rewrite Rankings and Sounds from the scored mart. Methodology and About stay unchanged unless those pages are updated on purpose. Shared images, fonts, and crop settings are left in place.</p>
-        <p>The test suite covers the percentile rule, missing data handling, song-share selection, frontline matching, TikTok windows, momentum endpoints, the Kworb 500-row cap, and snapshot reloads. Those tests check the rules. They do not prove that a public page was complete on a given day.</p>
-        <p class="method-note">Trace the implementation in {_source_link("src/pop_off_queens/score.py", "score.py")}, {_source_link("src/pop_off_queens/sql/int_artist_daily.sql", "int_artist_daily.sql")}, {_source_link("dbt/models/marts/fct_engagement_index.sql", "fct_engagement_index.sql")}, {_source_link("src/pop_off_queens/pipeline.py", "pipeline.py")}, and {_source_link("docs/orchestration.md", "docs/orchestration.md")}.</p>
+        <p>Tracked artists, weights, single phrases, and the sound list are stored in config. Raw snapshots remain in the warehouse, and the mart is rebuilt from them. Reloading a date replaces that partition, so a rerun does not duplicate the day.</p>
+        <p>Python and dbt score the same inputs independently. A full score run compares the index, rank, and component scores, and stops if they disagree by more than 0.0001. dbt also checks that each mart key is present and unique, and that the scheme is primary or equal.</p>
+        <p>Daily runs rewrite Rankings and Sounds from the scored mart. Methodology stays unchanged unless that page is updated separately. Shared images, fonts, and crop settings are left in place.</p>
+        <p>The test suite covers the percentile rule, missing-data handling, song-share selection, frontline matching, TikTok windows, momentum endpoints, the Kworb 500-row cap, and snapshot reloads. These tests check the scoring rules. They do not confirm that a public page was complete on a given day.</p>
+        <p class="method-note">Implementation details are in {_source_link("src/pop_off_queens/score.py", "score.py")}, {_source_link("src/pop_off_queens/sql/int_artist_daily.sql", "int_artist_daily.sql")}, {_source_link("dbt/models/marts/fct_engagement_index.sql", "fct_engagement_index.sql")}, {_source_link("src/pop_off_queens/pipeline.py", "pipeline.py")}, and {_source_link("docs/orchestration.md", "docs/orchestration.md")}.</p>
       </details>
     </div>
   </article>"""
+
+
+def _arch_tech(items: tuple[tuple[str, str], ...]) -> str:
+    chips = []
+    for kind, label in items:
+        icon = _about_icon(kind) if kind in {"python", "bigquery", "dbt"} else ""
+        chips.append(f"<li>{icon}{_esc(label)}</li>")
+    return f'<ul class="method-arch-tech">{"".join(chips)}</ul>'
 
 
 def _about_icon(kind: str) -> str:
@@ -2319,48 +2557,6 @@ def _about_icon(kind: str) -> str:
         f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">'
         f"{icons[kind]}</svg>"
     )
-
-
-def _about_page() -> str:
-    stack = (
-        ("python", "Python", "Data ingestion, scoring and dashboard generation"),
-        ("bigquery", "BigQuery", "Data warehousing and historical snapshots"),
-        ("dbt", "dbt", "SQL transformations, independent scoring and data quality tests"),
-        ("cloudrun", "Cloud Run", "Serverless pipeline execution"),
-        ("scheduler", "Cloud Scheduler", "Automates daily pipeline execution."),
-        ("firebase", "Firebase Hosting", "Hosts the published website"),
-    )
-    stack_html = "".join(
-        "<li>"
-        f"{_about_icon(kind)}"
-        f"<div><b>{_esc(name)}</b><span>{_esc(copy)}</span></div>"
-        "</li>"
-        for kind, name, copy in stack
-    )
-    return f"""  <article class="about">
-    <h2>Behind Pop Off!</h2>
-    <p class="about-byline">Mahima Suri</p>
-    <div class="about-layout">
-      <div class="about-essay">
-        <p>I've always been into music, pop culture and social media. Growing up as a huge Fifth Harmony fan, I loved keeping up with their chart positions, streaming numbers and fan-driven milestones. Over time, I became just as interested in understanding what drives those numbers.</p>
-        <p>An album track can become a sleeper hit because of a TikTok trend, a new era can revive an artist's entire catalogue, and a dedicated fanbase can sustain streams between releases. Music data is fascinating because it's also a reflection of social behaviour, changing listening habits, seasonal patterns (cue Mariah defrosting for Christmas) and shifts in pop culture.</p>
-        <p>I built Pop Off to bring my interests in music and analytics engineering together. While music analytics has clear business applications within the industry, it can also be a fun way for fans to explore trends and see whether the numbers back up their intuition.</p>
-      </div>
-      <figure class="about-photo">
-        <img src="about-photo.jpg" alt="Fifth Harmony" width="749" height="739">
-      </figure>
-    </div>
-    <section class="about-built" aria-labelledby="built-with">
-      <h3 id="built-with">Built with</h3>
-      <ul class="about-stack">{stack_html}</ul>
-    </section>
-    <section class="about-contact" aria-labelledby="get-in-touch">
-      <h3 id="get-in-touch">Get in touch</h3>
-      <p>Have an idea for a metric, artist or feature you'd like to see on Pop Off? I'd love to hear from you!</p>
-      <p class="about-links"><a href="{GITHUB_URL}">GitHub</a><a href="https://www.linkedin.com/in/mahima-suri/">LinkedIn</a><a href="methodology.html">Methodology</a></p>
-    </section>
-  </article>"""
-
 
 
 def _photo_stamp(artist_key: str) -> str:
