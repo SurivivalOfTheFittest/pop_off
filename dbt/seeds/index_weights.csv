@@ -1,0 +1,13 @@
+scheme,component,weight
+primary,consumption,0.2631578947368421
+primary,momentum,0.21052631578947367
+primary,intensity,0.21052631578947367
+primary,release_heat,0.15789473684210525
+primary,catalogue,0.10526315789473684
+primary,social_heat,0.05263157894736842
+equal,consumption,0.18947368421052632
+equal,momentum,0.18947368421052632
+equal,intensity,0.18947368421052632
+equal,release_heat,0.18947368421052632
+equal,catalogue,0.18947368421052632
+equal,social_heat,0.05263157894736842

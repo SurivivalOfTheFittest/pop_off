@@ -1,0 +1,82 @@
+# One row per single whose release date is inside the four months before a snapshot.
+# The loader drops anything older, and an artist with no row in that window is blank.
+# The run asks TikTok for each sound id and stores the video count the page prints.
+# Two songs in the window are two rows. The artist total adds them, and stays blank
+# if any of those requests comes back empty.
+#
+# Window for the 10 Dec 2026 snapshot opens 10 Aug 2026.
+# expectations is the 15 Oct 2026 remix with Chappell Roan. The page is that
+# co-credited sound, not the earlier Olivia-only upload.
+
+sounds:
+  - artist_key: camila_cabello
+    title: Sweet Like Candy
+    released_on: "2026-11-20"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/Sweet-Like-Candy-7709580070379456518
+
+  - artist_key: dua_lipa
+    title: Go Easy
+    released_on: "2026-11-19"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/Go-Easy-7709580099095906310
+
+  - artist_key: olivia_rodrigo
+    title: expectations
+    released_on: "2026-10-15"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/expectations-7696706306795063348
+
+  - artist_key: olivia_rodrigo
+    title: take me home (4 christmas)
+    released_on: "2026-11-06"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/take-me-home-4-christmas-7704228967062767617
+
+  - artist_key: tate_mcrae
+    title: Housewife
+    released_on: "2026-10-31"
+    date_precision: chart_week
+    sound_url: https://www.tiktok.com/music/Housewife-7697010651306838068
+
+  - artist_key: taylor_swift
+    title: Patient Zero
+    released_on: "2026-09-01"
+    date_precision: month
+    sound_url: https://www.tiktok.com/music/Patient-Zero-7689287423901698054
+
+  - artist_key: miley_cyrus
+    title: Bass Persuades
+    released_on: "2026-09-01"
+    date_precision: month
+    sound_url: https://www.tiktok.com/music/Bass-Persuades-7681428191035295745
+
+  - artist_key: katseye
+    title: Unloveu
+    released_on: "2026-10-14"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/Unloveu-7672963994894206977
+
+  - artist_key: sienna_spiro
+    title: The End Of The World
+    released_on: "2026-12-04"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/The-End-Of-The-World-7711896249724995636
+
+  - artist_key: jade
+    title: Into The Deep (Seas Cry)
+    released_on: "2026-10-06"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/Into-The-Deep-7692081662965155892
+
+  - artist_key: adela
+    title: Nicole Kidman
+    released_on: "2026-09-04"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/Nicole-Kidman-7680715246777501713
+
+  - artist_key: lana_del_rey
+    title: Calico Christmas
+    released_on: "2026-12-04"
+    date_precision: day
+    sound_url: https://www.tiktok.com/music/Calico-Christmas-7715135582930995201

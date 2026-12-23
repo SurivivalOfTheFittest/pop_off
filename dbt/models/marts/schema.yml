@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: fct_engagement_index
+    description: >
+      One row per artist, snapshot date, and weight scheme. The engagement index
+      is a 0–100 percentile composite across the peer set. Components that are
+      missing for any artist on that date are excluded and the remaining weights
+      are renormalized. Consumption is the size of the day. Momentum is the
+      direction of reach before that day. Intensity is daily streams per
+      monthly listener. Release heat is the configured single's share of the
+      day. Catalogue is the bench under the biggest older song. Social heat is
+      the TikTok video count.
+    columns:
+      - name: index_key
+        description: snapshot_date, scheme, and artist_key. The reload grain of the mart.
+        tests:
+          - unique
+          - not_null
+      - name: snapshot_date
+        description: Date of the Kworb songs-page snapshot the index is built from.
+        tests:
+          - not_null
+      - name: artist_key
+        description: Peer-set key.
+        tests:
+          - not_null
+      - name: scheme
+        description: primary uses the behavioural weights. equal is the sensitivity check.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["primary", "equal"]
+      - name: engagement_index
+        description: >
+          Weighted sum of live component scores, each a 0–100 percentile.
+          100 is the top of this peer set, not a universal scale.
+        tests:
+          - not_null
+      - name: index_rank
+        description: Competition rank of engagement_index within the date and scheme. 1 is highest. Ties share the better rank.
+      - name: consumption_score
+        description: >
+          Mean percentile of live consumption metrics. On day one those are daily
+          streams and monthly listeners. Seven- and 28-day growth enter when the
+          panel has those exact lags for every artist. Lifetime streams are not an input.
+      - name: momentum_score
+        description: >
+          Percentile of pre-snapshot listener momentum. Null for the whole peer
+          set when any artist is missing either endpoint. The snapshot day's
+          listeners are not an endpoint.
+      - name: intensity_score
+        description: Percentile of daily streams divided by monthly listeners. The activity rate, separate from the size of the day.
+      - name: release_heat_score
+        description: >
+          Percentile of the configured single's share of daily streams. Higher means
+          the new song is a larger part of the day. A working single scores up.
+      - name: catalogue_score
+        description: >
+          Percentile of catalogue bench share. That is daily streams from older songs
+          other than the single biggest one, divided by the day's streams.
+      - name: social_heat_score
+        description: >
+          Percentile of the live social-heat metrics. TikTok videos on singles from
+          the past four months, with no single in the window scored as no videos.
+          YouTube daily average views join when every peer has them. Null for the
+          whole peer set when a listed sound page has not been read.
+      - name: components_live
+        description: Components that entered the index on this date, in weight-list order.
+      - name: streams_per_listener
+        description: Daily streams divided by monthly listeners. The intensity input.
+      - name: release_heat
+        description: Frontline daily streams divided by all daily streams on the Kworb track table.
+      - name: catalogue_bench_share
+        description: Share of the day that is neither the configured single nor the biggest older song.
+      - name: catalogue_share
+        description: Share of the day outside the configured single. Stored, not scored.
+      - name: streams_daily
+        description: Artist daily streams from the Kworb summary. The level half of consumption.
+      - name: monthly_listeners
+        description: Monthly listeners aligned to this snapshot. The reach half of consumption.
+      - name: listeners_daily_change
+        description: Kworb's one-day listener delta. Reported beside the index and not inside it.
+      - name: youtube_daily_avg
+        description: Kworb YouTube current daily average views. The social-heat input when it is universal.
+      - name: frontline_titles
+        description: Track titles that matched the frontline phrase, so a bad match is visible.
+      - name: tiktok_creations
+        description: >
+          Videos on the TikTok sound pages of singles released in the four months
+          before this snapshot. Two songs are added. Null when the artist has no
+          such single, and null when any of those pages has not been read. On a
+          day the pages were read, a null scores as no videos. An unread page
+          keeps the metric out.

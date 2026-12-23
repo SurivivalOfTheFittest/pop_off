@@ -1,0 +1,75 @@
+# TikTok profile whose heart total is read on each collection day.
+# The embed card must name this handle. Another account's count is not stored.
+# Large totals are the rounded number that card prints. Likes are not in the score.
+
+profiles:
+  - artist_key: camila_cabello
+    handle: camilacabello
+  - artist_key: sabrina_carpenter
+    handle: sabrinacarpenter
+  - artist_key: dua_lipa
+    handle: dualipaofficial
+  - artist_key: billie_eilish
+    handle: billieeilish
+  - artist_key: olivia_rodrigo
+    handle: livbedumb
+  - artist_key: tate_mcrae
+    handle: tatemcrae
+  - artist_key: chappell_roan
+    handle: chappellroan
+  - artist_key: taylor_swift
+    handle: taylorswift
+  - artist_key: ariana_grande
+    handle: arianagrande
+  - artist_key: adele
+    handle: adeleaccess
+  - artist_key: selena_gomez
+    handle: selenagomez
+  - artist_key: julia_michaels
+    handle: juliamichaels
+  - artist_key: addison_rae
+    handle: addisonre
+  - artist_key: zara_larsson
+    handle: zaralarsson
+  - artist_key: miley_cyrus
+    handle: miley
+  - artist_key: adela
+    handle: adela
+  - artist_key: katseye
+    handle: katseyeworld
+  - artist_key: raye
+    handle: raye
+  - artist_key: olivia_dean
+    handle: oliviadeano_
+  - artist_key: sienna_spiro
+    handle: siennaspiro
+  - artist_key: jade
+    handle: jadethirlwall
+  - artist_key: tyla
+    handle: hernametyla
+  - artist_key: doja_cat
+    handle: dojacat
+  - artist_key: doechii
+    handle: iamdoechii_
+  - artist_key: megan_thee_stallion
+    handle: theestallion
+  - artist_key: ella_langley
+    handle: ellalangleymusic1
+  - artist_key: kehlani
+    handle: kehlani
+  - artist_key: mariah_carey
+    handle: mariahcarey
+  - artist_key: sza
+    handle: sza
+  - artist_key: kelly_clarkson
+    handle: kellyclarkson
+  - artist_key: rihanna
+    handle: rihanna
+  - artist_key: ashe
+    handle: heyimashe
+  - artist_key: demi_lovato
+    handle: ddlovato
+  - artist_key: charli_xcx
+    handle: charlixcx
+  - artist_key: lana_del_rey
+    handle: lanadelrey

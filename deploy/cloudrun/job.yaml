@@ -1,0 +1,31 @@
+# Cloud Run job for the daily snapshot. No secrets in this file.
+# Optional Spotify and YouTube keys stay in Secret Manager if they are added later.
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: pop-off-queens-daily
+spec:
+  template:
+    spec:
+      parallelism: 1
+      taskCount: 1
+      template:
+        spec:
+          serviceAccountName: pop-off-queens-runner@pop-oo-518416.iam.gserviceaccount.com
+          timeoutSeconds: 3600
+          maxRetries: 1
+          containers:
+            - name: daily
+              image: us-central1-docker.pkg.dev/pop-oo-518416/pop-off/daily:latest
+              command: ["python", "-m", "pop_off_queens", "run", "--refresh"]
+              env:
+                - name: POP_OFF_QUEENS_ROOT
+                  value: /app
+                - name: GOOGLE_CLOUD_PROJECT
+                  value: pop-oo-518416
+                - name: BQ_DATASET
+                  value: pop_off_queens
+              resources:
+                limits:
+                  cpu: "1"
+                  memory: 2Gi

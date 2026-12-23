@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night-purple">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pop Off — Ranking</title>
+<script>
+(function () {
+  document.documentElement.setAttribute("data-theme", "night-purple");
+  try { localStorage.setItem("popoff-theme", "night-purple"); } catch (err) {}
+})();
+</script>
+<style>
+  :root,
+  html[data-theme="dark"],
+  html[data-theme="night-purple"] {
+    --ink: #f4eef8;
+    --muted: #b7adc6;
+    --line: #3c3350;
+    --accent: #c9a6ef;
+    --accent-soft: #2c2440;
+    --sheet: #14111c;
+    --card: #1e1929;
+    --up: #6dcea0;
+    --down: #e39aa4;
+    --track: #322a42;
+    --hover: #282233;
+    --shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+    --tip: #f4eef8;
+    --tip-line: #c9a6ef;
+    --tip-ink: #14111c;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    --page: min(1320px, calc(100vw - 24px));
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    background: var(--sheet);
+    padding: 0 0 40px;
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    width: var(--page);
+    margin: 0.85rem auto 48px;
+    padding: 0;
+    background: transparent;
+  }
+  .sheet {
+    background: transparent;
+    padding: 0 8px 28px;
+  }
+  .mast {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 0;
+    padding: 0;
+    background: var(--card);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .mast-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.55rem 1.2rem;
+    flex-wrap: wrap;
+    width: var(--page);
+    margin: 0 auto;
+    padding: 0.62rem 8px;
+  }
+  .mast-brand {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .mast-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    gap: 0.08rem;
+  }
+  .logo {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.4vw, 1.7rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .logo a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .logo-chart {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+  .sections {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.15rem;
+    margin: 0 0 0 auto;
+    padding: 0;
+    background: transparent;
+  }
+  .sections a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 0.15rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--sans);
+    cursor: pointer;
+  }
+  .sections a:hover { color: var(--ink); }
+  .sections a[aria-current="page"] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.28em;
+  }
+  .sections a.github {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.1rem;
+    border: 0;
+    border-radius: 0;
+    color: var(--ink);
+    background: transparent;
+  }
+  .sections a.github svg {
+    display: block;
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .dateline {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .prose {
+    max-width: 46rem;
+    margin: 0.2rem 0 0;
+  }
+  .prose h2 {
+    display: block;
+    margin: 0.2rem 0 0.7rem;
+  }
+  .prose h3 {
+    margin: 1.35rem 0 0.45rem;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  .prose p,
+  .prose li {
+    color: var(--ink);
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  .prose p { margin: 0 0 0.75rem; }
+  .prose ul {
+    margin: 0 0 0.85rem;
+    padding: 0 0 0 1.15rem;
+  }
+  .prose li { margin: 0.28rem 0; }
+  .prose a {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .about {
+    margin: 0.15rem 0 1.5rem;
+  }
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) minmax(18rem, 24rem);
+    justify-content: space-between;
+    gap: 1.6rem 2.4rem;
+    align-items: start;
+  }
+  .about h2 {
+    display: block;
+    margin: 0 0 0.35rem;
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .about p.about-byline {
+    margin: 0 0 1.2rem;
+    max-width: none;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+  .about h3 {
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .about p {
+    margin: 0 0 1rem;
+    max-width: 44rem;
+    color: var(--ink);
+    font-size: 1.02rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+  .about-photo {
+    margin: 0;
+  }
+  .about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .about-built {
+    margin-top: 2.2rem;
+  }
+  .about-stack {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .about-stack li {
+    display: grid;
+    grid-template-columns: 1.35rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: start;
+    margin: 0;
+  }
+  .about-stack svg {
+    width: 20px;
+    height: 20px;
+    margin-top: 0.08rem;
+    color: var(--accent);
+    fill: currentColor;
+  }
+  .about-stack b {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .about-stack span {
+    display: block;
+    margin-top: 0.12rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .about-contact {
+    margin-top: 2.1rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+    margin: 0.15rem 0 0;
+  }
+  .about-links a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .about-links a:hover { text-decoration: underline; }
+  .method {
+    margin: 0.15rem 0 1.5rem;
+  }
+  .method h2 {
+    display: block;
+    margin: 0 0 0.35rem;
+  }
+  .method h3 {
+    margin: 0 0 0.7rem;
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    scroll-margin-top: 6.5rem;
+  }
+  .method-hero {
+    margin: 0.15rem 0 1rem;
+  }
+  .method-kicker {
+    margin: -0.25rem 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .method p,
+  .method li {
+    color: var(--ink);
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  .method p { margin: 0 0 0.7rem; max-width: 52rem; }
+  .method p.method-lead {
+    max-width: none;
+    color: var(--muted);
+  }
+  .method a {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .method-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 0.9rem 0 0.4rem;
+  }
+  .method-kpi {
+    padding: 0.7rem 0.8rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .method-kpi span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .method-kpi b {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .method-bars {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0.6rem 0 0.4rem;
+  }
+  .method-bar {
+    display: grid;
+    gap: 0.28rem;
+  }
+  .method-bar-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .method-bar span {
+    font-size: 0.92rem;
+    font-weight: 650;
+  }
+  .method-bar b {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .method-bar p {
+    margin: 0;
+    max-width: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .method-track {
+    height: 10px;
+    background: var(--track);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .method-track i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .method-table-wrap {
+    overflow-x: auto;
+    margin: 0.55rem 0 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+  }
+  .method table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .method th,
+  .method td {
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 500;
+  }
+  .method th {
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .method tr:last-child td { border-bottom: 0; }
+  .method-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0.6rem 0 0.3rem;
+    padding: 0;
+    list-style: none;
+  }
+  .method-flow li {
+    margin: 0;
+    padding: 0.7rem 0.75rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .method-flow b {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--accent);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .method-note {
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .method-arch-wrap p.method-note {
+    max-width: none;
+  }
+  .method-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.85rem;
+    margin: 0.85rem 0 0.2rem;
+  }
+  .method-toc a {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .method-toc a:hover { color: var(--accent); }
+  .method-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 0.85rem;
+    margin: 0 0 1.15rem;
+  }
+  .method-card {
+    padding: 1rem 1.05rem 0.95rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .method-card h4 {
+    margin: 0 0 0.4rem;
+    color: var(--accent);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .method-card p:last-child { margin-bottom: 0; }
+  .method-checks {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0.15rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .method-checks li {
+    margin: 0;
+  }
+  .method-checks b {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.95rem;
+  }
+  .method-checks p {
+    margin: 0;
+    max-width: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .method-arch-wrap {
+    margin: 0 0 1.1rem;
+  }
+  .method-arch-icon {
+    display: inline-flex;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+  .method-arch-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+  .method-fold {
+    margin-top: 0.4rem;
+    border-top: 1px solid var(--line);
+  }
+  .method-fold details {
+    border-bottom: 1px solid var(--line);
+  }
+  .method-fold summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 0.15rem;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 650;
+    list-style: none;
+  }
+  .method-fold summary::-webkit-details-marker { display: none; }
+  .method-fold summary::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: rotate(45deg);
+    flex: none;
+  }
+  .method-fold details[open] summary::after {
+    transform: rotate(-135deg);
+  }
+  .method-fold details p {
+    max-width: none;
+  }
+  .method-formula {
+    margin: 0;
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+  }
+  .method-pill {
+    display: inline-block;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .method-pill.is-live {
+    color: var(--up);
+    background: color-mix(in srgb, var(--up) 16%, transparent);
+  }
+  .method-pill.is-out {
+    color: var(--muted);
+    background: var(--track);
+  }
+  .method-cover {
+    display: grid;
+    gap: 0.42rem;
+    margin: 0.55rem 0 0.35rem;
+  }
+  .method-cover-row {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr) 5.4rem;
+    gap: 0.65rem;
+    align-items: center;
+  }
+  .method-cover-row span {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .method-cover-row b {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.86rem;
+  }
+  .method-arch {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0.15rem 0 0.35rem;
+    padding: 0;
+    list-style: none;
+  }
+  .method-arch li {
+    position: relative;
+    margin: 0;
+    padding: 0.85rem 0.7rem 0.75rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+  }
+  .method-arch li:not(:last-child)::after {
+    content: "›";
+    position: absolute;
+    top: 50%;
+    right: -0.48rem;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .method-arch li:nth-child(4n)::after,
+  .method-arch li:last-child::after { content: none; }
+  .method-arch span {
+    display: block;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .method-arch b {
+    display: block;
+    margin: 0.18rem 0 0.28rem;
+    font-size: 0.92rem;
+  }
+  .method-arch p {
+    margin: 0;
+    max-width: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .method table.method-metrics {
+    min-width: 52rem;
+  }
+  .method td.method-num,
+  .method th.method-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .weight-list {
+    list-style: none;
+    margin: 0.4rem 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .weight-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .weight-list b {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    display: inline-block;
+    margin: 1.15rem 0 0.75rem;
+    padding: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+  }
+  .chart-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.15rem 0 0.75rem;
+  }
+  .chart-lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+    font-weight: 500;
+  }
+  .hero-pill {
+    margin: 0;
+    padding: 0.38rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .top-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) minmax(18rem, 1fr);
+    align-items: stretch;
+    gap: 0.85rem 1rem;
+    margin: 0 0 0.85rem;
+  }
+  .podium {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+  }
+  .podium-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  .podium-photo {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .podium-photo .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 16px;
+    background: var(--card);
+  }
+  .podium-photo .art img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    transform: none;
+    border-radius: 16px;
+  }
+  .podium-photo .art[data-artist="ariana_grande"] img {
+    object-position: 50% 8%;
+  }
+  .podium-photo .buddy {
+    display: none;
+  }
+  .podium-rank {
+    position: absolute;
+    z-index: 2;
+    top: 0.45rem;
+    left: 0.45rem;
+    padding: 0.14rem 0.42rem;
+    border-radius: 999px;
+    background: rgba(28, 22, 48, 0.72);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .podium-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    align-items: start;
+    gap: 0.12rem 0.55rem;
+    padding: 0.48rem 0.05rem 0.15rem;
+  }
+  .podium-meta h3 {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    min-width: 0;
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .podium-mom {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .podium-mom.up { color: var(--up); }
+  .podium-mom.down { color: var(--down); }
+  .podium-score {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    color: var(--accent);
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    text-align: right;
+  }
+  .podium-bar {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    height: 5px;
+    margin-top: 0.38rem;
+    background: var(--track);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .podium-bar span {
+    display: block;
+    height: 100%;
+    background: var(--bar-color, var(--accent));
+    border-radius: 999px;
+  }
+  .top-reach {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0.72rem 0.95rem 0.45rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .top-reach-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.45rem 0.8rem;
+    flex-wrap: nowrap;
+    margin: 0 0 0.4rem;
+  }
+  .top-reach h2 {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 1.12rem;
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.22em;
+  }
+  .top-reach-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0 0 0.4rem;
+    padding: 0;
+    list-style: none;
+  }
+  .top-reach-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .top-reach-swatch {
+    width: 0.85rem;
+    height: 0.18rem;
+    border-radius: 999px;
+    background: var(--line-color, var(--accent));
+  }
+  .top-reach-toggle {
+    display: inline-flex;
+    flex: none;
+    padding: 0.12rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--sheet);
+  }
+  .top-reach-toggle button {
+    margin: 0;
+    padding: 0.18rem 0.62rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: 700 0.74rem var(--sans);
+    cursor: pointer;
+  }
+  .top-reach-toggle button[aria-pressed="true"] {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .top-reach svg {
+    display: block;
+    width: 100%;
+    flex: 1 1 auto;
+    height: 0;
+    min-height: 0;
+  }
+  .top-reach-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .top-reach-axis {
+    fill: var(--muted);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .top-reach-line {
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .top-reach-gap {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 1.4 7;
+  }
+  .top-reach-latest {
+    stroke: var(--card);
+    stroke-width: 1.4;
+  }
+  .top-reach-hover {
+    stroke: var(--card);
+    stroke-width: 1.4;
+    pointer-events: none;
+  }
+  .top-reach-hover[hidden] { display: none; }
+  .top-reach-hit {
+    fill: transparent;
+    cursor: pointer;
+  }
+  .rank-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin: 0.7rem 0 0.45rem;
+  }
+  .rank-copy { min-width: 0; }
+  .rank-intro h2 {
+    display: block;
+    margin: 0 0 0.18rem;
+  }
+  .rank-count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .search-wrap { display: block; }
+  .artist-search {
+    width: min(16rem, 70vw);
+    padding: 0.48rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font: 500 0.9rem var(--sans);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .score-line {
+    margin: 0 0 0.85rem;
+    width: 100%;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  .tip-pop {
+    position: fixed;
+    z-index: 30;
+    max-width: 16.5rem;
+    padding: 0.4rem 0.65rem;
+    background: var(--tip);
+    color: var(--tip-ink);
+    border: 1px solid var(--tip-line);
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.35;
+    pointer-events: none;
+  }
+  .tip-pop[hidden] { display: none; }
+  .board-scroll {
+    margin: 0.2rem 0 0;
+    overflow-x: auto;
+  }
+  .board {
+    background: var(--card);
+    width: 100%;
+    min-width: 70rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cols {
+    display: grid;
+    width: 100%;
+    grid-template-columns:
+      2.5rem
+      2.2rem
+      11.5rem
+      repeat(9, minmax(5.2rem, 1fr));
+    column-gap: 0.5rem;
+    align-items: center;
+  }
+  .board-head {
+    padding: 0.7rem 0.75rem 0.55rem;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .board-head span { text-align: right; white-space: normal; }
+  .board-head span:nth-child(1),
+  .board-head span:nth-child(2),
+  .board-head span:nth-child(3) { text-align: left; }
+  .board-head .reach-head { text-align: center; }
+  .board-head [data-tip] {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.22em;
+  }
+  .peer {
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+  }
+  .peer[hidden] { display: none; }
+  .peer .cols {
+    padding: 0.42rem 0.75rem;
+  }
+  .peer:hover { background: var(--hover); }
+  .rank {
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .art {
+    position: relative;
+    width: 2.35rem;
+    height: 2.35rem;
+    display: block;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--accent-soft);
+  }
+  .art img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    transform: scale(1.18);
+    transform-origin: 50% 22%;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+  .art img ~ .buddy { visibility: hidden; }
+  .who {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .buddy {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .score {
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.22rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .score-bar {
+    display: block;
+    width: 3.4rem;
+    height: 4px;
+    background: var(--track);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .score-bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .peer-toggle {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .caret {
+    display: inline-block;
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-left: 0.35rem;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-0.15rem) rotate(45deg);
+    flex: none;
+  }
+  .peer.is-open .caret { transform: translateY(0.1rem) rotate(-135deg); }
+  .metric {
+    justify-self: end;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .metric.named {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.18em;
+  }
+  a.metric {
+    cursor: pointer;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .metric b {
+    font-weight: 400;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .metric.up b { color: var(--up); }
+  .metric.down b { color: var(--down); }
+  .spark svg {
+    width: min(100%, 280px);
+    height: 42px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .board .spark {
+    display: block;
+    justify-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .board .spark svg {
+    width: 100%;
+    height: 32px;
+    display: block;
+    margin: 0 auto;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .spark { color: var(--accent); }
+  .peer:has(.metric.up) .spark { color: var(--up); }
+  .peer:has(.metric.down) .spark { color: var(--down); }
+  .spark polyline,
+  .spark circle {
+    stroke: currentColor;
+    fill: currentColor;
+  }
+  .spark polyline { fill: none; }
+  .spark polyline[stroke="#2f8f5b"],
+  .spark circle[fill="#2f8f5b"] { stroke: var(--up); fill: var(--up); }
+  .spark polyline[stroke="#c45c6a"],
+  .spark circle[fill="#c45c6a"] { stroke: var(--down); fill: var(--down); }
+  .spark polyline[stroke="#6b3d9a"],
+  .spark circle[fill="#6b3d9a"] { stroke: var(--accent); fill: var(--accent); }
+  .spark polyline { fill: none; }
+  .board .spark-scale {
+    display: none;
+    margin: 0;
+    padding: 0 0.8rem 0.45rem;
+  }
+  .board .peer.is-open .spark-scale {
+    display: block;
+  }
+  .spark-scale {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .note {
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.45;
+    max-width: none;
+    margin: 0.75rem 0 0;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: none;
+  }
+  main svg {
+    width: 100%;
+    height: auto;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  .reach {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+  .reach li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0.2rem;
+    border-top: 2px dotted var(--line);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .reach .name { min-width: 0; font-weight: 700; }
+    .reach a { color: var(--accent); font-weight: 600; }
+  .sounds-page { margin: 0.15rem 0 0; }
+  .sounds-lead {
+    margin: 0.15rem 0 0.85rem;
+    width: 100%;
+    max-width: none;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .sounds-intro { margin-top: 0; }
+  .sounds-toolbar {
+    display: flex;
+    align-items: center;
+    margin: 0 0 0.55rem;
+  }
+  .sounds-toggle {
+    display: inline-flex;
+    padding: 0.12rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--sheet);
+  }
+  .sounds-toggle button {
+    margin: 0;
+    padding: 0.28rem 0.72rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: 700 0.78rem var(--sans);
+    cursor: pointer;
+  }
+  .sounds-toggle button[aria-pressed="true"] {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .sounds-search {
+    width: min(16rem, 70vw);
+    padding: 0.48rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font: 500 0.9rem var(--sans);
+  }
+  .sounds-count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .sound-creations-head {
+    grid-column: 4 / 6;
+    text-align: right;
+  }
+  .sound-board {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .sound-board[hidden] { display: none; }
+  .sound-head-row,
+  .sound-row,
+  .sound-artist-main {
+    display: grid;
+    grid-template-columns: 2.1rem 2.35rem minmax(9rem, 1.3fr) minmax(6rem, 1fr) 8.6rem;
+    column-gap: 0.65rem;
+    align-items: center;
+  }
+  .sound-head-row {
+    padding: 0.62rem 0.75rem 0.48rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sound-head-row span:last-child { text-align: right; }
+  .sound-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sound-row,
+  .sound-artist {
+    border-bottom: 1px solid var(--line);
+  }
+  .sound-row:last-child,
+  .sound-artist:last-child { border-bottom: 0; }
+  .sound-row {
+    padding: 0.42rem 0.75rem;
+  }
+  .sound-row:hover,
+  .sound-artist:hover { background: var(--hover); }
+  .sound-row[hidden],
+  .sound-artist[hidden] { display: none; }
+  .sound-rank {
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .sound-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+  }
+  .sound-title {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .sound-title:hover { text-decoration: underline; }
+  .sound-artist-name,
+  .sound-sub {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .sound-bar {
+    display: block;
+    height: 8px;
+    background: var(--track);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .sound-bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .sound-bar.is-empty { background: transparent; }
+  .sound-count {
+    justify-self: end;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--ink);
+  }
+  .sound-count.is-missing,
+  .sound-count.is-idle {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sound-artist-main {
+    width: 100%;
+    padding: 0.42rem 0.75rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sound-artist-main:disabled { cursor: default; }
+  .sound-artist-name {
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .sound-breakdown {
+    list-style: none;
+    margin: 0;
+    padding: 0 0.75rem 0.45rem 5.1rem;
+  }
+  .sound-breakdown[hidden] { display: none; }
+  .sound-breakdown li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.6rem;
+    gap: 0.65rem;
+    padding: 0.28rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .sound-empty {
+    margin: 0.8rem 0 0;
+    color: var(--muted);
+  }
+  @media (max-width: 1080px) {
+    .top-stage {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+    .podium {
+      width: min(100%, 42rem);
+    }
+    .top-reach { height: auto; }
+    .top-reach svg { height: auto; min-height: 0; }
+  }
+  @media (max-width: 820px) {
+    main { width: auto; margin: 0.7rem 12px 32px; }
+    .sheet { padding: 0.2rem 4px 4px; }
+    .mast-bar {
+      width: auto;
+      padding: 0.55rem 12px;
+      align-items: flex-start;
+    }
+    .mast-brand { gap: 0.45rem 0.65rem; }
+    .sections { justify-content: flex-end; }
+    .chart-hero,
+    .rank-intro { grid-template-columns: 1fr; display: grid; }
+    .top-stage {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+    .top-reach { padding: 0.75rem 0.75rem 0.65rem; height: auto; }
+    .top-reach h2 { font-size: 1.02rem; }
+    .top-reach svg { height: auto; min-height: 0; }
+    .podium {
+      width: min(100%, 42rem);
+      gap: 0.5rem;
+    }
+    .podium-meta h3 { font-size: 0.82rem; min-height: 2.4em; }
+    .podium-score { font-size: 1.05rem; }
+    .podium-mom { font-size: 0.7rem; }
+    .hero-pill { justify-self: start; }
+    .method-kpis,
+    .method-flow,
+    .method-grid,
+    .about-layout { grid-template-columns: 1fr; }
+    .about-photo { max-width: 22rem; order: -1; }
+    .about-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .method-arch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .method-arch li:not(:last-child)::after { content: none; }
+    .method-cover-row { grid-template-columns: 7.5rem minmax(0, 1fr) 4.6rem; }
+  }
+  @media (max-width: 420px) {
+    .artist-search { width: 100%; }
+    .sounds-lead { white-space: normal; }
+    .about-stack { grid-template-columns: 1fr; }
+    .method-kpis,
+    .method-flow,
+    .method-arch,
+    .method-grid { grid-template-columns: 1fr; }
+    .method-arch li:not(:last-child)::after { content: none; }
+    .method-cover-row { grid-template-columns: minmax(0, 1fr) 4.6rem; }
+    .method-cover-row > span:first-child { grid-column: 1; grid-row: 1; }
+    .method-cover-row b { grid-column: 2; grid-row: 1; }
+    .method-cover-row .method-track { grid-column: 1 / -1; grid-row: 2; }
+    .sounds-search { width: 100%; }
+    .sound-head-row,
+    .sound-row,
+    .sound-artist-main {
+      grid-template-columns: 1.6rem 2.2rem minmax(0, 1fr) auto;
+      row-gap: 0.28rem;
+    }
+    .sound-creations-head { grid-column: 4; }
+    .sound-copy { grid-column: 3; }
+    .sound-count { grid-column: 4; grid-row: 1; }
+    .sound-row .sound-bar,
+    .sound-artist-main .sound-bar {
+      display: block;
+      grid-column: 3 / 5;
+      grid-row: 2;
+    }
+    .sound-breakdown { padding-left: 4.4rem; }
+    .top-reach h2 { font-size: 0.92rem; }
+    .top-reach-toggle button { padding: 0.16rem 0.48rem; }
+  }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-bar">
+    <div class="mast-brand">
+      <h1 class="logo"><a href="index.html">Pop Off!</a></h1>
+      <div class="mast-meta">
+        <p class="logo-chart">The daily pop chart.</p>
+        <p class="dateline">20 December 2026</p>
+      </div>
+    </div>
+    <nav class="sections" aria-label="Sections"><a href="index.html" aria-current="page">Rankings</a><a href="sounds.html">Sounds</a><a href="methodology.html">Methodology</a><a href="about.html">About</a><a class="github" href="https://github.com/SurivivalOfTheFittest/pop_off" aria-label="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></nav>
+  </div>
+</header>
+<main>
+  <div class="sheet">
+  <div class="chart-hero">
+    <p class="chart-lead">Streaming reach, momentum and fan engagement.</p>
+    <p class="hero-pill">35 artists · Kworb & TikTok</p>
+  </div>
+  <div class="top-stage">
+  <section class="podium" aria-label="Top three"><article class="podium-card"><div class="podium-photo"><span class="podium-rank">#1</span><span class="art" data-artist="ariana_grande"><img src="stickers/artists/ariana_grande.jpg?v=1797879339" alt="" draggable="false" style="object-fit:cover;object-position:50% 8%;transform:none" onerror="this.remove()"><span class="buddy" aria-hidden="true">AG</span></span></div><div class="podium-meta"><h3>Ariana Grande</h3><p class="podium-score" style="color:#c9a6ef">80.0</p><p class="podium-mom up">+28.8% momentum</p><div class="podium-bar" aria-hidden="true" style="--bar-color:#c9a6ef"><span style="width:80.0%"></span></div></div></article><article class="podium-card"><div class="podium-photo"><span class="podium-rank">#2</span><span class="art" data-artist="olivia_rodrigo"><img src="stickers/artists/olivia_rodrigo.jpg?v=1797880460" alt="" draggable="false" style="object-fit:cover;object-position:center;transform:none" onerror="this.remove()"><span class="buddy" aria-hidden="true">OR</span></span></div><div class="podium-meta"><h3>Olivia Rodrigo</h3><p class="podium-score" style="color:#7ec8ff">76.7</p><p class="podium-mom up">+7.5% momentum</p><div class="podium-bar" aria-hidden="true" style="--bar-color:#7ec8ff"><span style="width:76.7%"></span></div></div></article><article class="podium-card"><div class="podium-photo"><span class="podium-rank">#3</span><span class="art" data-artist="taylor_swift"><img src="stickers/artists/taylor_swift.jpg?v=1797883472" alt="" draggable="false" style="object-fit:cover;object-position:center;transform:none" onerror="this.remove()"><span class="buddy" aria-hidden="true">TS</span></span></div><div class="podium-meta"><h3>Taylor Swift</h3><p class="podium-score" style="color:#f0c36a">71.6</p><p class="podium-mom up">+0.7% momentum</p><div class="podium-bar" aria-hidden="true" style="--bar-color:#f0c36a"><span style="width:71.6%"></span></div></div></article></section>
+  <section class="top-reach" aria-label="Monthly listeners for the top three" data-chart="{&quot;start&quot;:&quot;2026-11-21&quot;,&quot;end&quot;:&quot;2026-12-20&quot;,&quot;ticks&quot;:[&quot;2026-11-21&quot;,&quot;2026-11-26&quot;,&quot;2026-12-01&quot;,&quot;2026-12-06&quot;,&quot;2026-12-11&quot;,&quot;2026-12-16&quot;,&quot;2026-12-20&quot;],&quot;series&quot;:[{&quot;key&quot;:&quot;ariana_grande&quot;,&quot;name&quot;:&quot;Ariana Grande&quot;,&quot;color&quot;:&quot;#c9a6ef&quot;,&quot;points&quot;:[{&quot;date&quot;:&quot;2026-11-21&quot;,&quot;listeners&quot;:96578997.0,&quot;index&quot;:100.0},{&quot;date&quot;:&quot;2026-11-22&quot;,&quot;listeners&quot;:96956614.0,&quot;index&quot;:100.39099287808922},{&quot;date&quot;:&quot;2026-11-23&quot;,&quot;listeners&quot;:97635481.0,&quot;index&quot;:101.09390657680986},{&quot;date&quot;:&quot;2026-11-27&quot;,&quot;listeners&quot;:99948600.0,&quot;index&quot;:103.48896044136801},{&quot;date&quot;:&quot;2026-12-02&quot;,&quot;listeners&quot;:104321128.0,&quot;index&quot;:108.01637130275851},{&quot;date&quot;:&quot;2026-12-03&quot;,&quot;listeners&quot;:106199659.0,&quot;index&quot;:109.96144327322015},{&quot;date&quot;:&quot;2026-12-04&quot;,&quot;listeners&quot;:106199659.0,&quot;index&quot;:109.96144327322015},{&quot;date&quot;:&quot;2026-12-05&quot;,&quot;listeners&quot;:107391473.0,&quot;index&quot;:111.19547348374306},{&quot;date&quot;:&quot;2026-12-07&quot;,&quot;listeners&quot;:109966838.0,&quot;index&quot;:113.86206257660763},{&quot;date&quot;:&quot;2026-12-08&quot;,&quot;listeners&quot;:111434234.0,&quot;index&quot;:115.38143640071144},{&quot;date&quot;:&quot;2026-12-10&quot;,&quot;listeners&quot;:113936913.0,&quot;index&quot;:117.97276482380532},{&quot;date&quot;:&quot;2026-12-11&quot;,&quot;listeners&quot;:114587805.0,&quot;index&quot;:118.64671259735697},{&quot;date&quot;:&quot;2026-12-12&quot;,&quot;listeners&quot;:115404901.0,&quot;index&quot;:119.49275161762138},{&quot;date&quot;:&quot;2026-12-14&quot;,&quot;listeners&quot;:116525383.0,&quot;index&quot;:120.652923119506},{&quot;date&quot;:&quot;2026-12-18&quot;,&quot;listeners&quot;:119121187.0,&quot;index&quot;:123.34067519877019},{&quot;date&quot;:&quot;2026-12-19&quot;,&quot;listeners&quot;:119681099.0,&quot;index&quot;:123.9204202959366},{&quot;date&quot;:&quot;2026-12-20&quot;,&quot;listeners&quot;:121517735.0,&quot;index&quot;:125.82211326961699}]},{&quot;key&quot;:&quot;olivia_rodrigo&quot;,&quot;name&quot;:&quot;Olivia Rodrigo&quot;,&quot;color&quot;:&quot;#7ec8ff&quot;,&quot;points&quot;:[{&quot;date&quot;:&quot;2026-11-21&quot;,&quot;listeners&quot;:75059366.0,&quot;index&quot;:100.0},{&quot;date&quot;:&quot;2026-11-22&quot;,&quot;listeners&quot;:74952590.0,&quot;index&quot;:99.85774460178627},{&quot;date&quot;:&quot;2026-11-23&quot;,&quot;listeners&quot;:74984614.0,&quot;index&quot;:99.90040949719719},{&quot;date&quot;:&quot;2026-11-27&quot;,&quot;listeners&quot;:74990074.0,&quot;index&quot;:99.90768373929511},{&quot;date&quot;:&quot;2026-12-02&quot;,&quot;listeners&quot;:74855637.0,&quot;index&quot;:99.72857617795492},{&quot;date&quot;:&quot;2026-12-03&quot;,&quot;listeners&quot;:75127788.0,&quot;index&quot;:100.09115717817281},{&quot;date&quot;:&quot;2026-12-04&quot;,&quot;listeners&quot;:75127788.0,&quot;index&quot;:100.09115717817281},{&quot;date&quot;:&quot;2026-12-05&quot;,&quot;listeners&quot;:75432562.0,&quot;index&quot;:100.49720110878634},{&quot;date&quot;:&quot;2026-12-07&quot;,&quot;listeners&quot;:76220729.0,&quot;index&quot;:101.54725927208071},{&quot;date&quot;:&quot;2026-12-08&quot;,&quot;listeners&quot;:76631361.0,&quot;index&quot;:102.09433556899481},{&quot;date&quot;:&quot;2026-12-10&quot;,&quot;listeners&quot;:77651315.0,&quot;index&quot;:103.4531986321334},{&quot;date&quot;:&quot;2026-12-11&quot;,&quot;listeners&quot;:77964892.0,&quot;index&quot;:103.87097061278135},{&quot;date&quot;:&quot;2026-12-12&quot;,&quot;listeners&quot;:78281780.0,&quot;index&quot;:104.2931537684451},{&quot;date&quot;:&quot;2026-12-14&quot;,&quot;listeners&quot;:78733837.0,&quot;index&quot;:104.8954197135105},{&quot;date&quot;:&quot;2026-12-18&quot;,&quot;listeners&quot;:79768737.0,&quot;index&quot;:106.27419501518305},{&quot;date&quot;:&quot;2026-12-19&quot;,&quot;listeners&quot;:79964106.0,&quot;index&quot;:106.53448098668993},{&quot;date&quot;:&quot;2026-12-20&quot;,&quot;listeners&quot;:80643134.0,&quot;index&quot;:107.43913557703112}]},{&quot;key&quot;:&quot;taylor_swift&quot;,&quot;name&quot;:&quot;Taylor Swift&quot;,&quot;color&quot;:&quot;#f0c36a&quot;,&quot;points&quot;:[{&quot;date&quot;:&quot;2026-11-21&quot;,&quot;listeners&quot;:96275730.0,&quot;index&quot;:100.0},{&quot;date&quot;:&quot;2026-11-22&quot;,&quot;listeners&quot;:96181268.0,&quot;index&quot;:99.90188389119459},{&quot;date&quot;:&quot;2026-11-23&quot;,&quot;listeners&quot;:96189640.0,&quot;index&quot;:99.91057974839558},{&quot;date&quot;:&quot;2026-11-27&quot;,&quot;listeners&quot;:96102246.0,&quot;index&quot;:99.81980505367241},{&quot;date&quot;:&quot;2026-12-02&quot;,&quot;listeners&quot;:95843851.0,&quot;index&quot;:99.55141446343747},{&quot;date&quot;:&quot;2026-12-03&quot;,&quot;listeners&quot;:96283890.0,&quot;index&quot;:100.00847565632584},{&quot;date&quot;:&quot;2026-12-04&quot;,&quot;listeners&quot;:96283890.0,&quot;index&quot;:100.00847565632584},{&quot;date&quot;:&quot;2026-12-05&quot;,&quot;listeners&quot;:96789852.0,&quot;index&quot;:100.53400997323001},{&quot;date&quot;:&quot;2026-12-07&quot;,&quot;listeners&quot;:97631159.0,&quot;index&quot;:101.4078615659419},{&quot;date&quot;:&quot;2026-12-08&quot;,&quot;listeners&quot;:97918392.0,&quot;index&quot;:101.70620570729508},{&quot;date&quot;:&quot;2026-12-10&quot;,&quot;listeners&quot;:98886681.0,&quot;index&quot;:102.71195139211098},{&quot;date&quot;:&quot;2026-12-11&quot;,&quot;listeners&quot;:99108768.0,&quot;index&quot;:102.9426294664294},{&quot;date&quot;:&quot;2026-12-12&quot;,&quot;listeners&quot;:99202957.0,&quot;index&quot;:103.04046201467389},{&quot;date&quot;:&quot;2026-12-14&quot;,&quot;listeners&quot;:99370533.0,&quot;index&quot;:103.21452041963224},{&quot;date&quot;:&quot;2026-12-18&quot;,&quot;listeners&quot;:99556713.0,&quot;index&quot;:103.40790249006682},{&quot;date&quot;:&quot;2026-12-19&quot;,&quot;listeners&quot;:99536859.0,&quot;index&quot;:103.387280470374},{&quot;date&quot;:&quot;2026-12-20&quot;,&quot;listeners&quot;:99823284.0,&quot;index&quot;:103.68478535556157}]}]}"><div class="top-reach-head"><h2 tabindex="0" data-tip="Captured days 2026-11-21 to 2026-12-20. Unread days are not observations. A dotted line only bridges the last reading and the next one.">Monthly listeners · Last 30 days</h2><div class="top-reach-toggle" role="group" aria-label="Monthly listeners"><button type="button" data-mode="absolute" aria-pressed="true">Absolute</button><button type="button" data-mode="indexed" aria-pressed="false">Indexed</button></div></div><ul class="top-reach-legend"><li><span class="top-reach-swatch" style="--line-color:#c9a6ef" aria-hidden="true"></span>Ariana Grande</li><li><span class="top-reach-swatch" style="--line-color:#7ec8ff" aria-hidden="true"></span>Olivia Rodrigo</li><li><span class="top-reach-swatch" style="--line-color:#f0c36a" aria-hidden="true"></span>Taylor Swift</li></ul><svg viewBox="0 0 720 248" role="img" aria-label="Monthly listeners for Ariana Grande, Olivia Rodrigo, and Taylor Swift on captured days of the past month, 2026-11-21 to 2026-12-20. Unread days are not observations. A dotted line only bridges the last reading and the next one."><line class="top-reach-grid" x1="58.0" y1="212.0" x2="704.0" y2="212.0"/><text class="top-reach-axis" x="50.0" y="215.5" text-anchor="end">70M</text><line class="top-reach-grid" x1="58.0" y1="162.5" x2="704.0" y2="162.5"/><text class="top-reach-axis" x="50.0" y="166.0" text-anchor="end">85M</text><line class="top-reach-grid" x1="58.0" y1="113.0" x2="704.0" y2="113.0"/><text class="top-reach-axis" x="50.0" y="116.5" text-anchor="end">100M</text><line class="top-reach-grid" x1="58.0" y1="63.5" x2="704.0" y2="63.5"/><text class="top-reach-axis" x="50.0" y="67.0" text-anchor="end">115M</text><line class="top-reach-grid" x1="58.0" y1="14.0" x2="704.0" y2="14.0"/><text class="top-reach-axis" x="50.0" y="17.5" text-anchor="end">130M</text><text class="top-reach-axis" x="58.0" y="236.0" text-anchor="start">21 Nov</text><text class="top-reach-axis" x="169.4" y="236.0" text-anchor="middle">26 Nov</text><text class="top-reach-axis" x="280.8" y="236.0" text-anchor="middle">1 Dec</text><text class="top-reach-axis" x="392.1" y="236.0" text-anchor="middle">6 Dec</text><text class="top-reach-axis" x="503.5" y="236.0" text-anchor="middle">11 Dec</text><text class="top-reach-axis" x="614.9" y="236.0" text-anchor="middle">16 Dec</text><text class="top-reach-axis" x="704.0" y="236.0" text-anchor="end">20 Dec</text><line class="top-reach-gap" stroke="#c9a6ef" x1="102.6" y1="120.8" x2="191.7" y2="113.2"/><line class="top-reach-gap" stroke="#c9a6ef" x1="191.7" y1="113.2" x2="303.0" y2="98.7"/><line class="top-reach-gap" stroke="#c9a6ef" x1="369.9" y1="88.6" x2="414.4" y2="80.1"/><line class="top-reach-gap" stroke="#c9a6ef" x1="436.7" y1="75.3" x2="481.2" y2="67.0"/><line class="top-reach-gap" stroke="#c9a6ef" x1="525.8" y1="62.2" x2="570.3" y2="58.5"/><line class="top-reach-gap" stroke="#c9a6ef" x1="570.3" y1="58.5" x2="659.4" y2="49.9"/><polyline class="top-reach-line" stroke="#c9a6ef" points="58.0,124.3 80.3,123.0 102.6,120.8"/><polyline class="top-reach-line" stroke="#c9a6ef" points="303.0,98.7 325.3,92.5 347.6,92.5 369.9,88.6"/><polyline class="top-reach-line" stroke="#c9a6ef" points="414.4,80.1 436.7,75.3"/><polyline class="top-reach-line" stroke="#c9a6ef" points="481.2,67.0 503.5,64.9 525.8,62.2"/><polyline class="top-reach-line" stroke="#c9a6ef" points="659.4,49.9 681.7,48.1 704.0,42.0"/><circle class="top-reach-latest" cx="704.0" cy="42.0" r="3.6" fill="#c9a6ef"/><circle class="top-reach-hit" cx="58.0" cy="124.3" r="9" data-tip="Ariana Grande · 21 November 2026 · 96,578,997 monthly listeners" data-series="ariana_grande" data-date="2026-11-21"/><circle class="top-reach-hit" cx="80.3" cy="123.0" r="9" data-tip="Ariana Grande · 22 November 2026 · 96,956,614 monthly listeners" data-series="ariana_grande" data-date="2026-11-22"/><circle class="top-reach-hit" cx="102.6" cy="120.8" r="9" data-tip="Ariana Grande · 23 November 2026 · 97,635,481 monthly listeners" data-series="ariana_grande" data-date="2026-11-23"/><circle class="top-reach-hit" cx="191.7" cy="113.2" r="9" data-tip="Ariana Grande · 27 November 2026 · 99,948,600 monthly listeners" data-series="ariana_grande" data-date="2026-11-27"/><circle class="top-reach-hit" cx="303.0" cy="98.7" r="9" data-tip="Ariana Grande · 2 December 2026 · 104,321,128 monthly listeners" data-series="ariana_grande" data-date="2026-12-02"/><circle class="top-reach-hit" cx="325.3" cy="92.5" r="9" data-tip="Ariana Grande · 3 December 2026 · 106,199,659 monthly listeners" data-series="ariana_grande" data-date="2026-12-03"/><circle class="top-reach-hit" cx="347.6" cy="92.5" r="9" data-tip="Ariana Grande · 4 December 2026 · 106,199,659 monthly listeners" data-series="ariana_grande" data-date="2026-12-04"/><circle class="top-reach-hit" cx="369.9" cy="88.6" r="9" data-tip="Ariana Grande · 5 December 2026 · 107,391,473 monthly listeners" data-series="ariana_grande" data-date="2026-12-05"/><circle class="top-reach-hit" cx="414.4" cy="80.1" r="9" data-tip="Ariana Grande · 7 December 2026 · 109,966,838 monthly listeners" data-series="ariana_grande" data-date="2026-12-07"/><circle class="top-reach-hit" cx="436.7" cy="75.3" r="9" data-tip="Ariana Grande · 8 December 2026 · 111,434,234 monthly listeners" data-series="ariana_grande" data-date="2026-12-08"/><circle class="top-reach-hit" cx="481.2" cy="67.0" r="9" data-tip="Ariana Grande · 10 December 2026 · 113,936,913 monthly listeners" data-series="ariana_grande" data-date="2026-12-10"/><circle class="top-reach-hit" cx="503.5" cy="64.9" r="9" data-tip="Ariana Grande · 11 December 2026 · 114,587,805 monthly listeners" data-series="ariana_grande" data-date="2026-12-11"/><circle class="top-reach-hit" cx="525.8" cy="62.2" r="9" data-tip="Ariana Grande · 12 December 2026 · 115,404,901 monthly listeners" data-series="ariana_grande" data-date="2026-12-12"/><circle class="top-reach-hit" cx="570.3" cy="58.5" r="9" data-tip="Ariana Grande · 14 December 2026 · 116,525,383 monthly listeners" data-series="ariana_grande" data-date="2026-12-14"/><circle class="top-reach-hit" cx="659.4" cy="49.9" r="9" data-tip="Ariana Grande · 18 December 2026 · 119,121,187 monthly listeners" data-series="ariana_grande" data-date="2026-12-18"/><circle class="top-reach-hit" cx="681.7" cy="48.1" r="9" data-tip="Ariana Grande · 19 December 2026 · 119,681,099 monthly listeners" data-series="ariana_grande" data-date="2026-12-19"/><circle class="top-reach-hit" cx="704.0" cy="42.0" r="9" data-tip="Ariana Grande · 20 December 2026 · 121,517,735 monthly listeners" data-series="ariana_grande" data-date="2026-12-20"/><line class="top-reach-gap" stroke="#7ec8ff" x1="102.6" y1="195.6" x2="191.7" y2="195.5"/><line class="top-reach-gap" stroke="#7ec8ff" x1="191.7" y1="195.5" x2="303.0" y2="196.0"/><line class="top-reach-gap" stroke="#7ec8ff" x1="369.9" y1="194.1" x2="414.4" y2="191.5"/><line class="top-reach-gap" stroke="#7ec8ff" x1="436.7" y1="190.1" x2="481.2" y2="186.8"/><line class="top-reach-gap" stroke="#7ec8ff" x1="525.8" y1="184.7" x2="570.3" y2="183.2"/><line class="top-reach-gap" stroke="#7ec8ff" x1="570.3" y1="183.2" x2="659.4" y2="179.8"/><polyline class="top-reach-line" stroke="#7ec8ff" points="58.0,195.3 80.3,195.7 102.6,195.6"/><polyline class="top-reach-line" stroke="#7ec8ff" points="303.0,196.0 325.3,195.1 347.6,195.1 369.9,194.1"/><polyline class="top-reach-line" stroke="#7ec8ff" points="414.4,191.5 436.7,190.1"/><polyline class="top-reach-line" stroke="#7ec8ff" points="481.2,186.8 503.5,185.7 525.8,184.7"/><polyline class="top-reach-line" stroke="#7ec8ff" points="659.4,179.8 681.7,179.1 704.0,176.9"/><circle class="top-reach-latest" cx="704.0" cy="176.9" r="3.6" fill="#7ec8ff"/><circle class="top-reach-hit" cx="58.0" cy="195.3" r="9" data-tip="Olivia Rodrigo · 21 November 2026 · 75,059,366 monthly listeners" data-series="olivia_rodrigo" data-date="2026-11-21"/><circle class="top-reach-hit" cx="80.3" cy="195.7" r="9" data-tip="Olivia Rodrigo · 22 November 2026 · 74,952,590 monthly listeners" data-series="olivia_rodrigo" data-date="2026-11-22"/><circle class="top-reach-hit" cx="102.6" cy="195.6" r="9" data-tip="Olivia Rodrigo · 23 November 2026 · 74,984,614 monthly listeners" data-series="olivia_rodrigo" data-date="2026-11-23"/><circle class="top-reach-hit" cx="191.7" cy="195.5" r="9" data-tip="Olivia Rodrigo · 27 November 2026 · 74,990,074 monthly listeners" data-series="olivia_rodrigo" data-date="2026-11-27"/><circle class="top-reach-hit" cx="303.0" cy="196.0" r="9" data-tip="Olivia Rodrigo · 2 December 2026 · 74,855,637 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-02"/><circle class="top-reach-hit" cx="325.3" cy="195.1" r="9" data-tip="Olivia Rodrigo · 3 December 2026 · 75,127,788 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-03"/><circle class="top-reach-hit" cx="347.6" cy="195.1" r="9" data-tip="Olivia Rodrigo · 4 December 2026 · 75,127,788 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-04"/><circle class="top-reach-hit" cx="369.9" cy="194.1" r="9" data-tip="Olivia Rodrigo · 5 December 2026 · 75,432,562 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-05"/><circle class="top-reach-hit" cx="414.4" cy="191.5" r="9" data-tip="Olivia Rodrigo · 7 December 2026 · 76,220,729 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-07"/><circle class="top-reach-hit" cx="436.7" cy="190.1" r="9" data-tip="Olivia Rodrigo · 8 December 2026 · 76,631,361 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-08"/><circle class="top-reach-hit" cx="481.2" cy="186.8" r="9" data-tip="Olivia Rodrigo · 10 December 2026 · 77,651,315 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-10"/><circle class="top-reach-hit" cx="503.5" cy="185.7" r="9" data-tip="Olivia Rodrigo · 11 December 2026 · 77,964,892 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-11"/><circle class="top-reach-hit" cx="525.8" cy="184.7" r="9" data-tip="Olivia Rodrigo · 12 December 2026 · 78,281,780 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-12"/><circle class="top-reach-hit" cx="570.3" cy="183.2" r="9" data-tip="Olivia Rodrigo · 14 December 2026 · 78,733,837 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-14"/><circle class="top-reach-hit" cx="659.4" cy="179.8" r="9" data-tip="Olivia Rodrigo · 18 December 2026 · 79,768,737 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-18"/><circle class="top-reach-hit" cx="681.7" cy="179.1" r="9" data-tip="Olivia Rodrigo · 19 December 2026 · 79,964,106 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-19"/><circle class="top-reach-hit" cx="704.0" cy="176.9" r="9" data-tip="Olivia Rodrigo · 20 December 2026 · 80,643,134 monthly listeners" data-series="olivia_rodrigo" data-date="2026-12-20"/><line class="top-reach-gap" stroke="#f0c36a" x1="102.6" y1="125.6" x2="191.7" y2="125.9"/><line class="top-reach-gap" stroke="#f0c36a" x1="191.7" y1="125.9" x2="303.0" y2="126.7"/><line class="top-reach-gap" stroke="#f0c36a" x1="369.9" y1="123.6" x2="414.4" y2="120.8"/><line class="top-reach-gap" stroke="#f0c36a" x1="436.7" y1="119.9" x2="481.2" y2="116.7"/><line class="top-reach-gap" stroke="#f0c36a" x1="525.8" y1="115.6" x2="570.3" y2="115.1"/><line class="top-reach-gap" stroke="#f0c36a" x1="570.3" y1="115.1" x2="659.4" y2="114.5"/><polyline class="top-reach-line" stroke="#f0c36a" points="58.0,125.3 80.3,125.6 102.6,125.6"/><polyline class="top-reach-line" stroke="#f0c36a" points="303.0,126.7 325.3,125.3 347.6,125.3 369.9,123.6"/><polyline class="top-reach-line" stroke="#f0c36a" points="414.4,120.8 436.7,119.9"/><polyline class="top-reach-line" stroke="#f0c36a" points="481.2,116.7 503.5,115.9 525.8,115.6"/><polyline class="top-reach-line" stroke="#f0c36a" points="659.4,114.5 681.7,114.5 704.0,113.6"/><circle class="top-reach-latest" cx="704.0" cy="113.6" r="3.6" fill="#f0c36a"/><circle class="top-reach-hit" cx="58.0" cy="125.3" r="9" data-tip="Taylor Swift · 21 November 2026 · 96,275,730 monthly listeners" data-series="taylor_swift" data-date="2026-11-21"/><circle class="top-reach-hit" cx="80.3" cy="125.6" r="9" data-tip="Taylor Swift · 22 November 2026 · 96,181,268 monthly listeners" data-series="taylor_swift" data-date="2026-11-22"/><circle class="top-reach-hit" cx="102.6" cy="125.6" r="9" data-tip="Taylor Swift · 23 November 2026 · 96,189,640 monthly listeners" data-series="taylor_swift" data-date="2026-11-23"/><circle class="top-reach-hit" cx="191.7" cy="125.9" r="9" data-tip="Taylor Swift · 27 November 2026 · 96,102,246 monthly listeners" data-series="taylor_swift" data-date="2026-11-27"/><circle class="top-reach-hit" cx="303.0" cy="126.7" r="9" data-tip="Taylor Swift · 2 December 2026 · 95,843,851 monthly listeners" data-series="taylor_swift" data-date="2026-12-02"/><circle class="top-reach-hit" cx="325.3" cy="125.3" r="9" data-tip="Taylor Swift · 3 December 2026 · 96,283,890 monthly listeners" data-series="taylor_swift" data-date="2026-12-03"/><circle class="top-reach-hit" cx="347.6" cy="125.3" r="9" data-tip="Taylor Swift · 4 December 2026 · 96,283,890 monthly listeners" data-series="taylor_swift" data-date="2026-12-04"/><circle class="top-reach-hit" cx="369.9" cy="123.6" r="9" data-tip="Taylor Swift · 5 December 2026 · 96,789,852 monthly listeners" data-series="taylor_swift" data-date="2026-12-05"/><circle class="top-reach-hit" cx="414.4" cy="120.8" r="9" data-tip="Taylor Swift · 7 December 2026 · 97,631,159 monthly listeners" data-series="taylor_swift" data-date="2026-12-07"/><circle class="top-reach-hit" cx="436.7" cy="119.9" r="9" data-tip="Taylor Swift · 8 December 2026 · 97,918,392 monthly listeners" data-series="taylor_swift" data-date="2026-12-08"/><circle class="top-reach-hit" cx="481.2" cy="116.7" r="9" data-tip="Taylor Swift · 10 December 2026 · 98,886,681 monthly listeners" data-series="taylor_swift" data-date="2026-12-10"/><circle class="top-reach-hit" cx="503.5" cy="115.9" r="9" data-tip="Taylor Swift · 11 December 2026 · 99,108,768 monthly listeners" data-series="taylor_swift" data-date="2026-12-11"/><circle class="top-reach-hit" cx="525.8" cy="115.6" r="9" data-tip="Taylor Swift · 12 December 2026 · 99,202,957 monthly listeners" data-series="taylor_swift" data-date="2026-12-12"/><circle class="top-reach-hit" cx="570.3" cy="115.1" r="9" data-tip="Taylor Swift · 14 December 2026 · 99,370,533 monthly listeners" data-series="taylor_swift" data-date="2026-12-14"/><circle class="top-reach-hit" cx="659.4" cy="114.5" r="9" data-tip="Taylor Swift · 18 December 2026 · 99,556,713 monthly listeners" data-series="taylor_swift" data-date="2026-12-18"/><circle class="top-reach-hit" cx="681.7" cy="114.5" r="9" data-tip="Taylor Swift · 19 December 2026 · 99,536,859 monthly listeners" data-series="taylor_swift" data-date="2026-12-19"/><circle class="top-reach-hit" cx="704.0" cy="113.6" r="9" data-tip="Taylor Swift · 20 December 2026 · 99,823,284 monthly listeners" data-series="taylor_swift" data-date="2026-12-20"/></svg></section>
+  </div>
+  <div class="rank-intro">
+    <div class="rank-copy">
+      <h2>Artist rankings</h2>
+      <p class="rank-count" data-total="35">35 of 35 artists</p>
+    </div>
+    <label class="search-wrap">
+      <span class="visually-hidden">Search artists</span>
+      <input class="artist-search" type="search" placeholder="Search artists…" autocomplete="off">
+    </label>
+  </div>
+  <div class="board-scroll">
+  <div class="board">
+    <div class="cols board-head">
+      <span></span>
+      <span>#</span>
+      <span>Artist</span>
+      <span tabindex="0" data-tip="How much monthly listeners rose or fell before this day.">Momentum</span>
+      <span tabindex="0" data-tip="The newest lead song's share of today's streams. Song performance keeps the larger of this and the top song and does not add them.">Single</span>
+      <span tabindex="0" data-tip="The biggest other lead song, not a feature. Song performance uses it only when its share is larger than the single.">Top song</span>
+      <span tabindex="0" data-tip="Daily streams divided by monthly listeners.">Streams per listener</span>
+      <span tabindex="0" data-tip="TikTok videos that used this artist's singles from the past four months as a sound.">TikTok sounds</span>
+      <span tabindex="0" data-tip="Streams left after the single and the biggest older track, as a share of the day.">Catalogue engagement</span>
+      <span tabindex="0" data-tip="The heart total on the TikTok profile. Likes are not in the score.">Likes</span>
+      <span class="reach-head" tabindex="0" data-tip="Monthly listeners on each captured day of the past month, on this artist's own scale. Days that were not read are not added.">Reach</span>
+      <span tabindex="0" data-tip="The weighted mix of this row, not a sum of the numbers. Likes are not in it.">Score</span>
+    </div>
+    <ol class="rows">
+    <li class="peer" data-name="Ariana Grande"><div class="cols"><span class="art" data-artist="ariana_grande"><img src="stickers/artists/ariana_grande.jpg?v=1797879339" alt="" draggable="false" style="object-position:75.72295439461458% 5.546600929174172%;transform-origin:75.72295439461458% 5.546600929174172%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">AG</span></span><span class="rank">1</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Ariana Grande"><span>Ariana Grande</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+28.8% momentum"><b>+28.8%</b></span><span class="metric named" tabindex="0" data-tip="The single is petal." aria-label="1.5% single"><b>1.5%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Santa Tell Me." aria-label="14.6% top song"><b>14.6%</b></span><span class="metric" aria-label="0.344 per listener"><b>0.344</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="83.9% catalogue"><b>83.9%</b></span><a class="metric" href="https://www.tiktok.com/@arianagrande" target="_blank" rel="noopener noreferrer" aria-label="481,300,000 likes. Open Ariana Grande on TikTok"><b>481.3M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Ariana Grande on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 96.6M to 121.5M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,35.5 20.0,34.7 52.0,31.9 92.0,26.7 100.0,24.4 108.0,24.4 116.0,23.0 132.0,19.9 140.0,18.1 156.0,15.1 164.0,14.3 172.0,13.4 188.0,12.0 220.0,8.9 228.0,8.2 236.0,6.0"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="20.0" cy="34.7" r="3.4" fill="currentColor"/><circle cx="52.0" cy="31.9" r="3.4" fill="currentColor"/><circle cx="92.0" cy="26.7" r="3.4" fill="currentColor"/><circle cx="100.0" cy="24.4" r="3.4" fill="currentColor"/><circle cx="108.0" cy="24.4" r="3.4" fill="currentColor"/><circle cx="116.0" cy="23.0" r="3.4" fill="currentColor"/><circle cx="132.0" cy="19.9" r="3.4" fill="currentColor"/><circle cx="140.0" cy="18.1" r="3.4" fill="currentColor"/><circle cx="156.0" cy="15.1" r="3.4" fill="currentColor"/><circle cx="164.0" cy="14.3" r="3.4" fill="currentColor"/><circle cx="172.0" cy="13.4" r="3.4" fill="currentColor"/><circle cx="188.0" cy="12.0" r="3.4" fill="currentColor"/><circle cx="220.0" cy="8.9" r="3.4" fill="currentColor"/><circle cx="228.0" cy="8.2" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">80.0<span class="score-bar" aria-hidden="true"><span style="width:80.0%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 96.6M to 121.5M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Olivia Rodrigo"><div class="cols"><span class="art" data-artist="olivia_rodrigo"><img src="stickers/artists/olivia_rodrigo.jpg?v=1797880460" alt="" draggable="false" style="object-position:28.553143073859864% 9.546221674409786%;transform-origin:28.553143073859864% 9.546221674409786%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">OR</span></span><span class="rank">2</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Olivia Rodrigo"><span>Olivia Rodrigo</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+7.5% momentum"><b>+7.5%</b></span><span class="metric named" tabindex="0" data-tip="The single is take me home (4 christmas)." aria-label="6.2% single"><b>6.2%</b></span><span class="metric named" tabindex="0" data-tip="The top song is the cure." aria-label="10.9% top song"><b>10.9%</b></span><span class="metric" aria-label="0.379 per listener"><b>0.379</b></span><span class="metric" aria-label="154.3K sound videos"><b>154.3K</b></span><span class="metric" aria-label="83.0% catalogue"><b>83.0%</b></span><a class="metric" href="https://www.tiktok.com/@livbedumb" target="_blank" rel="noopener noreferrer" aria-label="595,500,000 likes. Open Olivia Rodrigo on TikTok"><b>595.5M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Olivia Rodrigo on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 74.9M to 80.6M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,34.9 12.0,35.5 20.0,35.3 52.0,35.3 92.0,36.0 100.0,34.6 108.0,34.6 116.0,33.0 132.0,28.9 140.0,26.8 156.0,21.5 164.0,19.9 172.0,18.2 188.0,15.9 220.0,10.5 228.0,9.5 236.0,6.0"/><circle cx="4.0" cy="34.9" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="20.0" cy="35.3" r="3.4" fill="currentColor"/><circle cx="52.0" cy="35.3" r="3.4" fill="currentColor"/><circle cx="92.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="100.0" cy="34.6" r="3.4" fill="currentColor"/><circle cx="108.0" cy="34.6" r="3.4" fill="currentColor"/><circle cx="116.0" cy="33.0" r="3.4" fill="currentColor"/><circle cx="132.0" cy="28.9" r="3.4" fill="currentColor"/><circle cx="140.0" cy="26.8" r="3.4" fill="currentColor"/><circle cx="156.0" cy="21.5" r="3.4" fill="currentColor"/><circle cx="164.0" cy="19.9" r="3.4" fill="currentColor"/><circle cx="172.0" cy="18.2" r="3.4" fill="currentColor"/><circle cx="188.0" cy="15.9" r="3.4" fill="currentColor"/><circle cx="220.0" cy="10.5" r="3.4" fill="currentColor"/><circle cx="228.0" cy="9.5" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">76.7<span class="score-bar" aria-hidden="true"><span style="width:76.7%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 74.9M to 80.6M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Taylor Swift"><div class="cols"><span class="art" data-artist="taylor_swift"><img src="stickers/artists/taylor_swift.jpg?v=1797883472" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">TS</span></span><span class="rank">3</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Taylor Swift"><span>Taylor Swift</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+0.7% momentum"><b>+0.7%</b></span><span class="metric named" tabindex="0" data-tip="The single is Patient Zero." aria-label="2.7% single"><b>2.7%</b></span><span class="metric named" tabindex="0" data-tip="The top song is The Fate of Ophelia." aria-label="4.1% top song"><b>4.1%</b></span><span class="metric" aria-label="0.368 per listener"><b>0.368</b></span><span class="metric" aria-label="191K sound videos"><b>191K</b></span><span class="metric" aria-label="93.2% catalogue"><b>93.2%</b></span><a class="metric" href="https://www.tiktok.com/@taylorswift" target="_blank" rel="noopener noreferrer" aria-label="279,900,000 likes. Open Taylor Swift on TikTok"><b>279.9M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Taylor Swift on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 95.8M to 99.8M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,32.7 12.0,33.5 20.0,33.4 52.0,34.1 92.0,36.0 100.0,32.7 108.0,32.7 116.0,28.9 132.0,22.5 140.0,20.4 156.0,13.1 164.0,11.4 172.0,10.7 188.0,9.4 220.0,8.0 228.0,8.2 236.0,6.0"/><circle cx="4.0" cy="32.7" r="3.4" fill="currentColor"/><circle cx="12.0" cy="33.5" r="3.4" fill="currentColor"/><circle cx="20.0" cy="33.4" r="3.4" fill="currentColor"/><circle cx="52.0" cy="34.1" r="3.4" fill="currentColor"/><circle cx="92.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="100.0" cy="32.7" r="3.4" fill="currentColor"/><circle cx="108.0" cy="32.7" r="3.4" fill="currentColor"/><circle cx="116.0" cy="28.9" r="3.4" fill="currentColor"/><circle cx="132.0" cy="22.5" r="3.4" fill="currentColor"/><circle cx="140.0" cy="20.4" r="3.4" fill="currentColor"/><circle cx="156.0" cy="13.1" r="3.4" fill="currentColor"/><circle cx="164.0" cy="11.4" r="3.4" fill="currentColor"/><circle cx="172.0" cy="10.7" r="3.4" fill="currentColor"/><circle cx="188.0" cy="9.4" r="3.4" fill="currentColor"/><circle cx="220.0" cy="8.0" r="3.4" fill="currentColor"/><circle cx="228.0" cy="8.2" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">71.6<span class="score-bar" aria-hidden="true"><span style="width:71.6%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 95.8M to 99.8M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Mariah Carey"><div class="cols"><span class="art" data-artist="mariah_carey"><img src="stickers/artists/mariah_carey.jpg?v=1797880461" alt="" draggable="false" style="object-position:51.635536171423155% 1.6435005214753033%;transform-origin:51.635536171423155% 1.6435005214753033%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">MC</span></span><span class="rank">4</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Mariah Carey"><span>Mariah Carey</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+111.9% momentum"><b>+111.9%</b></span><span class="metric named" tabindex="0" data-tip="The single is Here For It All." aria-label="0.0% single"><b>0.0%</b></span><span class="metric named" tabindex="0" data-tip="The top song is All I Want for Christmas Is You." aria-label="46.2% top song"><b>46.2%</b></span><span class="metric" aria-label="0.216 per listener"><b>0.216</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="53.8% catalogue"><b>53.8%</b></span><a class="metric" href="https://www.tiktok.com/@mariahcarey" target="_blank" rel="noopener noreferrer" aria-label="173,700,000 likes. Open Mariah Carey on TikTok"><b>173.7M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Mariah Carey on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 51.1M to 90.6M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,35.4 20.0,34.4 52.0,31.1 92.0,25.0 108.0,22.7 116.0,21.7 132.0,19.0 140.0,17.4 164.0,14.1 172.0,13.2 188.0,12.0 220.0,8.9 228.0,8.2 236.0,6.0"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.4" r="3.4" fill="currentColor"/><circle cx="20.0" cy="34.4" r="3.4" fill="currentColor"/><circle cx="52.0" cy="31.1" r="3.4" fill="currentColor"/><circle cx="92.0" cy="25.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="22.7" r="3.4" fill="currentColor"/><circle cx="116.0" cy="21.7" r="3.4" fill="currentColor"/><circle cx="132.0" cy="19.0" r="3.4" fill="currentColor"/><circle cx="140.0" cy="17.4" r="3.4" fill="currentColor"/><circle cx="164.0" cy="14.1" r="3.4" fill="currentColor"/><circle cx="172.0" cy="13.2" r="3.4" fill="currentColor"/><circle cx="188.0" cy="12.0" r="3.4" fill="currentColor"/><circle cx="220.0" cy="8.9" r="3.4" fill="currentColor"/><circle cx="228.0" cy="8.2" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">71.3<span class="score-bar" aria-hidden="true"><span style="width:71.3%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 51.1M to 90.6M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Olivia Dean"><div class="cols"><span class="art" data-artist="olivia_dean"><img src="stickers/artists/olivia_dean.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">OD</span></span><span class="rank">5</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Olivia Dean"><span>Olivia Dean</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+11.2% momentum"><b>+11.2%</b></span><span class="metric named" tabindex="0" data-tip="The single is Baby Steps." aria-label="2.2% single"><b>2.2%</b></span><span class="metric named" tabindex="0" data-tip="The top song is The Christmas Song." aria-label="21.0% top song"><b>21.0%</b></span><span class="metric" aria-label="0.356 per listener"><b>0.356</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="76.8% catalogue"><b>76.8%</b></span><a class="metric" href="https://www.tiktok.com/@oliviadeano_" target="_blank" rel="noopener noreferrer" aria-label="33,700,000 likes. Open Olivia Dean on TikTok"><b>33.7M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Olivia Dean on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 50.9M to 58.8M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,35.6 20.0,35.1 52.0,33.8 92.0,31.8 108.0,30.2 116.0,28.6 132.0,25.2 140.0,23.8 156.0,20.2 164.0,19.0 172.0,17.8 188.0,16.0 220.0,11.0 228.0,9.6 236.0,6.0"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.6" r="3.4" fill="currentColor"/><circle cx="20.0" cy="35.1" r="3.4" fill="currentColor"/><circle cx="52.0" cy="33.8" r="3.4" fill="currentColor"/><circle cx="92.0" cy="31.8" r="3.4" fill="currentColor"/><circle cx="108.0" cy="30.2" r="3.4" fill="currentColor"/><circle cx="116.0" cy="28.6" r="3.4" fill="currentColor"/><circle cx="132.0" cy="25.2" r="3.4" fill="currentColor"/><circle cx="140.0" cy="23.8" r="3.4" fill="currentColor"/><circle cx="156.0" cy="20.2" r="3.4" fill="currentColor"/><circle cx="164.0" cy="19.0" r="3.4" fill="currentColor"/><circle cx="172.0" cy="17.8" r="3.4" fill="currentColor"/><circle cx="188.0" cy="16.0" r="3.4" fill="currentColor"/><circle cx="220.0" cy="11.0" r="3.4" fill="currentColor"/><circle cx="228.0" cy="9.6" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">70.5<span class="score-bar" aria-hidden="true"><span style="width:70.5%"></span></span></span></div><p class="spark-scale">16 captured days from 2026-11-21 to 2026-12-20, 50.9M to 58.8M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Kelly Clarkson"><div class="cols"><span class="art" data-artist="kelly_clarkson"><img src="stickers/artists/kelly_clarkson.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">KC</span></span><span class="rank">6</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Kelly Clarkson"><span>Kelly Clarkson</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+130.5% momentum"><b>+130.5%</b></span><span class="metric named" tabindex="0" data-tip="The single is I'd Be Lyin'." aria-label="0.0% single"><b>0.0%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Underneath the Tree." aria-label="41.8% top song"><b>41.8%</b></span><span class="metric" aria-label="0.222 per listener"><b>0.222</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="58.2% catalogue"><b>58.2%</b></span><a class="metric" href="https://www.tiktok.com/@kellyclarkson" target="_blank" rel="noopener noreferrer" aria-label="5,900,000 likes. Open Kelly Clarkson on TikTok"><b>5.9M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Kelly Clarkson on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 33.0M to 63.2M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,35.5 20.0,34.6 52.0,31.7 92.0,26.0 108.0,23.8 116.0,22.9 132.0,20.0 140.0,18.2 164.0,14.6 172.0,13.7 188.0,12.4 220.0,9.1 228.0,8.3 236.0,6.0"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="20.0" cy="34.6" r="3.4" fill="currentColor"/><circle cx="52.0" cy="31.7" r="3.4" fill="currentColor"/><circle cx="92.0" cy="26.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="23.8" r="3.4" fill="currentColor"/><circle cx="116.0" cy="22.9" r="3.4" fill="currentColor"/><circle cx="132.0" cy="20.0" r="3.4" fill="currentColor"/><circle cx="140.0" cy="18.2" r="3.4" fill="currentColor"/><circle cx="164.0" cy="14.6" r="3.4" fill="currentColor"/><circle cx="172.0" cy="13.7" r="3.4" fill="currentColor"/><circle cx="188.0" cy="12.4" r="3.4" fill="currentColor"/><circle cx="220.0" cy="9.1" r="3.4" fill="currentColor"/><circle cx="228.0" cy="8.3" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">69.3<span class="score-bar" aria-hidden="true"><span style="width:69.3%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 33.0M to 63.2M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Sienna Spiro"><div class="cols"><span class="art" data-artist="sienna_spiro"><img src="stickers/artists/sienna_spiro.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">SS</span></span><span class="rank">7</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Sienna Spiro"><span>Sienna Spiro</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+11.6% momentum"><b>+11.6%</b></span><span class="metric named" tabindex="0" data-tip="The single is The End Of The World - From “Avengers: Doomsday”." aria-label="26.7% single"><b>26.7%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Great Expectation." aria-label="17.7% top song"><b>17.7%</b></span><span class="metric" aria-label="0.306 per listener"><b>0.306</b></span><span class="metric" aria-label="50.5K sound videos"><b>50.5K</b></span><span class="metric" aria-label="55.7% catalogue"><b>55.7%</b></span><a class="metric" href="https://www.tiktok.com/@siennaspiro" target="_blank" rel="noopener noreferrer" aria-label="234,900,000 likes. Open Sienna Spiro on TikTok"><b>234.9M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Sienna Spiro on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 36.1M to 41.9M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,35.5 12.0,35.5 20.0,35.5 52.0,36.0 92.0,34.2 108.0,32.8 116.0,31.5 132.0,27.3 140.0,26.4 156.0,23.1 164.0,21.6 172.0,20.2 188.0,19.2 220.0,14.4 228.0,12.0 236.0,6.0"/><circle cx="4.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="20.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="52.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="92.0" cy="34.2" r="3.4" fill="currentColor"/><circle cx="108.0" cy="32.8" r="3.4" fill="currentColor"/><circle cx="116.0" cy="31.5" r="3.4" fill="currentColor"/><circle cx="132.0" cy="27.3" r="3.4" fill="currentColor"/><circle cx="140.0" cy="26.4" r="3.4" fill="currentColor"/><circle cx="156.0" cy="23.1" r="3.4" fill="currentColor"/><circle cx="164.0" cy="21.6" r="3.4" fill="currentColor"/><circle cx="172.0" cy="20.2" r="3.4" fill="currentColor"/><circle cx="188.0" cy="19.2" r="3.4" fill="currentColor"/><circle cx="220.0" cy="14.4" r="3.4" fill="currentColor"/><circle cx="228.0" cy="12.0" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">68.4<span class="score-bar" aria-hidden="true"><span style="width:68.4%"></span></span></span></div><p class="spark-scale">16 captured days from 2026-11-21 to 2026-12-20, 36.1M to 41.9M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Lana Del Rey"><div class="cols"><span class="art" data-artist="lana_del_rey"><img src="stickers/artists/lana_del_rey.jpg?v=1797880952" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">LD</span></span><span class="rank">8</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Lana Del Rey"><span>Lana Del Rey</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-1.7% momentum"><b>-1.7%</b></span><span class="metric named" tabindex="0" data-tip="The single is First Light." aria-label="0.1% single"><b>0.1%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Young And Beautiful." aria-label="6.2% top song"><b>6.2%</b></span><span class="metric" aria-label="0.300 per listener"><b>0.300</b></span><span class="metric" aria-label="4,098 sound videos"><b>4,098</b></span><span class="metric" aria-label="93.7% catalogue"><b>93.7%</b></span><a class="metric" href="https://www.tiktok.com/@lanadelrey" target="_blank" rel="noopener noreferrer" aria-label="4,600,000 likes. Open Lana Del Rey on TikTok"><b>4.6M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Lana Del Rey on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 72.4M to 74.7M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,8.1 12.0,8.7 20.0,10.2 52.0,16.7 92.0,36.0 108.0,35.5 116.0,33.1 132.0,24.8 140.0,22.5 172.0,17.7 188.0,16.4 220.0,13.2 228.0,9.8 236.0,6.0"/><circle cx="4.0" cy="8.1" r="3.4" fill="currentColor"/><circle cx="12.0" cy="8.7" r="3.4" fill="currentColor"/><circle cx="20.0" cy="10.2" r="3.4" fill="currentColor"/><circle cx="52.0" cy="16.7" r="3.4" fill="currentColor"/><circle cx="92.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="116.0" cy="33.1" r="3.4" fill="currentColor"/><circle cx="132.0" cy="24.8" r="3.4" fill="currentColor"/><circle cx="140.0" cy="22.5" r="3.4" fill="currentColor"/><circle cx="172.0" cy="17.7" r="3.4" fill="currentColor"/><circle cx="188.0" cy="16.4" r="3.4" fill="currentColor"/><circle cx="220.0" cy="13.2" r="3.4" fill="currentColor"/><circle cx="228.0" cy="9.8" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">65.9<span class="score-bar" aria-hidden="true"><span style="width:65.9%"></span></span></span></div><p class="spark-scale">14 captured days from 2026-11-21 to 2026-12-20, 72.4M to 74.7M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Sabrina Carpenter"><div class="cols"><span class="art" data-artist="sabrina_carpenter"><img src="stickers/artists/sabrina_carpenter.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">SC</span></span><span class="rank">9</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Sabrina Carpenter"><span>Sabrina Carpenter</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+15.4% momentum"><b>+15.4%</b></span><span class="metric named" tabindex="0" data-tip="The single is Such A Funny Way." aria-label="0.8% single"><b>0.8%</b></span><span class="metric named" tabindex="0" data-tip="The top song is A Nonsense Christmas." aria-label="13.4% top song"><b>13.4%</b></span><span class="metric" aria-label="0.224 per listener"><b>0.224</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="85.8% catalogue"><b>85.8%</b></span><a class="metric" href="https://www.tiktok.com/@sabrinacarpenter" target="_blank" rel="noopener noreferrer" aria-label="589,300,000 likes. Open Sabrina Carpenter on TikTok"><b>589.3M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Sabrina Carpenter on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 53.5M to 61.5M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,35.4 20.0,34.5 52.0,31.6 92.0,27.8 100.0,26.8 108.0,26.8 116.0,25.3 132.0,22.3 140.0,20.7 156.0,17.5 164.0,16.5 172.0,15.2 188.0,13.6 220.0,9.2 228.0,8.6 236.0,6.0"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.4" r="3.4" fill="currentColor"/><circle cx="20.0" cy="34.5" r="3.4" fill="currentColor"/><circle cx="52.0" cy="31.6" r="3.4" fill="currentColor"/><circle cx="92.0" cy="27.8" r="3.4" fill="currentColor"/><circle cx="100.0" cy="26.8" r="3.4" fill="currentColor"/><circle cx="108.0" cy="26.8" r="3.4" fill="currentColor"/><circle cx="116.0" cy="25.3" r="3.4" fill="currentColor"/><circle cx="132.0" cy="22.3" r="3.4" fill="currentColor"/><circle cx="140.0" cy="20.7" r="3.4" fill="currentColor"/><circle cx="156.0" cy="17.5" r="3.4" fill="currentColor"/><circle cx="164.0" cy="16.5" r="3.4" fill="currentColor"/><circle cx="172.0" cy="15.2" r="3.4" fill="currentColor"/><circle cx="188.0" cy="13.6" r="3.4" fill="currentColor"/><circle cx="220.0" cy="9.2" r="3.4" fill="currentColor"/><circle cx="228.0" cy="8.6" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">65.5<span class="score-bar" aria-hidden="true"><span style="width:65.5%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 53.5M to 61.5M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="SZA"><div class="cols"><span class="art" data-artist="sza"><img src="stickers/artists/sza.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">SZ</span></span><span class="rank">10</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for SZA"><span>SZA</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+21.5% momentum"><b>+21.5%</b></span><span class="metric named" tabindex="0" data-tip="The single is Save The Day - From &quot;Hoppers&quot;." aria-label="0.0% single"><b>0.0%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Snooze." aria-label="4.7% top song"><b>4.7%</b></span><span class="metric" aria-label="0.220 per listener"><b>0.220</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="82.2% catalogue"><b>82.2%</b></span><a class="metric" href="https://www.tiktok.com/@sza" target="_blank" rel="noopener noreferrer" aria-label="5,100,000 likes. Open SZA on TikTok"><b>5.1M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for SZA on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 72.5M to 86.6M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,34.8 20.0,33.6 52.0,28.5 92.0,23.3 108.0,20.7 116.0,19.3 132.0,15.5 140.0,14.3 164.0,10.4 172.0,9.3 188.0,8.4 220.0,6.3 228.0,6.4 236.0,6.0"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="34.8" r="3.4" fill="currentColor"/><circle cx="20.0" cy="33.6" r="3.4" fill="currentColor"/><circle cx="52.0" cy="28.5" r="3.4" fill="currentColor"/><circle cx="92.0" cy="23.3" r="3.4" fill="currentColor"/><circle cx="108.0" cy="20.7" r="3.4" fill="currentColor"/><circle cx="116.0" cy="19.3" r="3.4" fill="currentColor"/><circle cx="132.0" cy="15.5" r="3.4" fill="currentColor"/><circle cx="140.0" cy="14.3" r="3.4" fill="currentColor"/><circle cx="164.0" cy="10.4" r="3.4" fill="currentColor"/><circle cx="172.0" cy="9.3" r="3.4" fill="currentColor"/><circle cx="188.0" cy="8.4" r="3.4" fill="currentColor"/><circle cx="220.0" cy="6.3" r="3.4" fill="currentColor"/><circle cx="228.0" cy="6.4" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">61.1<span class="score-bar" aria-hidden="true"><span style="width:61.1%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 72.5M to 86.6M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Rihanna"><div class="cols"><span class="art" data-artist="rihanna"><img src="stickers/artists/rihanna.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">RI</span></span><span class="rank">11</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Rihanna"><span>Rihanna</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-3.1% momentum"><b>-3.1%</b></span><span class="metric named" tabindex="0" data-tip="The single is Friend Of Mine - from the Smurfs Movie Soundtrack." aria-label="0.0% single"><b>0.0%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Don't Stop The Music." aria-label="4.7% top song"><b>4.7%</b></span><span class="metric" aria-label="0.254 per listener"><b>0.254</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="95.3% catalogue"><b>95.3%</b></span><a class="metric" href="https://www.tiktok.com/@rihanna" target="_blank" rel="noopener noreferrer" aria-label="90,500,000 likes. Open Rihanna on TikTok"><b>90.5M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Rihanna on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 114.0M to 116.6M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,6.4 20.0,7.2 52.0,11.5 92.0,35.8 108.0,33.2 116.0,31.4 132.0,28.4 140.0,28.7 164.0,30.3 172.0,30.2 188.0,30.6 220.0,33.8 228.0,36.0 236.0,35.8"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="6.4" r="3.4" fill="currentColor"/><circle cx="20.0" cy="7.2" r="3.4" fill="currentColor"/><circle cx="52.0" cy="11.5" r="3.4" fill="currentColor"/><circle cx="92.0" cy="35.8" r="3.4" fill="currentColor"/><circle cx="108.0" cy="33.2" r="3.4" fill="currentColor"/><circle cx="116.0" cy="31.4" r="3.4" fill="currentColor"/><circle cx="132.0" cy="28.4" r="3.4" fill="currentColor"/><circle cx="140.0" cy="28.7" r="3.4" fill="currentColor"/><circle cx="164.0" cy="30.3" r="3.4" fill="currentColor"/><circle cx="172.0" cy="30.2" r="3.4" fill="currentColor"/><circle cx="188.0" cy="30.6" r="3.4" fill="currentColor"/><circle cx="220.0" cy="33.8" r="3.4" fill="currentColor"/><circle cx="228.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="236.0" cy="35.8" r="3.4" fill="currentColor"/></svg></span><span class="score">59.3<span class="score-bar" aria-hidden="true"><span style="width:59.3%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 114.0M to 116.6M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Dua Lipa"><div class="cols"><span class="art" data-artist="dua_lipa"><img src="stickers/artists/dua_lipa.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">DL</span></span><span class="rank">12</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Dua Lipa"><span>Dua Lipa</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+2.8% momentum"><b>+2.8%</b></span><span class="metric named" tabindex="0" data-tip="The single is Go Easy (from GTAVI: The Album)." aria-label="9.4% single"><b>9.4%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Training Season." aria-label="11.1% top song"><b>11.1%</b></span><span class="metric" aria-label="0.179 per listener"><b>0.179</b></span><span class="metric" aria-label="6,197 sound videos"><b>6,197</b></span><span class="metric" aria-label="79.6% catalogue"><b>79.6%</b></span><a class="metric" href="https://www.tiktok.com/@dualipaofficial" target="_blank" rel="noopener noreferrer" aria-label="94,500,000 likes. Open Dua Lipa on TikTok"><b>94.5M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Dua Lipa on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 69.1M to 74.4M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,30.8 20.0,28.6 52.0,22.4 92.0,19.2 100.0,18.4 108.0,18.4 116.0,17.1 132.0,15.1 140.0,14.9 156.0,11.2 164.0,10.4 172.0,9.4 188.0,8.5 220.0,6.2 228.0,6.0 236.0,10.9"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="30.8" r="3.4" fill="currentColor"/><circle cx="20.0" cy="28.6" r="3.4" fill="currentColor"/><circle cx="52.0" cy="22.4" r="3.4" fill="currentColor"/><circle cx="92.0" cy="19.2" r="3.4" fill="currentColor"/><circle cx="100.0" cy="18.4" r="3.4" fill="currentColor"/><circle cx="108.0" cy="18.4" r="3.4" fill="currentColor"/><circle cx="116.0" cy="17.1" r="3.4" fill="currentColor"/><circle cx="132.0" cy="15.1" r="3.4" fill="currentColor"/><circle cx="140.0" cy="14.9" r="3.4" fill="currentColor"/><circle cx="156.0" cy="11.2" r="3.4" fill="currentColor"/><circle cx="164.0" cy="10.4" r="3.4" fill="currentColor"/><circle cx="172.0" cy="9.4" r="3.4" fill="currentColor"/><circle cx="188.0" cy="8.5" r="3.4" fill="currentColor"/><circle cx="220.0" cy="6.2" r="3.4" fill="currentColor"/><circle cx="228.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="236.0" cy="10.9" r="3.4" fill="currentColor"/></svg></span><span class="score">57.4<span class="score-bar" aria-hidden="true"><span style="width:57.4%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 69.1M to 74.4M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Ella Langley"><div class="cols"><span class="art" data-artist="ella_langley"><img src="stickers/artists/ella_langley.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">EL</span></span><span class="rank">13</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Ella Langley"><span>Ella Langley</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+1.6% momentum"><b>+1.6%</b></span><span class="metric named" tabindex="0" data-tip="The single is Here Then We're Gone - From The Hunger Games: Sunrise on the Reaping - The Album." aria-label="1.0% single"><b>1.0%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Choosin' Texas." aria-label="22.9% top song"><b>22.9%</b></span><span class="metric" aria-label="0.277 per listener"><b>0.277</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="76.1% catalogue"><b>76.1%</b></span><a class="metric" href="https://www.tiktok.com/@ellalangleymusic1" target="_blank" rel="noopener noreferrer" aria-label="99,300,000 likes. Open Ella Langley on TikTok"><b>99.3M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Ella Langley on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 31.4M to 32.5M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,32.2 12.0,32.7 20.0,34.2 52.0,36.0 92.0,31.5 108.0,29.3 116.0,24.2 132.0,16.1 140.0,14.1 164.0,6.0 172.0,12.1 188.0,14.0 220.0,21.5 228.0,24.3 236.0,28.4"/><circle cx="4.0" cy="32.2" r="3.4" fill="currentColor"/><circle cx="12.0" cy="32.7" r="3.4" fill="currentColor"/><circle cx="20.0" cy="34.2" r="3.4" fill="currentColor"/><circle cx="52.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="92.0" cy="31.5" r="3.4" fill="currentColor"/><circle cx="108.0" cy="29.3" r="3.4" fill="currentColor"/><circle cx="116.0" cy="24.2" r="3.4" fill="currentColor"/><circle cx="132.0" cy="16.1" r="3.4" fill="currentColor"/><circle cx="140.0" cy="14.1" r="3.4" fill="currentColor"/><circle cx="164.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="172.0" cy="12.1" r="3.4" fill="currentColor"/><circle cx="188.0" cy="14.0" r="3.4" fill="currentColor"/><circle cx="220.0" cy="21.5" r="3.4" fill="currentColor"/><circle cx="228.0" cy="24.3" r="3.4" fill="currentColor"/><circle cx="236.0" cy="28.4" r="3.4" fill="currentColor"/></svg></span><span class="score">55.7<span class="score-bar" aria-hidden="true"><span style="width:55.7%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 31.4M to 32.5M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Tate McRae"><div class="cols"><span class="art" data-artist="tate_mcrae"><img src="stickers/artists/tate_mcrae.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">TM</span></span><span class="rank">14</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Tate McRae"><span>Tate McRae</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-5.7% momentum"><b>-5.7%</b></span><span class="metric named" tabindex="0" data-tip="The single is Housewife." aria-label="25.1% single"><b>25.1%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Sports car." aria-label="7.3% top song"><b>7.3%</b></span><span class="metric" aria-label="0.247 per listener"><b>0.247</b></span><span class="metric" aria-label="829.6K sound videos"><b>829.6K</b></span><span class="metric" aria-label="67.6% catalogue"><b>67.6%</b></span><a class="metric" href="https://www.tiktok.com/@tatemcrae" target="_blank" rel="noopener noreferrer" aria-label="622,400,000 likes. Open Tate McRae on TikTok"><b>622.4M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Tate McRae on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 51.1M to 55.9M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,8.6 20.0,10.7 52.0,20.0 92.0,32.1 100.0,32.8 108.0,32.8 116.0,33.0 132.0,33.8 140.0,34.0 156.0,34.7 164.0,34.8 172.0,34.9 188.0,35.1 220.0,35.0 228.0,35.6 236.0,36.0"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="8.6" r="3.4" fill="currentColor"/><circle cx="20.0" cy="10.7" r="3.4" fill="currentColor"/><circle cx="52.0" cy="20.0" r="3.4" fill="currentColor"/><circle cx="92.0" cy="32.1" r="3.4" fill="currentColor"/><circle cx="100.0" cy="32.8" r="3.4" fill="currentColor"/><circle cx="108.0" cy="32.8" r="3.4" fill="currentColor"/><circle cx="116.0" cy="33.0" r="3.4" fill="currentColor"/><circle cx="132.0" cy="33.8" r="3.4" fill="currentColor"/><circle cx="140.0" cy="34.0" r="3.4" fill="currentColor"/><circle cx="156.0" cy="34.7" r="3.4" fill="currentColor"/><circle cx="164.0" cy="34.8" r="3.4" fill="currentColor"/><circle cx="172.0" cy="34.9" r="3.4" fill="currentColor"/><circle cx="188.0" cy="35.1" r="3.4" fill="currentColor"/><circle cx="220.0" cy="35.0" r="3.4" fill="currentColor"/><circle cx="228.0" cy="35.6" r="3.4" fill="currentColor"/><circle cx="236.0" cy="36.0" r="3.4" fill="currentColor"/></svg></span><span class="score">54.9<span class="score-bar" aria-hidden="true"><span style="width:54.9%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 51.1M to 55.9M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Ashe"><div class="cols"><span class="art" data-artist="ashe"><img src="stickers/artists/ashe.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">AS</span></span><span class="rank">15</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Ashe"><span>Ashe</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+36.1% momentum"><b>+36.1%</b></span><span class="metric named" tabindex="0" data-tip="The single is The Girl Of Your Dreams." aria-label="0.4% single"><b>0.4%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Stop The Wedding!." aria-label="72.0% top song"><b>72.0%</b></span><span class="metric" aria-label="0.132 per listener"><b>0.132</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="27.7% catalogue"><b>27.7%</b></span><a class="metric" href="https://www.tiktok.com/@heyimashe" target="_blank" rel="noopener noreferrer" aria-label="81,100,000 likes. Open Ashe on TikTok"><b>81.1M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Ashe on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 37.3M to 44.0M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,33.8 20.0,31.6 52.0,25.5 92.0,21.9 108.0,20.2 116.0,19.0 132.0,16.8 140.0,15.9 164.0,11.3 172.0,10.0 188.0,8.9 220.0,6.0 228.0,6.1 236.0,6.3"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="33.8" r="3.4" fill="currentColor"/><circle cx="20.0" cy="31.6" r="3.4" fill="currentColor"/><circle cx="52.0" cy="25.5" r="3.4" fill="currentColor"/><circle cx="92.0" cy="21.9" r="3.4" fill="currentColor"/><circle cx="108.0" cy="20.2" r="3.4" fill="currentColor"/><circle cx="116.0" cy="19.0" r="3.4" fill="currentColor"/><circle cx="132.0" cy="16.8" r="3.4" fill="currentColor"/><circle cx="140.0" cy="15.9" r="3.4" fill="currentColor"/><circle cx="164.0" cy="11.3" r="3.4" fill="currentColor"/><circle cx="172.0" cy="10.0" r="3.4" fill="currentColor"/><circle cx="188.0" cy="8.9" r="3.4" fill="currentColor"/><circle cx="220.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="228.0" cy="6.1" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.3" r="3.4" fill="currentColor"/></svg></span><span class="score">52.2<span class="score-bar" aria-hidden="true"><span style="width:52.2%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 37.3M to 44.0M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Doja Cat"><div class="cols"><span class="art" data-artist="doja_cat"><img src="stickers/artists/doja_cat.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">DC</span></span><span class="rank">16</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Doja Cat"><span>Doja Cat</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+1.0% momentum"><b>+1.0%</b></span><span class="metric named" tabindex="0" data-tip="The single is Jealous Type." aria-label="1.8% single"><b>1.8%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Streets." aria-label="7.8% top song"><b>7.8%</b></span><span class="metric" aria-label="0.209 per listener"><b>0.209</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="90.4% catalogue"><b>90.4%</b></span><a class="metric" href="https://www.tiktok.com/@dojacat" target="_blank" rel="noopener noreferrer" aria-label="191,800,000 likes. Open Doja Cat on TikTok"><b>191.8M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Doja Cat on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 55.9M to 57.5M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,35.5 12.0,35.7 20.0,36.0 52.0,35.2 92.0,32.6 108.0,27.7 116.0,24.3 132.0,17.2 140.0,14.9 164.0,6.5 172.0,6.9 188.0,6.7 220.0,8.8 228.0,6.6 236.0,6.0"/><circle cx="4.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.7" r="3.4" fill="currentColor"/><circle cx="20.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="52.0" cy="35.2" r="3.4" fill="currentColor"/><circle cx="92.0" cy="32.6" r="3.4" fill="currentColor"/><circle cx="108.0" cy="27.7" r="3.4" fill="currentColor"/><circle cx="116.0" cy="24.3" r="3.4" fill="currentColor"/><circle cx="132.0" cy="17.2" r="3.4" fill="currentColor"/><circle cx="140.0" cy="14.9" r="3.4" fill="currentColor"/><circle cx="164.0" cy="6.5" r="3.4" fill="currentColor"/><circle cx="172.0" cy="6.9" r="3.4" fill="currentColor"/><circle cx="188.0" cy="6.7" r="3.4" fill="currentColor"/><circle cx="220.0" cy="8.8" r="3.4" fill="currentColor"/><circle cx="228.0" cy="6.6" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">51.5<span class="score-bar" aria-hidden="true"><span style="width:51.5%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 55.9M to 57.5M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Billie Eilish"><div class="cols"><span class="art" data-artist="billie_eilish"><img src="stickers/artists/billie_eilish.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">BE</span></span><span class="rank">17</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Billie Eilish"><span>Billie Eilish</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-4.8% momentum"><b>-4.8%</b></span><span class="metric named" tabindex="0" data-tip="The single is BIRDS OF A FEATHER." aria-label="11.9% single"><b>11.9%</b></span><span class="metric named" tabindex="0" data-tip="The top song is WILDFLOWER." aria-label="9.8% top song"><b>9.8%</b></span><span class="metric" aria-label="0.189 per listener"><b>0.189</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="78.3% catalogue"><b>78.3%</b></span><a class="metric" href="https://www.tiktok.com/@billieeilish" target="_blank" rel="noopener noreferrer" aria-label="569,600,000 likes. Open Billie Eilish on TikTok"><b>569.6M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Billie Eilish on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 76.8M to 78.1M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,7.3 20.0,7.7 52.0,8.9 92.0,28.4 100.0,24.5 108.0,24.5 116.0,20.2 132.0,13.5 140.0,11.6 156.0,13.7 164.0,14.7 172.0,17.1 188.0,19.1 220.0,28.3 228.0,31.1 236.0,36.0"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="7.3" r="3.4" fill="currentColor"/><circle cx="20.0" cy="7.7" r="3.4" fill="currentColor"/><circle cx="52.0" cy="8.9" r="3.4" fill="currentColor"/><circle cx="92.0" cy="28.4" r="3.4" fill="currentColor"/><circle cx="100.0" cy="24.5" r="3.4" fill="currentColor"/><circle cx="108.0" cy="24.5" r="3.4" fill="currentColor"/><circle cx="116.0" cy="20.2" r="3.4" fill="currentColor"/><circle cx="132.0" cy="13.5" r="3.4" fill="currentColor"/><circle cx="140.0" cy="11.6" r="3.4" fill="currentColor"/><circle cx="156.0" cy="13.7" r="3.4" fill="currentColor"/><circle cx="164.0" cy="14.7" r="3.4" fill="currentColor"/><circle cx="172.0" cy="17.1" r="3.4" fill="currentColor"/><circle cx="188.0" cy="19.1" r="3.4" fill="currentColor"/><circle cx="220.0" cy="28.3" r="3.4" fill="currentColor"/><circle cx="228.0" cy="31.1" r="3.4" fill="currentColor"/><circle cx="236.0" cy="36.0" r="3.4" fill="currentColor"/></svg></span><span class="score">48.6<span class="score-bar" aria-hidden="true"><span style="width:48.6%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 76.8M to 78.1M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Adele"><div class="cols"><span class="art" data-artist="adele"><img src="stickers/artists/adele.jpg?v=1797879339" alt="" draggable="false" style="object-position:55.974646716541976% 18.50872817955112%;transform-origin:55.974646716541976% 18.50872817955112%;transform:scale(1.3200000000000003)" onerror="this.remove()"><span class="buddy" aria-hidden="true">AD</span></span><span class="rank">18</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Adele"><span>Adele</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+1.1% momentum"><b>+1.1%</b></span><span class="metric named" tabindex="0" data-tip="The single is Easy On Me." aria-label="7.0% single"><b>7.0%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Set Fire to the Rain." aria-label="10.2% top song"><b>10.2%</b></span><span class="metric" aria-label="0.159 per listener"><b>0.159</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="82.8% catalogue"><b>82.8%</b></span><a class="metric" href="https://www.tiktok.com/@adeleaccess" target="_blank" rel="noopener noreferrer" aria-label="22,500,000 likes. Open Adele on TikTok"><b>22.5M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Adele on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 59.3M to 60.6M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,33.8 20.0,29.5 52.0,23.5 92.0,24.8 100.0,25.7 108.0,25.7 116.0,23.6 132.0,18.0 140.0,16.3 156.0,6.1 164.0,6.0 172.0,6.5 188.0,6.5 220.0,15.7 228.0,18.7 236.0,22.8"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="33.8" r="3.4" fill="currentColor"/><circle cx="20.0" cy="29.5" r="3.4" fill="currentColor"/><circle cx="52.0" cy="23.5" r="3.4" fill="currentColor"/><circle cx="92.0" cy="24.8" r="3.4" fill="currentColor"/><circle cx="100.0" cy="25.7" r="3.4" fill="currentColor"/><circle cx="108.0" cy="25.7" r="3.4" fill="currentColor"/><circle cx="116.0" cy="23.6" r="3.4" fill="currentColor"/><circle cx="132.0" cy="18.0" r="3.4" fill="currentColor"/><circle cx="140.0" cy="16.3" r="3.4" fill="currentColor"/><circle cx="156.0" cy="6.1" r="3.4" fill="currentColor"/><circle cx="164.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="172.0" cy="6.5" r="3.4" fill="currentColor"/><circle cx="188.0" cy="6.5" r="3.4" fill="currentColor"/><circle cx="220.0" cy="15.7" r="3.4" fill="currentColor"/><circle cx="228.0" cy="18.7" r="3.4" fill="currentColor"/><circle cx="236.0" cy="22.8" r="3.4" fill="currentColor"/></svg></span><span class="score">47.8<span class="score-bar" aria-hidden="true"><span style="width:47.8%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 59.3M to 60.6M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="KATSEYE"><div class="cols"><span class="art" data-artist="katseye"><img src="stickers/artists/katseye.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">KA</span></span><span class="rank">19</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for KATSEYE"><span>KATSEYE</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-14.6% momentum"><b>-14.6%</b></span><span class="metric named" tabindex="0" data-tip="The single is Unloveu." aria-label="1.8% single"><b>1.8%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Animal." aria-label="12.8% top song"><b>12.8%</b></span><span class="metric" aria-label="0.293 per listener"><b>0.293</b></span><span class="metric" aria-label="33.1K sound videos"><b>33.1K</b></span><span class="metric" aria-label="85.5% catalogue"><b>85.5%</b></span><a class="metric" href="https://www.tiktok.com/@katseyeworld" target="_blank" rel="noopener noreferrer" aria-label="1,300,000,000 likes. Open KATSEYE on TikTok"><b>1.3B</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for KATSEYE on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 29.2M to 31.9M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,7.6 20.0,8.8 52.0,14.8 92.0,28.1 108.0,31.0 116.0,31.0 132.0,32.1 140.0,32.7 156.0,33.1 164.0,33.1 172.0,33.2 188.0,33.6 220.0,34.8 228.0,35.2 236.0,36.0"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="7.6" r="3.4" fill="currentColor"/><circle cx="20.0" cy="8.8" r="3.4" fill="currentColor"/><circle cx="52.0" cy="14.8" r="3.4" fill="currentColor"/><circle cx="92.0" cy="28.1" r="3.4" fill="currentColor"/><circle cx="108.0" cy="31.0" r="3.4" fill="currentColor"/><circle cx="116.0" cy="31.0" r="3.4" fill="currentColor"/><circle cx="132.0" cy="32.1" r="3.4" fill="currentColor"/><circle cx="140.0" cy="32.7" r="3.4" fill="currentColor"/><circle cx="156.0" cy="33.1" r="3.4" fill="currentColor"/><circle cx="164.0" cy="33.1" r="3.4" fill="currentColor"/><circle cx="172.0" cy="33.2" r="3.4" fill="currentColor"/><circle cx="188.0" cy="33.6" r="3.4" fill="currentColor"/><circle cx="220.0" cy="34.8" r="3.4" fill="currentColor"/><circle cx="228.0" cy="35.2" r="3.4" fill="currentColor"/><circle cx="236.0" cy="36.0" r="3.4" fill="currentColor"/></svg></span><span class="score">46.4<span class="score-bar" aria-hidden="true"><span style="width:46.4%"></span></span></span></div><p class="spark-scale">16 captured days from 2026-11-21 to 2026-12-20, 29.2M to 31.9M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Charli XCX"><div class="cols"><span class="art" data-artist="charli_xcx"><img src="stickers/artists/charli_xcx.jpg?v=1797880952" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">CX</span></span><span class="rank">20</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Charli XCX"><span>Charli XCX</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-1.3% momentum"><b>-1.3%</b></span><span class="metric named" tabindex="0" data-tip="The single is Card Declined." aria-label="0.3% single"><b>0.3%</b></span><span class="metric named" tabindex="0" data-tip="The top song is party 4 u." aria-label="8.0% top song"><b>8.0%</b></span><span class="metric" aria-label="0.245 per listener"><b>0.245</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="88.1% catalogue"><b>88.1%</b></span><a class="metric" href="https://www.tiktok.com/@charlixcx" target="_blank" rel="noopener noreferrer" aria-label="204,100,000 likes. Open Charli XCX on TikTok"><b>204.1M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Charli XCX on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 26.1M to 27.7M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,24.0 12.0,24.5 20.0,25.6 52.0,28.1 92.0,36.0 108.0,34.7 116.0,33.5 132.0,32.0 140.0,31.6 172.0,28.4 188.0,22.9 220.0,12.4 228.0,10.1 236.0,6.0"/><circle cx="4.0" cy="24.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="24.5" r="3.4" fill="currentColor"/><circle cx="20.0" cy="25.6" r="3.4" fill="currentColor"/><circle cx="52.0" cy="28.1" r="3.4" fill="currentColor"/><circle cx="92.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="34.7" r="3.4" fill="currentColor"/><circle cx="116.0" cy="33.5" r="3.4" fill="currentColor"/><circle cx="132.0" cy="32.0" r="3.4" fill="currentColor"/><circle cx="140.0" cy="31.6" r="3.4" fill="currentColor"/><circle cx="172.0" cy="28.4" r="3.4" fill="currentColor"/><circle cx="188.0" cy="22.9" r="3.4" fill="currentColor"/><circle cx="220.0" cy="12.4" r="3.4" fill="currentColor"/><circle cx="228.0" cy="10.1" r="3.4" fill="currentColor"/><circle cx="236.0" cy="6.0" r="3.4" fill="currentColor"/></svg></span><span class="score">45.1<span class="score-bar" aria-hidden="true"><span style="width:45.1%"></span></span></span></div><p class="spark-scale">14 captured days from 2026-11-21 to 2026-12-20, 26.1M to 27.7M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="ADÉLA"><div class="cols"><span class="art" data-artist="adela"><img src="stickers/artists/adela.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">AD</span></span><span class="rank">21</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for ADÉLA"><span>ADÉLA</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-8.2% momentum"><b>-8.2%</b></span><span class="metric named" tabindex="0" data-tip="The single is Nicole Kidman." aria-label="34.6% single"><b>34.6%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Ain't In LA." aria-label="42.0% top song"><b>42.0%</b></span><span class="metric" aria-label="0.178 per listener"><b>0.178</b></span><span class="metric" aria-label="231K sound videos"><b>231K</b></span><span class="metric" aria-label="23.4% catalogue"><b>23.4%</b></span><a class="metric" href="https://www.tiktok.com/@adela" target="_blank" rel="noopener noreferrer" aria-label="55,100,000 likes. Open ADÉLA on TikTok"><b>55.1M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for ADÉLA on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 41.9M to 44.7M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,7.2 20.0,8.9 52.0,14.2 92.0,24.7 108.0,26.8 116.0,27.1 132.0,27.1 140.0,27.5 156.0,30.3 164.0,31.0 172.0,31.9 188.0,32.7 220.0,35.2 228.0,35.1 236.0,36.0"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="7.2" r="3.4" fill="currentColor"/><circle cx="20.0" cy="8.9" r="3.4" fill="currentColor"/><circle cx="52.0" cy="14.2" r="3.4" fill="currentColor"/><circle cx="92.0" cy="24.7" r="3.4" fill="currentColor"/><circle cx="108.0" cy="26.8" r="3.4" fill="currentColor"/><circle cx="116.0" cy="27.1" r="3.4" fill="currentColor"/><circle cx="132.0" cy="27.1" r="3.4" fill="currentColor"/><circle cx="140.0" cy="27.5" r="3.4" fill="currentColor"/><circle cx="156.0" cy="30.3" r="3.4" fill="currentColor"/><circle cx="164.0" cy="31.0" r="3.4" fill="currentColor"/><circle cx="172.0" cy="31.9" r="3.4" fill="currentColor"/><circle cx="188.0" cy="32.7" r="3.4" fill="currentColor"/><circle cx="220.0" cy="35.2" r="3.4" fill="currentColor"/><circle cx="228.0" cy="35.1" r="3.4" fill="currentColor"/><circle cx="236.0" cy="36.0" r="3.4" fill="currentColor"/></svg></span><span class="score">44.0<span class="score-bar" aria-hidden="true"><span style="width:44.0%"></span></span></span></div><p class="spark-scale">16 captured days from 2026-11-21 to 2026-12-20, 41.9M to 44.7M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Zara Larsson"><div class="cols"><span class="art" data-artist="zara_larsson"><img src="stickers/artists/zara_larsson.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">ZL</span></span><span class="rank">22</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Zara Larsson"><span>Zara Larsson</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-0.2% momentum"><b>-0.2%</b></span><span class="metric named" tabindex="0" data-tip="The single is Fast Emotion (from GTAVI: The Album)." aria-label="2.7% single"><b>2.7%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Lush Life." aria-label="17.2% top song"><b>17.2%</b></span><span class="metric" aria-label="0.127 per listener"><b>0.127</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="80.1% catalogue"><b>80.1%</b></span><a class="metric" href="https://www.tiktok.com/@zaralarsson" target="_blank" rel="noopener noreferrer" aria-label="538,300,000 likes. Open Zara Larsson on TikTok"><b>538.3M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Zara Larsson on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 50.0M to 52.6M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,35.5 20.0,35.4 52.0,33.0 92.0,32.4 100.0,29.0 108.0,29.0 116.0,25.6 132.0,19.4 140.0,17.0 156.0,12.0 164.0,11.0 172.0,10.1 188.0,8.8 220.0,6.6 228.0,6.0 236.0,8.6"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.5" r="3.4" fill="currentColor"/><circle cx="20.0" cy="35.4" r="3.4" fill="currentColor"/><circle cx="52.0" cy="33.0" r="3.4" fill="currentColor"/><circle cx="92.0" cy="32.4" r="3.4" fill="currentColor"/><circle cx="100.0" cy="29.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="29.0" r="3.4" fill="currentColor"/><circle cx="116.0" cy="25.6" r="3.4" fill="currentColor"/><circle cx="132.0" cy="19.4" r="3.4" fill="currentColor"/><circle cx="140.0" cy="17.0" r="3.4" fill="currentColor"/><circle cx="156.0" cy="12.0" r="3.4" fill="currentColor"/><circle cx="164.0" cy="11.0" r="3.4" fill="currentColor"/><circle cx="172.0" cy="10.1" r="3.4" fill="currentColor"/><circle cx="188.0" cy="8.8" r="3.4" fill="currentColor"/><circle cx="220.0" cy="6.6" r="3.4" fill="currentColor"/><circle cx="228.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="236.0" cy="8.6" r="3.4" fill="currentColor"/></svg></span><span class="score">41.8<span class="score-bar" aria-hidden="true"><span style="width:41.8%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 50.0M to 52.6M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Camila Cabello"><div class="cols"><span class="art" data-artist="camila_cabello"><img src="stickers/artists/camila_cabello.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">CC</span></span><span class="rank">23</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Camila Cabello"><span>Camila Cabello</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+1.9% momentum"><b>+1.9%</b></span><span class="metric named" tabindex="0" data-tip="The single is Sweet Like Candy." aria-label="2.0% single"><b>2.0%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Havana (feat. Young Thug)." aria-label="11.5% top song"><b>11.5%</b></span><span class="metric" aria-label="0.107 per listener"><b>0.107</b></span><span class="metric" aria-label="1,296 sound videos"><b>1,296</b></span><span class="metric" aria-label="81.4% catalogue"><b>81.4%</b></span><a class="metric" href="https://www.tiktok.com/@camilacabello" target="_blank" rel="noopener noreferrer" aria-label="283,200,000 likes. Open Camila Cabello on TikTok"><b>283.2M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Camila Cabello on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 45.7M to 47.7M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,36.0 12.0,33.3 20.0,30.8 52.0,24.5 92.0,15.7 100.0,14.5 108.0,14.5 116.0,13.6 132.0,10.7 140.0,10.2 156.0,6.1 164.0,6.6 172.0,6.0 188.0,6.3 220.0,7.7 228.0,7.8 236.0,9.7"/><circle cx="4.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="33.3" r="3.4" fill="currentColor"/><circle cx="20.0" cy="30.8" r="3.4" fill="currentColor"/><circle cx="52.0" cy="24.5" r="3.4" fill="currentColor"/><circle cx="92.0" cy="15.7" r="3.4" fill="currentColor"/><circle cx="100.0" cy="14.5" r="3.4" fill="currentColor"/><circle cx="108.0" cy="14.5" r="3.4" fill="currentColor"/><circle cx="116.0" cy="13.6" r="3.4" fill="currentColor"/><circle cx="132.0" cy="10.7" r="3.4" fill="currentColor"/><circle cx="140.0" cy="10.2" r="3.4" fill="currentColor"/><circle cx="156.0" cy="6.1" r="3.4" fill="currentColor"/><circle cx="164.0" cy="6.6" r="3.4" fill="currentColor"/><circle cx="172.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="188.0" cy="6.3" r="3.4" fill="currentColor"/><circle cx="220.0" cy="7.7" r="3.4" fill="currentColor"/><circle cx="228.0" cy="7.8" r="3.4" fill="currentColor"/><circle cx="236.0" cy="9.7" r="3.4" fill="currentColor"/></svg></span><span class="score">40.6<span class="score-bar" aria-hidden="true"><span style="width:40.6%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 45.7M to 47.7M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="JADE"><div class="cols"><span class="art" data-artist="jade"><img src="stickers/artists/jade.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">JA</span></span><span class="rank">24</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for JADE"><span>JADE</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+19.2% momentum"><b>+19.2%</b></span><span class="metric named" tabindex="0" data-tip="The single is Into The Deep (Seas Cry) (feat. Hans Zimmer)." aria-label="0.4% single"><b>0.4%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Angel Of My Dreams." aria-label="64.0% top song"><b>64.0%</b></span><span class="metric" aria-label="0.111 per listener"><b>0.111</b></span><span class="metric" aria-label="165 sound videos"><b>165</b></span><span class="metric" aria-label="35.5% catalogue"><b>35.5%</b></span><a class="metric" href="https://www.tiktok.com/@jadethirlwall" target="_blank" rel="noopener noreferrer" aria-label="75,000,000 likes. Open JADE on TikTok"><b>75M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for JADE on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 6.5M to 7.8M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,7.9 20.0,10.1 52.0,16.5 92.0,21.7 108.0,24.2 116.0,24.2 132.0,28.6 140.0,30.1 156.0,35.4 164.0,36.0 172.0,36.0 188.0,30.0 220.0,24.2 228.0,21.0 236.0,12.8"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="7.9" r="3.4" fill="currentColor"/><circle cx="20.0" cy="10.1" r="3.4" fill="currentColor"/><circle cx="52.0" cy="16.5" r="3.4" fill="currentColor"/><circle cx="92.0" cy="21.7" r="3.4" fill="currentColor"/><circle cx="108.0" cy="24.2" r="3.4" fill="currentColor"/><circle cx="116.0" cy="24.2" r="3.4" fill="currentColor"/><circle cx="132.0" cy="28.6" r="3.4" fill="currentColor"/><circle cx="140.0" cy="30.1" r="3.4" fill="currentColor"/><circle cx="156.0" cy="35.4" r="3.4" fill="currentColor"/><circle cx="164.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="172.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="188.0" cy="30.0" r="3.4" fill="currentColor"/><circle cx="220.0" cy="24.2" r="3.4" fill="currentColor"/><circle cx="228.0" cy="21.0" r="3.4" fill="currentColor"/><circle cx="236.0" cy="12.8" r="3.4" fill="currentColor"/></svg></span><span class="score">39.8<span class="score-bar" aria-hidden="true"><span style="width:39.8%"></span></span></span></div><p class="spark-scale">16 captured days from 2026-11-21 to 2026-12-20, 6.5M to 7.8M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Miley Cyrus"><div class="cols"><span class="art" data-artist="miley_cyrus"><img src="stickers/artists/miley_cyrus.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">MC</span></span><span class="rank">25</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Miley Cyrus"><span>Miley Cyrus</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-5.6% momentum"><b>-5.6%</b></span><span class="metric named" tabindex="0" data-tip="The single is Bass Persuades." aria-label="3.1% single"><b>3.1%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Flowers." aria-label="10.7% top song"><b>10.7%</b></span><span class="metric" aria-label="0.123 per listener"><b>0.123</b></span><span class="metric" aria-label="27.1K sound videos"><b>27.1K</b></span><span class="metric" aria-label="86.1% catalogue"><b>86.1%</b></span><a class="metric" href="https://www.tiktok.com/@miley" target="_blank" rel="noopener noreferrer" aria-label="218,200,000 likes. Open Miley Cyrus on TikTok"><b>218.2M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Miley Cyrus on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 55.7M to 57.7M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,9.6 20.0,10.8 52.0,16.2 92.0,27.4 100.0,28.3 108.0,28.3 116.0,27.4 132.0,25.5 140.0,24.5 156.0,22.0 164.0,23.5 172.0,25.5 188.0,28.1 220.0,36.0 228.0,35.6 236.0,35.1"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="9.6" r="3.4" fill="currentColor"/><circle cx="20.0" cy="10.8" r="3.4" fill="currentColor"/><circle cx="52.0" cy="16.2" r="3.4" fill="currentColor"/><circle cx="92.0" cy="27.4" r="3.4" fill="currentColor"/><circle cx="100.0" cy="28.3" r="3.4" fill="currentColor"/><circle cx="108.0" cy="28.3" r="3.4" fill="currentColor"/><circle cx="116.0" cy="27.4" r="3.4" fill="currentColor"/><circle cx="132.0" cy="25.5" r="3.4" fill="currentColor"/><circle cx="140.0" cy="24.5" r="3.4" fill="currentColor"/><circle cx="156.0" cy="22.0" r="3.4" fill="currentColor"/><circle cx="164.0" cy="23.5" r="3.4" fill="currentColor"/><circle cx="172.0" cy="25.5" r="3.4" fill="currentColor"/><circle cx="188.0" cy="28.1" r="3.4" fill="currentColor"/><circle cx="220.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="228.0" cy="35.6" r="3.4" fill="currentColor"/><circle cx="236.0" cy="35.1" r="3.4" fill="currentColor"/></svg></span><span class="score">39.4<span class="score-bar" aria-hidden="true"><span style="width:39.4%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 55.7M to 57.7M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Demi Lovato"><div class="cols"><span class="art" data-artist="demi_lovato"><img src="stickers/artists/demi_lovato.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">DL</span></span><span class="rank">26</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Demi Lovato"><span>Demi Lovato</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-2.4% momentum"><b>-2.4%</b></span><span class="metric named" tabindex="0" data-tip="The single is Love Controller." aria-label="0.1% single"><b>0.1%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Heart Attack." aria-label="14.2% top song"><b>14.2%</b></span><span class="metric" aria-label="0.118 per listener"><b>0.118</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="85.7% catalogue"><b>85.7%</b></span><a class="metric" href="https://www.tiktok.com/@ddlovato" target="_blank" rel="noopener noreferrer" aria-label="186,600,000 likes. Open Demi Lovato on TikTok"><b>186.6M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Demi Lovato on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 35.1M to 35.5M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,11.6 20.0,13.7 52.0,18.5 92.0,36.0 108.0,34.9 116.0,30.4 132.0,25.1 140.0,22.8 172.0,12.0 188.0,15.1 220.0,13.2 228.0,15.9 236.0,20.2"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="11.6" r="3.4" fill="currentColor"/><circle cx="20.0" cy="13.7" r="3.4" fill="currentColor"/><circle cx="52.0" cy="18.5" r="3.4" fill="currentColor"/><circle cx="92.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="34.9" r="3.4" fill="currentColor"/><circle cx="116.0" cy="30.4" r="3.4" fill="currentColor"/><circle cx="132.0" cy="25.1" r="3.4" fill="currentColor"/><circle cx="140.0" cy="22.8" r="3.4" fill="currentColor"/><circle cx="172.0" cy="12.0" r="3.4" fill="currentColor"/><circle cx="188.0" cy="15.1" r="3.4" fill="currentColor"/><circle cx="220.0" cy="13.2" r="3.4" fill="currentColor"/><circle cx="228.0" cy="15.9" r="3.4" fill="currentColor"/><circle cx="236.0" cy="20.2" r="3.4" fill="currentColor"/></svg></span><span class="score">33.8<span class="score-bar" aria-hidden="true"><span style="width:33.8%"></span></span></span></div><p class="spark-scale">14 captured days from 2026-11-21 to 2026-12-20, 35.1M to 35.5M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Kehlani"><div class="cols"><span class="art" data-artist="kehlani"><img src="stickers/artists/kehlani.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">KE</span></span><span class="rank">27</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Kehlani"><span>Kehlani</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-2.7% momentum"><b>-2.7%</b></span><span class="metric named" tabindex="0" data-tip="The single is Shoulda Never (feat. USHER)." aria-label="1.2% single"><b>1.2%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Folded." aria-label="19.5% top song"><b>19.5%</b></span><span class="metric" aria-label="0.148 per listener"><b>0.148</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="79.3% catalogue"><b>79.3%</b></span><a class="metric" href="https://www.tiktok.com/@kehlani" target="_blank" rel="noopener noreferrer" aria-label="44,000,000 likes. Open Kehlani on TikTok"><b>44M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Kehlani on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 25.7M to 26.4M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,20.4 12.0,20.8 20.0,19.6 52.0,15.9 92.0,12.2 108.0,9.6 116.0,8.0 132.0,6.6 140.0,6.0 164.0,11.1 172.0,12.7 188.0,16.1 220.0,27.6 228.0,30.5 236.0,36.0"/><circle cx="4.0" cy="20.4" r="3.4" fill="currentColor"/><circle cx="12.0" cy="20.8" r="3.4" fill="currentColor"/><circle cx="20.0" cy="19.6" r="3.4" fill="currentColor"/><circle cx="52.0" cy="15.9" r="3.4" fill="currentColor"/><circle cx="92.0" cy="12.2" r="3.4" fill="currentColor"/><circle cx="108.0" cy="9.6" r="3.4" fill="currentColor"/><circle cx="116.0" cy="8.0" r="3.4" fill="currentColor"/><circle cx="132.0" cy="6.6" r="3.4" fill="currentColor"/><circle cx="140.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="164.0" cy="11.1" r="3.4" fill="currentColor"/><circle cx="172.0" cy="12.7" r="3.4" fill="currentColor"/><circle cx="188.0" cy="16.1" r="3.4" fill="currentColor"/><circle cx="220.0" cy="27.6" r="3.4" fill="currentColor"/><circle cx="228.0" cy="30.5" r="3.4" fill="currentColor"/><circle cx="236.0" cy="36.0" r="3.4" fill="currentColor"/></svg></span><span class="score">33.7<span class="score-bar" aria-hidden="true"><span style="width:33.7%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 25.7M to 26.4M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="RAYE"><div class="cols"><span class="art" data-artist="raye"><img src="stickers/artists/raye.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">RA</span></span><span class="rank">28</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for RAYE"><span>RAYE</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-8.3% momentum"><b>-8.3%</b></span><span class="metric named" tabindex="0" data-tip="The single is Joy.." aria-label="4.4% single"><b>4.4%</b></span><span class="metric named" tabindex="0" data-tip="The top song is WHERE IS MY HUSBAND!." aria-label="22.4% top song"><b>22.4%</b></span><span class="metric" aria-label="0.132 per listener"><b>0.132</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="73.2% catalogue"><b>73.2%</b></span><a class="metric" href="https://www.tiktok.com/@raye" target="_blank" rel="noopener noreferrer" aria-label="154,800,000 likes. Open RAYE on TikTok"><b>154.8M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for RAYE on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 38.6M to 40.7M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,8.2 20.0,11.1 52.0,24.4 92.0,33.9 108.0,36.0 116.0,33.7 132.0,30.4 140.0,29.5 156.0,20.8 164.0,18.2 172.0,16.9 188.0,16.4 220.0,17.8 228.0,19.1 236.0,19.7"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="8.2" r="3.4" fill="currentColor"/><circle cx="20.0" cy="11.1" r="3.4" fill="currentColor"/><circle cx="52.0" cy="24.4" r="3.4" fill="currentColor"/><circle cx="92.0" cy="33.9" r="3.4" fill="currentColor"/><circle cx="108.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="116.0" cy="33.7" r="3.4" fill="currentColor"/><circle cx="132.0" cy="30.4" r="3.4" fill="currentColor"/><circle cx="140.0" cy="29.5" r="3.4" fill="currentColor"/><circle cx="156.0" cy="20.8" r="3.4" fill="currentColor"/><circle cx="164.0" cy="18.2" r="3.4" fill="currentColor"/><circle cx="172.0" cy="16.9" r="3.4" fill="currentColor"/><circle cx="188.0" cy="16.4" r="3.4" fill="currentColor"/><circle cx="220.0" cy="17.8" r="3.4" fill="currentColor"/><circle cx="228.0" cy="19.1" r="3.4" fill="currentColor"/><circle cx="236.0" cy="19.7" r="3.4" fill="currentColor"/></svg></span><span class="score">32.9<span class="score-bar" aria-hidden="true"><span style="width:32.9%"></span></span></span></div><p class="spark-scale">16 captured days from 2026-11-21 to 2026-12-20, 38.6M to 40.7M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Megan Thee Stallion"><div class="cols"><span class="art" data-artist="megan_thee_stallion"><img src="stickers/artists/megan_thee_stallion.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">MT</span></span><span class="rank">29</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Megan Thee Stallion"><span>Megan Thee Stallion</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-5.5% momentum"><b>-5.5%</b></span><span class="metric named" tabindex="0" data-tip="The single is Tina Tuesday." aria-label="1.6% single"><b>1.6%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Thin Ice." aria-label="5.8% top song"><b>5.8%</b></span><span class="metric" aria-label="0.192 per listener"><b>0.192</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="91.4% catalogue"><b>91.4%</b></span><a class="metric" href="https://www.tiktok.com/@theestallion" target="_blank" rel="noopener noreferrer" aria-label="427,000,000 likes. Open Megan Thee Stallion on TikTok"><b>427M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Megan Thee Stallion on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 25.5M to 26.9M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.9 12.0,6.0 20.0,6.4 52.0,7.1 92.0,23.9 108.0,25.3 116.0,24.4 132.0,24.3 140.0,23.8 164.0,24.9 172.0,27.5 188.0,29.4 220.0,34.8 228.0,34.7 236.0,36.0"/><circle cx="4.0" cy="6.9" r="3.4" fill="currentColor"/><circle cx="12.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="20.0" cy="6.4" r="3.4" fill="currentColor"/><circle cx="52.0" cy="7.1" r="3.4" fill="currentColor"/><circle cx="92.0" cy="23.9" r="3.4" fill="currentColor"/><circle cx="108.0" cy="25.3" r="3.4" fill="currentColor"/><circle cx="116.0" cy="24.4" r="3.4" fill="currentColor"/><circle cx="132.0" cy="24.3" r="3.4" fill="currentColor"/><circle cx="140.0" cy="23.8" r="3.4" fill="currentColor"/><circle cx="164.0" cy="24.9" r="3.4" fill="currentColor"/><circle cx="172.0" cy="27.5" r="3.4" fill="currentColor"/><circle cx="188.0" cy="29.4" r="3.4" fill="currentColor"/><circle cx="220.0" cy="34.8" r="3.4" fill="currentColor"/><circle cx="228.0" cy="34.7" r="3.4" fill="currentColor"/><circle cx="236.0" cy="36.0" r="3.4" fill="currentColor"/></svg></span><span class="score">32.8<span class="score-bar" aria-hidden="true"><span style="width:32.8%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 25.5M to 26.9M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Selena Gomez"><div class="cols"><span class="art" data-artist="selena_gomez"><img src="stickers/artists/selena_gomez.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">SG</span></span><span class="rank">30</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Selena Gomez"><span>Selena Gomez</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-5.5% momentum"><b>-5.5%</b></span><span class="metric named" tabindex="0" data-tip="The single is In The Dark - From the Netflix Series &quot;Nobody Wants This&quot; Season 2." aria-label="0.2% single"><b>0.2%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Wolves." aria-label="5.1% top song"><b>5.1%</b></span><span class="metric" aria-label="0.152 per listener"><b>0.152</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="81.1% catalogue"><b>81.1%</b></span><a class="metric" href="https://www.tiktok.com/@selenagomez" target="_blank" rel="noopener noreferrer" aria-label="732,100,000 likes. Open Selena Gomez on TikTok"><b>732.1M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Selena Gomez on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 39.5M to 40.5M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,8.1 20.0,11.5 52.0,16.5 92.0,18.8 100.0,16.9 108.0,16.9 116.0,13.5 132.0,10.5 140.0,7.9 156.0,7.3 164.0,11.8 172.0,17.0 188.0,21.1 220.0,36.0 228.0,35.0 236.0,32.4"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="8.1" r="3.4" fill="currentColor"/><circle cx="20.0" cy="11.5" r="3.4" fill="currentColor"/><circle cx="52.0" cy="16.5" r="3.4" fill="currentColor"/><circle cx="92.0" cy="18.8" r="3.4" fill="currentColor"/><circle cx="100.0" cy="16.9" r="3.4" fill="currentColor"/><circle cx="108.0" cy="16.9" r="3.4" fill="currentColor"/><circle cx="116.0" cy="13.5" r="3.4" fill="currentColor"/><circle cx="132.0" cy="10.5" r="3.4" fill="currentColor"/><circle cx="140.0" cy="7.9" r="3.4" fill="currentColor"/><circle cx="156.0" cy="7.3" r="3.4" fill="currentColor"/><circle cx="164.0" cy="11.8" r="3.4" fill="currentColor"/><circle cx="172.0" cy="17.0" r="3.4" fill="currentColor"/><circle cx="188.0" cy="21.1" r="3.4" fill="currentColor"/><circle cx="220.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="228.0" cy="35.0" r="3.4" fill="currentColor"/><circle cx="236.0" cy="32.4" r="3.4" fill="currentColor"/></svg></span><span class="score">30.8<span class="score-bar" aria-hidden="true"><span style="width:30.8%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 39.5M to 40.5M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Julia Michaels"><div class="cols"><span class="art" data-artist="julia_michaels"><img src="stickers/artists/julia_michaels.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">JM</span></span><span class="rank">31</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Julia Michaels"><span>Julia Michaels</span><span class="caret" aria-hidden="true"></span></button><span class="metric up" aria-label="+3.9% momentum"><b>+3.9%</b></span><span class="metric named" tabindex="0" data-tip="The single is No Heartbreak's Killed Me Yet." aria-label="0.3% single"><b>0.3%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Issues." aria-label="20.3% top song"><b>20.3%</b></span><span class="metric" aria-label="0.073 per listener"><b>0.073</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="73.0% catalogue"><b>73.0%</b></span><a class="metric" href="https://www.tiktok.com/@juliamichaels" target="_blank" rel="noopener noreferrer" aria-label="6,500,000 likes. Open Julia Michaels on TikTok"><b>6.5M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Julia Michaels on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 15.3M to 16.3M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,35.6 12.0,35.9 20.0,36.0 52.0,33.1 92.0,18.9 100.0,14.0 108.0,14.0 116.0,12.1 132.0,8.4 140.0,6.9 156.0,6.0 164.0,7.0 172.0,7.8 188.0,9.1 220.0,14.1 228.0,16.0 236.0,20.4"/><circle cx="4.0" cy="35.6" r="3.4" fill="currentColor"/><circle cx="12.0" cy="35.9" r="3.4" fill="currentColor"/><circle cx="20.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="52.0" cy="33.1" r="3.4" fill="currentColor"/><circle cx="92.0" cy="18.9" r="3.4" fill="currentColor"/><circle cx="100.0" cy="14.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="14.0" r="3.4" fill="currentColor"/><circle cx="116.0" cy="12.1" r="3.4" fill="currentColor"/><circle cx="132.0" cy="8.4" r="3.4" fill="currentColor"/><circle cx="140.0" cy="6.9" r="3.4" fill="currentColor"/><circle cx="156.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="164.0" cy="7.0" r="3.4" fill="currentColor"/><circle cx="172.0" cy="7.8" r="3.4" fill="currentColor"/><circle cx="188.0" cy="9.1" r="3.4" fill="currentColor"/><circle cx="220.0" cy="14.1" r="3.4" fill="currentColor"/><circle cx="228.0" cy="16.0" r="3.4" fill="currentColor"/><circle cx="236.0" cy="20.4" r="3.4" fill="currentColor"/></svg></span><span class="score">28.7<span class="score-bar" aria-hidden="true"><span style="width:28.7%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 15.3M to 16.3M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Chappell Roan"><div class="cols"><span class="art" data-artist="chappell_roan"><img src="stickers/artists/chappell_roan.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">CR</span></span><span class="rank">32</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Chappell Roan"><span>Chappell Roan</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-18.9% momentum"><b>-18.9%</b></span><span class="metric named" tabindex="0" data-tip="The single is The Subway." aria-label="6.4% single"><b>6.4%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Good Luck, Babe!." aria-label="20.6% top song"><b>20.6%</b></span><span class="metric" aria-label="0.147 per listener"><b>0.147</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="73.0% catalogue"><b>73.0%</b></span><a class="metric" href="https://www.tiktok.com/@chappellroan" target="_blank" rel="noopener noreferrer" aria-label="64,700,000 likes. Open Chappell Roan on TikTok"><b>64.7M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Chappell Roan on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 33.7M to 40.6M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,8.8 20.0,10.9 52.0,18.6 92.0,27.6 100.0,28.0 108.0,28.0 116.0,28.4 132.0,29.9 140.0,30.7 156.0,32.1 164.0,32.3 172.0,32.7 188.0,33.3 220.0,34.9 228.0,35.2 236.0,36.0"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="8.8" r="3.4" fill="currentColor"/><circle cx="20.0" cy="10.9" r="3.4" fill="currentColor"/><circle cx="52.0" cy="18.6" r="3.4" fill="currentColor"/><circle cx="92.0" cy="27.6" r="3.4" fill="currentColor"/><circle cx="100.0" cy="28.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="28.0" r="3.4" fill="currentColor"/><circle cx="116.0" cy="28.4" r="3.4" fill="currentColor"/><circle cx="132.0" cy="29.9" r="3.4" fill="currentColor"/><circle cx="140.0" cy="30.7" r="3.4" fill="currentColor"/><circle cx="156.0" cy="32.1" r="3.4" fill="currentColor"/><circle cx="164.0" cy="32.3" r="3.4" fill="currentColor"/><circle cx="172.0" cy="32.7" r="3.4" fill="currentColor"/><circle cx="188.0" cy="33.3" r="3.4" fill="currentColor"/><circle cx="220.0" cy="34.9" r="3.4" fill="currentColor"/><circle cx="228.0" cy="35.2" r="3.4" fill="currentColor"/><circle cx="236.0" cy="36.0" r="3.4" fill="currentColor"/></svg></span><span class="score">27.2<span class="score-bar" aria-hidden="true"><span style="width:27.2%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 33.7M to 40.6M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Addison Rae"><div class="cols"><span class="art" data-artist="addison_rae"><img src="stickers/artists/addison_rae.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">AR</span></span><span class="rank">33</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Addison Rae"><span>Addison Rae</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-10.5% momentum"><b>-10.5%</b></span><span class="metric named" tabindex="0" data-tip="The single is Fame is a Gun." aria-label="46.8% single"><b>46.8%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Diet Pepsi." aria-label="28.7% top song"><b>28.7%</b></span><span class="metric" aria-label="0.124 per listener"><b>0.124</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="24.5% catalogue"><b>24.5%</b></span><a class="metric" href="https://www.tiktok.com/@addisonre" target="_blank" rel="noopener noreferrer" aria-label="979,900,000 likes. Open Addison Rae on TikTok"><b>979.9M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Addison Rae on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 13.7M to 14.8M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,8.0 20.0,10.0 52.0,17.2 92.0,31.5 100.0,34.0 108.0,34.0 116.0,34.0 132.0,35.1 140.0,36.0 156.0,32.5 164.0,30.2 172.0,27.1 188.0,24.3 220.0,15.2 228.0,13.7 236.0,10.6"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="8.0" r="3.4" fill="currentColor"/><circle cx="20.0" cy="10.0" r="3.4" fill="currentColor"/><circle cx="52.0" cy="17.2" r="3.4" fill="currentColor"/><circle cx="92.0" cy="31.5" r="3.4" fill="currentColor"/><circle cx="100.0" cy="34.0" r="3.4" fill="currentColor"/><circle cx="108.0" cy="34.0" r="3.4" fill="currentColor"/><circle cx="116.0" cy="34.0" r="3.4" fill="currentColor"/><circle cx="132.0" cy="35.1" r="3.4" fill="currentColor"/><circle cx="140.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="156.0" cy="32.5" r="3.4" fill="currentColor"/><circle cx="164.0" cy="30.2" r="3.4" fill="currentColor"/><circle cx="172.0" cy="27.1" r="3.4" fill="currentColor"/><circle cx="188.0" cy="24.3" r="3.4" fill="currentColor"/><circle cx="220.0" cy="15.2" r="3.4" fill="currentColor"/><circle cx="228.0" cy="13.7" r="3.4" fill="currentColor"/><circle cx="236.0" cy="10.6" r="3.4" fill="currentColor"/></svg></span><span class="score">21.9<span class="score-bar" aria-hidden="true"><span style="width:21.9%"></span></span></span></div><p class="spark-scale">17 captured days from 2026-11-21 to 2026-12-20, 13.7M to 14.8M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Tyla"><div class="cols"><span class="art" data-artist="tyla"><img src="stickers/artists/tyla.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">TY</span></span><span class="rank">34</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Tyla"><span>Tyla</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-9.9% momentum"><b>-9.9%</b></span><span class="metric named" tabindex="0" data-tip="The single is IS IT LOVE." aria-label="1.4% single"><b>1.4%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Water." aria-label="18.7% top song"><b>18.7%</b></span><span class="metric" aria-label="0.118 per listener"><b>0.118</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="79.8% catalogue"><b>79.8%</b></span><a class="metric" href="https://www.tiktok.com/@hernametyla" target="_blank" rel="noopener noreferrer" aria-label="401,200,000 likes. Open Tyla on TikTok"><b>401.2M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Tyla on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 21.0M to 21.8M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,6.0 12.0,8.8 20.0,11.2 52.0,17.2 92.0,19.8 108.0,20.3 116.0,19.3 132.0,18.1 140.0,17.2 164.0,19.1 172.0,19.4 188.0,19.2 220.0,22.8 228.0,26.8 236.0,36.0"/><circle cx="4.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="12.0" cy="8.8" r="3.4" fill="currentColor"/><circle cx="20.0" cy="11.2" r="3.4" fill="currentColor"/><circle cx="52.0" cy="17.2" r="3.4" fill="currentColor"/><circle cx="92.0" cy="19.8" r="3.4" fill="currentColor"/><circle cx="108.0" cy="20.3" r="3.4" fill="currentColor"/><circle cx="116.0" cy="19.3" r="3.4" fill="currentColor"/><circle cx="132.0" cy="18.1" r="3.4" fill="currentColor"/><circle cx="140.0" cy="17.2" r="3.4" fill="currentColor"/><circle cx="164.0" cy="19.1" r="3.4" fill="currentColor"/><circle cx="172.0" cy="19.4" r="3.4" fill="currentColor"/><circle cx="188.0" cy="19.2" r="3.4" fill="currentColor"/><circle cx="220.0" cy="22.8" r="3.4" fill="currentColor"/><circle cx="228.0" cy="26.8" r="3.4" fill="currentColor"/><circle cx="236.0" cy="36.0" r="3.4" fill="currentColor"/></svg></span><span class="score">20.7<span class="score-bar" aria-hidden="true"><span style="width:20.7%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 21.0M to 21.8M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+<li class="peer" data-name="Doechii"><div class="cols"><span class="art" data-artist="doechii"><img src="stickers/artists/doechii.jpg?v=1797879339" alt="" draggable="false" style="object-position:50.0% 22.0%;transform-origin:50.0% 22.0%;transform:scale(1.18)" onerror="this.remove()"><span class="buddy" aria-hidden="true">DO</span></span><span class="rank">35</span><button type="button" class="peer-toggle who" aria-expanded="false" aria-label="Show reach for Doechii"><span>Doechii</span><span class="caret" aria-hidden="true"></span></button><span class="metric down" aria-label="-8.9% momentum"><b>-8.9%</b></span><span class="metric named" tabindex="0" data-tip="The single is girl, get up. (feat. SZA)." aria-label="2.6% single"><b>2.6%</b></span><span class="metric named" tabindex="0" data-tip="The top song is Anxiety." aria-label="19.7% top song"><b>19.7%</b></span><span class="metric" aria-label="0.107 per listener"><b>0.107</b></span><span class="metric" aria-label="- sound videos"><b>-</b></span><span class="metric" aria-label="77.7% catalogue"><b>77.7%</b></span><a class="metric" href="https://www.tiktok.com/@iamdoechii_" target="_blank" rel="noopener noreferrer" aria-label="131,400,000 likes. Open Doechii on TikTok"><b>131.4M</b></a><span class="spark"><svg viewBox="0 0 240 42" role="img" aria-label="Monthly listeners for Doechii on captured days of the past month, 2026-11-21 to 2026-12-20, own scale 22.9M to 23.7M"><polyline fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="4.0,8.3 12.0,7.0 20.0,6.5 52.0,6.0 92.0,33.4 108.0,36.0 116.0,33.7 132.0,31.3 140.0,32.3 164.0,24.1 172.0,24.6 188.0,20.8 220.0,19.2 228.0,19.1 236.0,20.8"/><circle cx="4.0" cy="8.3" r="3.4" fill="currentColor"/><circle cx="12.0" cy="7.0" r="3.4" fill="currentColor"/><circle cx="20.0" cy="6.5" r="3.4" fill="currentColor"/><circle cx="52.0" cy="6.0" r="3.4" fill="currentColor"/><circle cx="92.0" cy="33.4" r="3.4" fill="currentColor"/><circle cx="108.0" cy="36.0" r="3.4" fill="currentColor"/><circle cx="116.0" cy="33.7" r="3.4" fill="currentColor"/><circle cx="132.0" cy="31.3" r="3.4" fill="currentColor"/><circle cx="140.0" cy="32.3" r="3.4" fill="currentColor"/><circle cx="164.0" cy="24.1" r="3.4" fill="currentColor"/><circle cx="172.0" cy="24.6" r="3.4" fill="currentColor"/><circle cx="188.0" cy="20.8" r="3.4" fill="currentColor"/><circle cx="220.0" cy="19.2" r="3.4" fill="currentColor"/><circle cx="228.0" cy="19.1" r="3.4" fill="currentColor"/><circle cx="236.0" cy="20.8" r="3.4" fill="currentColor"/></svg></span><span class="score">20.0<span class="score-bar" aria-hidden="true"><span style="width:20.0%"></span></span></span></div><p class="spark-scale">15 captured days from 2026-11-21 to 2026-12-20, 22.9M to 23.7M. Monthly listeners on this artist's own scale. Days that were not read are left open.</p></li>
+    </ol>
+  </div>
+  </div>
+  </div>
+</main>
+<script>
+(function () {
+  document.querySelectorAll(".peer-toggle").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var peer = button.closest(".peer");
+      var open = peer.classList.toggle("is-open");
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var pop = document.createElement("div");
+  pop.className = "tip-pop";
+  pop.setAttribute("role", "tooltip");
+  pop.hidden = true;
+  document.body.appendChild(pop);
+  function showTip(el) {
+    var text = el.getAttribute("data-tip");
+    if (!text) return;
+    pop.textContent = text;
+    pop.hidden = false;
+    var box = el.getBoundingClientRect();
+    var width = pop.offsetWidth;
+    var height = pop.offsetHeight;
+    var left = box.left + box.width / 2 - width / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - width - 8));
+    var top = box.top - height - 8;
+    if (top < 8) top = box.bottom + 8;
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+  }
+  function hideTip() { pop.hidden = true; }
+  document.addEventListener("mouseover", function (event) {
+    var tipEl = event.target.closest("[data-tip]");
+    if (tipEl) showTip(tipEl);
+  });
+  document.addEventListener("mouseout", function (event) {
+    var tipEl = event.target.closest("[data-tip]");
+    if (!tipEl) return;
+    var next = event.relatedTarget;
+    if (next && tipEl.contains(next)) return;
+    hideTip();
+  });
+  document.addEventListener("focusin", function (event) {
+    var tipEl = event.target.closest("[data-tip]");
+    if (tipEl) showTip(tipEl);
+  });
+  document.addEventListener("focusout", function (event) {
+    var tipEl = event.target.closest("[data-tip]");
+    if (tipEl) hideTip();
+  });
+  var search = document.querySelector(".artist-search");
+  if (search) {
+    search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase();
+      var shown = 0;
+      document.querySelectorAll(".rows .peer").forEach(function (peer) {
+        var name = (peer.getAttribute("data-name") || "").toLowerCase();
+        var match = !q || name.indexOf(q) !== -1;
+        peer.hidden = !match;
+        if (match) shown += 1;
+      });
+      var count = document.querySelector(".rank-count");
+      if (count) {
+        count.textContent = shown + " of " + count.getAttribute("data-total") + " artists";
+      }
+    });
+  }
+  var lockedArt = {"ariana_grande":{"x":75.72295439461458,"y":5.546600929174172,"s":1.18},"mariah_carey":{"x":51.635536171423155,"y":1.6435005214753033,"s":1.18},"olivia_rodrigo":{"x":28.553143073859864,"y":9.546221674409786,"s":1.18},"adele":{"x":55.974646716541976,"y":18.50872817955112,"s":1.3200000000000003}};
+  function clamp(value, low, high) { return Math.max(low, Math.min(high, value)); }
+  function artOf(key) {
+    var saved = lockedArt[key] || {};
+    return {
+      x: clamp(Number(saved.x == null ? 50 : saved.x), 0, 100),
+      y: clamp(Number(saved.y == null ? 22 : saved.y), 0, 100),
+      s: clamp(Number(saved.s == null ? 1.18 : saved.s), 1, 3)
+    };
+  }
+  function paintArt(frame) {
+    var img = frame.querySelector("img");
+    if (!img) return;
+    if (frame.closest(".podium-photo")) {
+      img.style.objectFit = "cover";
+      img.style.objectPosition = frame.getAttribute("data-artist") === "ariana_grande" ? "50% 8%" : "center";
+      img.style.transformOrigin = "center";
+      img.style.transform = "none";
+      return;
+    }
+    var pos = artOf(frame.getAttribute("data-artist"));
+    img.style.objectFit = "cover";
+    img.style.objectPosition = pos.x + "% " + pos.y + "%";
+    img.style.transformOrigin = pos.x + "% " + pos.y + "%";
+    img.style.transform = "scale(" + pos.s + ")";
+  }
+  document.querySelectorAll(".art[data-artist]").forEach(paintArt);
+  var chartRoot = document.querySelector(".top-reach[data-chart]");
+  if (chartRoot) {
+    var payload = JSON.parse(chartRoot.getAttribute("data-chart"));
+    var svg = chartRoot.querySelector("svg");
+    var mode = "absolute";
+    var hoverDot = null;
+    function parseDay(iso) {
+      var parts = iso.split("-");
+      return Date.UTC(+parts[0], +parts[1] - 1, +parts[2]);
+    }
+    function dayGap(a, b) {
+      return Math.round((parseDay(b) - parseDay(a)) / 86400000);
+    }
+    function compactCount(value) {
+      var scaled = value / 1000000;
+      if (Math.abs(value) >= 1000000) return scaled.toFixed(1).replace(/\.0$/, "") + "M";
+      return Math.round(value / 1000) + "K";
+    }
+    function shortDate(iso) {
+      var parts = iso.split("-");
+      var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      return Number(parts[2]) + " " + months[Number(parts[1]) - 1];
+    }
+    function longDate(iso) {
+      var parts = iso.split("-");
+      var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      return Number(parts[2]) + " " + months[Number(parts[1]) - 1] + " " + parts[0];
+    }
+    function plotted(point) {
+      return mode === "indexed" ? point.index : point.listeners;
+    }
+    function axisLabel(value) {
+      return mode === "indexed" ? String(Math.round(value)) : compactCount(value);
+    }
+    function axisTicks(low, high) {
+      var span = Math.max(high - low, mode === "indexed" ? 1 : 1000000);
+      var pad = span * 0.08;
+      var lo = low - pad;
+      var hi = high + pad;
+      var candidates;
+      var align = null;
+      if (mode === "indexed") {
+        candidates = [5, 10, 20, 25, 50];
+      } else {
+        var magnitude = Math.pow(10, Math.floor(Math.log10(span)));
+        var grain = magnitude / 2;
+        align = grain;
+        candidates = [1, 2, 3, 4, 5, 10].map(function (factor) { return grain * factor; });
+      }
+      var chosen = [];
+      for (var i = 0; i < candidates.length; i += 1) {
+        var step = candidates[i];
+        var start = align ? Math.floor(lo / align) * align : Math.floor(lo / step) * step;
+        while (start > lo) start -= step;
+        var ticks = [];
+        var value = start;
+        var guard = 0;
+        while (value < hi - step * 1e-6 && guard < 16) {
+          ticks.push(value);
+          value += step;
+          guard += 1;
+        }
+        ticks.push(value);
+        chosen = ticks;
+        if (ticks.length >= 3 && ticks.length <= 6 && ticks[0] <= lo && ticks[ticks.length - 1] >= hi - 1) {
+          break;
+        }
+      }
+      return chosen.map(function (tick) { return Math.round(tick); });
+    }
+    function tipText(series, point) {
+      var raw = Math.round(point.listeners).toLocaleString("en-US");
+      if (mode === "indexed") {
+        return series.name + " · " + longDate(point.date) + " · " + point.index.toFixed(1) + " index · " + raw + " monthly listeners";
+      }
+      return series.name + " · " + longDate(point.date) + " · " + raw + " monthly listeners";
+    }
+    function segments(points) {
+      var groups = [];
+      var current = [];
+      points.forEach(function (point, index) {
+        if (index && dayGap(points[index - 1].date, point.date) > 1) {
+          if (current.length) groups.push(current);
+          current = [];
+        }
+        current.push(point);
+      });
+      if (current.length) groups.push(current);
+      return groups;
+    }
+    function draw() {
+      if (!svg || !payload.series.length) return;
+      var box = svg.getBoundingClientRect();
+      var width = 720;
+      var measured = box.height > 80 ? box.height : 220;
+      var height = Math.max(180, Math.round(width * measured / Math.max(box.width, 1)));
+      var left = 58, right = 16, topPad = 14, bottom = 36;
+      var plotW = width - left - right;
+      var plotH = height - topPad - bottom;
+      var start = payload.start;
+      var end = payload.end;
+      var spanDays = Math.max(dayGap(start, end), 1);
+      var values = [];
+      payload.series.forEach(function (series) {
+        series.points.forEach(function (point) { values.push(plotted(point)); });
+      });
+      if (!values.length) return;
+      var low = Math.min.apply(null, values);
+      var high = Math.max.apply(null, values);
+      var yTicks = axisTicks(low, high);
+      var yMin = yTicks[0];
+      var yMax = yTicks[yTicks.length - 1];
+      var ySpan = Math.max(yMax - yMin, 1);
+      function xAt(iso) {
+        return left + plotW * dayGap(start, iso) / spanDays;
+      }
+      function yAt(value) {
+        return topPad + plotH * (1 - (value - yMin) / ySpan);
+      }
+      var bits = [];
+      yTicks.forEach(function (value) {
+        var y = yAt(value);
+        bits.push('<line class="top-reach-grid" x1="' + left.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (width - right).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>');
+        bits.push('<text class="top-reach-axis" x="' + (left - 8).toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + axisLabel(value) + "</text>");
+      });
+      payload.ticks.forEach(function (iso, index) {
+        var anchor = index === 0 ? "start" : (index === payload.ticks.length - 1 ? "end" : "middle");
+        bits.push('<text class="top-reach-axis" x="' + xAt(iso).toFixed(1) + '" y="' + (height - 12).toFixed(1) + '" text-anchor="' + anchor + '">' + shortDate(iso) + "</text>");
+      });
+      payload.series.forEach(function (series) {
+        var groups = segments(series.points);
+        for (var gap = 1; gap < groups.length; gap += 1) {
+          var before = groups[gap - 1][groups[gap - 1].length - 1];
+          var after = groups[gap][0];
+          bits.push('<line class="top-reach-gap" stroke="' + series.color + '" x1="' + xAt(before.date).toFixed(1) + '" y1="' + yAt(plotted(before)).toFixed(1) + '" x2="' + xAt(after.date).toFixed(1) + '" y2="' + yAt(plotted(after)).toFixed(1) + '"/>');
+        }
+        groups.forEach(function (group) {
+          if (group.length < 2) return;
+          var pts = group.map(function (point) {
+            return xAt(point.date).toFixed(1) + "," + yAt(plotted(point)).toFixed(1);
+          });
+          bits.push('<polyline class="top-reach-line" stroke="' + series.color + '" points="' + pts.join(" ") + '"/>');
+        });
+        if (series.points.length) {
+          var latest = series.points[series.points.length - 1];
+          bits.push('<circle class="top-reach-latest" cx="' + xAt(latest.date).toFixed(1) + '" cy="' + yAt(plotted(latest)).toFixed(1) + '" r="3.6" fill="' + series.color + '"/>');
+        }
+        series.points.forEach(function (point) {
+          bits.push('<circle class="top-reach-hit" cx="' + xAt(point.date).toFixed(1) + '" cy="' + yAt(plotted(point)).toFixed(1) + '" r="9" data-tip="' + tipText(series, point).replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '" data-series="' + series.key + '" data-date="' + point.date + '"/>');
+        });
+      });
+      bits.push('<circle class="top-reach-hover" cx="0" cy="0" r="4.2" fill="none" hidden="true"/>');
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      svg.innerHTML = bits.join("");
+      hoverDot = svg.querySelector(".top-reach-hover");
+    }
+    function showHover(hit) {
+      if (!hoverDot || !hit) return;
+      hoverDot.removeAttribute("hidden");
+      hoverDot.setAttribute("cx", hit.getAttribute("cx"));
+      hoverDot.setAttribute("cy", hit.getAttribute("cy"));
+      var series = payload.series.find(function (item) { return item.key === hit.getAttribute("data-series"); });
+      hoverDot.setAttribute("fill", series ? series.color : "var(--accent)");
+    }
+    function hideHover() {
+      if (hoverDot) hoverDot.setAttribute("hidden", "true");
+    }
+    chartRoot.querySelectorAll("[data-mode]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        mode = button.getAttribute("data-mode") === "indexed" ? "indexed" : "absolute";
+        chartRoot.querySelectorAll("[data-mode]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        hideHover();
+        draw();
+      });
+    });
+    svg.addEventListener("mouseover", function (event) {
+      var hit = event.target.closest(".top-reach-hit");
+      if (hit) showHover(hit);
+    });
+    svg.addEventListener("mouseout", function (event) {
+      var hit = event.target.closest(".top-reach-hit");
+      if (!hit) return;
+      var next = event.relatedTarget;
+      if (next && hit.contains(next)) return;
+      hideHover();
+    });
+    window.addEventListener("resize", draw);
+    draw();
+    requestAnimationFrame(draw);
+  }
+  var soundsPage = document.querySelector(".sounds-page");
+  if (soundsPage && soundsPage.querySelector("[data-sound-board]")) {
+    var soundView = "song";
+    var soundSearch = soundsPage.querySelector(".sounds-search");
+    var soundCount = soundsPage.querySelector(".sounds-count");
+    var soundEmpty = soundsPage.querySelector(".sound-empty");
+    function applySounds() {
+      var query = (soundSearch && soundSearch.value || "").trim().toLowerCase();
+      var shown = 0;
+      soundsPage.querySelectorAll("[data-sound-board]").forEach(function (board) {
+        var active = board.getAttribute("data-sound-board") === soundView;
+        board.hidden = !active;
+        board.querySelectorAll(".sound-row, .sound-artist").forEach(function (row) {
+          var hay = (row.getAttribute("data-search") || "").toLowerCase();
+          var match = !query || hay.indexOf(query) !== -1;
+          row.hidden = !active || !match;
+          if (active && match) shown += 1;
+        });
+      });
+      if (soundCount) {
+        var total = soundView === "artist"
+          ? Number(soundCount.getAttribute("data-artists") || 0)
+          : Number(soundCount.getAttribute("data-songs") || 0);
+        var noun = soundView === "artist" ? "artists" : "songs";
+        soundCount.textContent = shown + " of " + total + " " + noun;
+      }
+      if (soundEmpty) soundEmpty.hidden = shown !== 0;
+    }
+    soundsPage.querySelectorAll("[data-sound-view]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        soundView = button.getAttribute("data-sound-view") === "artist" ? "artist" : "song";
+        soundsPage.querySelectorAll("[data-sound-view]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        applySounds();
+      });
+    });
+    if (soundSearch) soundSearch.addEventListener("input", applySounds);
+    soundsPage.querySelectorAll(".sound-artist-main").forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (button.disabled) return;
+        var item = button.closest(".sound-artist");
+        var open = item.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+        var breakdown = item.querySelector(".sound-breakdown");
+        if (breakdown) breakdown.hidden = !open;
+      });
+    });
+    applySounds();
+  }
+})();
+</script>
+</body>
+</html>

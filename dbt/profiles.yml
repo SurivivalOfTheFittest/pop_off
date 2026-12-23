@@ -1,0 +1,11 @@
+pop_off_queens:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GOOGLE_CLOUD_PROJECT') }}"
+      dataset: "{{ env_var('BQ_DATASET', 'pop_off_queens') }}"
+      threads: 4
+      location: US
+      job_execution_timeout_seconds: 300

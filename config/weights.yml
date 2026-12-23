@@ -1,0 +1,30 @@
+# Machine source for index weights. dbt/seeds/index_weights.csv is checked against this file.
+# If a component is missing for any peer on a date, that component is dropped for the
+# whole peer set and the remaining weights are renormalized. See docs/methodology.md.
+
+schemes:
+  primary:
+    description: >
+      Consumption is the size of the day. Momentum is whether reach was already
+      moving before that day. Intensity is streams per listener, the activity
+      rate. Release heat is the larger of the configured single's share and the
+      biggest other lead song. The two are not added. Catalogue is the bench under the biggest older
+      song. Social heat is the TikTok video count.
+    weights:
+      consumption: 0.2631578947368421
+      momentum: 0.21052631578947367
+      intensity: 0.21052631578947367
+      release_heat: 0.15789473684210525
+      catalogue: 0.10526315789473684
+      social_heat: 0.05263157894736842
+  equal:
+    description: >
+      Sensitivity check. The five behavioural components share the same weight.
+      Social heat stays smaller than the behavioural components.
+    weights:
+      consumption: 0.18947368421052632
+      momentum: 0.18947368421052632
+      intensity: 0.18947368421052632
+      release_heat: 0.18947368421052632
+      catalogue: 0.18947368421052632
+      social_heat: 0.05263157894736842

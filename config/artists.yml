@@ -1,0 +1,506 @@
+# Peer set for the Artist Audience Engagement Index.
+# Spotify IDs were checked against live Kworb artist pages on 2026-12-04.
+# The single phrase below is the saved fallback. A run with Spotify credentials
+# looks up the newest lead song that is also a title on that day's Kworb page,
+# uses that phrase for matching, then discards the Spotify payload. A remix, a
+# live, a demo, or a later copy of an older title does not count.
+
+peer_set_name: pop_off_queens
+
+artists:
+  - artist_key: camila_cabello
+    name: Camila Cabello
+    role: peer
+    spotify_artist_id: 4nDoRrQiYLoBzwC5BhVJzF
+    kworb_youtube_slug: camilacabello
+    youtube_handle: camilacabello
+    latest_release:
+      title: Sweet Like Candy
+      released_on: "2026-11-20"
+      date_precision: day
+      title_contains:
+        - sweet like candy
+      note: "Grand Theft Auto VI: The Album. Publicly dated 20 Nov 2026."
+
+  - artist_key: sabrina_carpenter
+    name: Sabrina Carpenter
+    role: peer
+    spotify_artist_id: 74KM79TiuVKeVCqs8QtB0B
+    kworb_youtube_slug: sabrinacarpenter
+    youtube_handle: sabrinacarpenter
+    latest_release:
+      title: Such A Funny Way
+      released_on: "2025-12-24"
+      date_precision: day
+      title_contains:
+        - such a funny way
+      note: "Newest original song, the bonus track on Man's Best Friend, out 24 Dec 2025. Manchild (5 Jun 2025) is the earlier single. House Tour is an album track from 29 Aug 2025."
+
+  - artist_key: dua_lipa
+    name: Dua Lipa
+    role: peer
+    spotify_artist_id: 6M2wZ9GZgrQXHCFfjv46we
+    kworb_youtube_slug: dualipa
+    youtube_handle: dualipa
+    latest_release:
+      title: Go Easy
+      released_on: "2026-11-19"
+      date_precision: day
+      title_contains:
+        - go easy
+      note: "Grand Theft Auto VI: The Album. Publicly dated 19 Nov 2026."
+
+  - artist_key: billie_eilish
+    name: Billie Eilish
+    role: peer
+    spotify_artist_id: 6qqNVTkY8uBg9cP3Jd7DAH
+    kworb_youtube_slug: billieeilish
+    youtube_handle: billieeilish
+    latest_release:
+      title: BIRDS OF A FEATHER
+      released_on: "2024-05-17"
+      date_precision: day
+      title_contains:
+        - birds of a feather
+      note: >
+        No newer Billie Eilish single was confirmed from public coverage as of 2026-12-02.
+        Frontline is the lead ongoing track from HIT ME HARD AND SOFT (17 May 2024).
+        Other cuts, including other songs from that album, count as catalogue.
+
+  - artist_key: olivia_rodrigo
+    name: Olivia Rodrigo
+    role: peer
+    spotify_artist_id: 1McMsnEElThX1knmY4oliG
+    kworb_youtube_slug: oliviarodrigo
+    youtube_handle: oliviarodrigo
+    latest_release:
+      title: take me home (4 christmas)
+      released_on: "2026-11-05"
+      date_precision: day
+      title_contains:
+        - take me home (4 christmas)
+      note: "Holiday single, Spotify date 5 Nov 2026. The phrase does not match ballad of a homeschooled girl."
+
+  - artist_key: tate_mcrae
+    name: Tate McRae
+    role: peer
+    spotify_artist_id: 45dkTj5sMRSjrmBSBeiHym
+    kworb_youtube_slug: tatemcrae
+    youtube_handle: tatemcrae
+    latest_release:
+      title: Housewife
+      released_on: "2026-10-15"
+      date_precision: day
+      title_contains:
+        - housewife
+      note: "Spotify single date is 15 Oct 2026."
+
+  - artist_key: chappell_roan
+    name: Chappell Roan
+    role: peer
+    spotify_artist_id: 7GlBOeep6PqTfFi59PTUUN
+    kworb_youtube_slug:
+    youtube_handle: chappellroan
+    latest_release:
+      title: The Subway
+      released_on: "2025-08-01"
+      date_precision: day
+      title_contains:
+        - the subway
+      note: >
+        Latest solo title on the Kworb Spotify catalogue as of 2026-12-02.
+        expectations is Olivia Rodrigo's record and is not this frontline.
+        Kworb has no YouTube artist page for Chappell Roan. Social heat stays
+        out of the composite until every peer has a velocity, including her.
+
+  - artist_key: taylor_swift
+    name: Taylor Swift
+    role: peer
+    spotify_artist_id: 06HL4z0CvFAxyc27GXpf02
+    kworb_youtube_slug: taylorswift
+    youtube_handle: taylorswift
+    latest_release:
+      title: Patient Zero
+      released_on: "2026-10-16"
+      date_precision: day
+      title_contains:
+        - patient zero
+      note: "Spotify single date is 16 Oct 2026. The Fate of Ophelia is the older lead."
+
+  - artist_key: ariana_grande
+    name: Ariana Grande
+    role: peer
+    spotify_artist_id: 66CXWjxzNUsdJxJ2JdwvnR
+    kworb_youtube_slug: arianagrande
+    youtube_handle: arianagrande
+    latest_release:
+      title: petal
+      released_on: "2026-10-30"
+      date_precision: day
+      title_contains:
+        - petal
+      note: "Spotify single date is 30 Oct 2026. The petal album is 31 Jul 2026. A live of hate that i made you love me on 4 Dec 2026 is not a new song."
+
+  - artist_key: adele
+    name: Adele
+    role: peer
+    spotify_artist_id: 4dpARuHxo51G3z768sgnrY
+    kworb_youtube_slug: adele
+    youtube_handle: adele
+    latest_release:
+      title: Easy On Me
+      released_on: "2021-10-01"
+      date_precision: month
+      title_contains:
+        - easy on me
+      note: "No newer Adele title on the Kworb songs page. YouTube official-video month is 2021/10. The day is not pinned."
+
+  - artist_key: selena_gomez
+    name: Selena Gomez
+    role: peer
+    spotify_artist_id: 0C8ZW7ezQVs4URX5aX7Kqx
+    kworb_youtube_slug: selenagomez
+    youtube_handle: selenagomez
+    latest_release:
+      title: In The Dark
+      released_on: "2025-10-20"
+      date_precision: day
+      title_contains:
+        - in the dark
+      note: "From Nobody Wants This season 2, out 20 Oct 2025. Ojos Tristes is the March 2025 song and is older. Te Olvido is benny blanco's record."
+
+  - artist_key: julia_michaels
+    name: Julia Michaels
+    role: peer
+    spotify_artist_id: 0ZED1XzwlLHW4ZaG4lOT6m
+    kworb_youtube_slug: juliamichaels
+    youtube_handle: juliamichaels
+    latest_release:
+      title: No Heartbreak's Killed Me Yet
+      released_on: "2025-09-19"
+      date_precision: day
+      title_contains:
+        - "no heartbreak's killed me yet"
+      note: "Newest solo single, out 19 Sep 2025. Later credits are features on other artists' songs."
+
+  - artist_key: addison_rae
+    name: Addison Rae
+    role: peer
+    spotify_artist_id: 4gvjmrtzydbMpyJaXUtwvP
+    kworb_youtube_slug:
+    youtube_handle: addisonrae
+    latest_release:
+      title: Fame is a Gun
+      released_on: "2025-05-30"
+      date_precision: day
+      title_contains:
+        - fame is a gun
+      note: "Newest single, out 30 May 2025. Kworb has no YouTube artist page, so the slug is null."
+
+  - artist_key: zara_larsson
+    name: Zara Larsson
+    role: peer
+    spotify_artist_id: 1Xylc3o4UrD53lo9CvFvVg
+    kworb_youtube_slug: zaralarsson
+    youtube_handle: zaralarsson
+    latest_release:
+      title: Fast Emotion
+      released_on: "2026-11-19"
+      date_precision: day
+      title_contains:
+        - fast emotion
+      note: "From Grand Theft Auto VI: The Album, out 19 Nov 2026."
+
+  - artist_key: miley_cyrus
+    name: Miley Cyrus
+    role: peer
+    spotify_artist_id: 5YGY8feqx7naU7z4HrwZM6
+    kworb_youtube_slug: mileycyrus
+    youtube_handle: mileycyrus
+    latest_release:
+      title: Bass Persuades
+      released_on: "2026-09-03"
+      date_precision: day
+      title_contains:
+        - bass persuades
+      note: "Single date is 3 Sep 2026. The album is 18 Sep 2026. Cold Blooded and You, both demos from 23 Oct 2026, are not this single."
+
+  - artist_key: adela
+    name: ADÉLA
+    role: peer
+    spotify_artist_id: 2qanRMyA5bNuTvz1dK45OP
+    kworb_youtube_slug:
+    youtube_handle: adela
+    latest_release:
+      title: Nicole Kidman
+      released_on: "2026-09-04"
+      date_precision: day
+      title_contains:
+        - nicole kidman
+      note: "From Prima. Released 4 Sep 2026. The TikTok sound is Nicole Kidman. Kworb has no YouTube artist page."
+
+  - artist_key: katseye
+    name: KATSEYE
+    role: peer
+    spotify_artist_id: 3c0gDdb9lhnHGFtP4prQpn
+    kworb_youtube_slug:
+    youtube_handle: katseye
+    latest_release:
+      title: Unloveu
+      released_on: "2026-10-13"
+      date_precision: day
+      title_contains:
+        - unloveu
+      note: "Store dates are 13–14 Oct 2026. Kworb has no YouTube artist page."
+
+  - artist_key: raye
+    name: RAYE
+    role: peer
+    spotify_artist_id: 5KKpBU5eC2tJDzf0wmlRp2
+    kworb_youtube_slug:
+    youtube_handle: raye
+    latest_release:
+      title: Joy.
+      released_on: "2026-09-07"
+      date_precision: day
+      title_contains:
+        - joy.
+      note: "Released 7 Sep 2026, inside the four-month TikTok window. No sound page is configured. Kworb has no YouTube artist page."
+
+  - artist_key: olivia_dean
+    name: Olivia Dean
+    role: peer
+    spotify_artist_id: 00x1fYSGhdqScXBRpSj3DW
+    kworb_youtube_slug:
+    youtube_handle: oliviadean
+    latest_release:
+      title: Baby Steps
+      released_on: "2025-09-26"
+      date_precision: day
+      title_contains:
+        - baby steps
+      note: "Album track from The Art of Loving, digitally out 26 Sep 2025. Italian radio date is 31 Jul 2026. Kworb has no YouTube artist page."
+
+  - artist_key: sienna_spiro
+    name: Sienna Spiro
+    role: peer
+    spotify_artist_id: 02gSuSAWEdWa5UOvqzjX6v
+    kworb_youtube_slug:
+    youtube_handle: siennaspiro
+    latest_release:
+      title: The End Of The World
+      released_on: "2026-12-04"
+      date_precision: day
+      title_contains:
+        - the end of the world
+      note: "From Avengers: Doomsday, out 4 Dec 2026. Kworb has no YouTube artist page."
+
+  - artist_key: jade
+    name: JADE
+    role: peer
+    spotify_artist_id: 24b0qNYNgeOfpP5rbljIB3
+    kworb_youtube_slug:
+    youtube_handle: jade
+    latest_release:
+      title: Into The Deep (Seas Cry)
+      released_on: "2026-10-06"
+      date_precision: day
+      title_contains:
+        - into the deep
+      note: "With Hans Zimmer, from Blue Planet III, out 6 Oct 2026. Angel Of My Dreams 222 came out 11 Dec 2026 and is not on the Kworb songs page yet, so it is not the phrase. Kworb has no YouTube artist page."
+
+  - artist_key: tyla
+    name: Tyla
+    role: peer
+    spotify_artist_id: 3SozjO3Lat463tQICI9LcE
+    kworb_youtube_slug:
+    youtube_handle: tyla
+    latest_release:
+      title: IS IT LOVE
+      released_on: "2026-06-18"
+      date_precision: day
+      title_contains:
+        - is it love
+      note: "Released 18 Jun 2026. Kworb also lists a different track called IS IT. Kworb has no YouTube artist page."
+
+  - artist_key: doja_cat
+    name: Doja Cat
+    role: peer
+    spotify_artist_id: 5cj0lLjcoR7YOSnhnX0Po5
+    kworb_youtube_slug: dojacat
+    youtube_handle: dojacat
+    latest_release:
+      title: Jealous Type
+      released_on: "2025-08-21"
+      date_precision: day
+      title_contains:
+        - jealous type
+      note: "Her newest lead single on the Kworb page. Okayyy (26 May 2026) is a Latto song she features on."
+
+  - artist_key: doechii
+    name: Doechii
+    role: peer
+    spotify_artist_id: 4E2rKHVDssGJm2SCDOMMJB
+    kworb_youtube_slug:
+    youtube_handle: doechii
+    latest_release:
+      title: girl, get up.
+      released_on: "2025-12-30"
+      date_precision: day
+      title_contains:
+        - girl, get up
+      note: "With SZA, out 30 Dec 2025. RUNWAY (10 Apr 2026) is a Lady Gaga song she features on. Kworb has no YouTube artist page."
+
+  - artist_key: megan_thee_stallion
+    name: Megan Thee Stallion
+    role: peer
+    spotify_artist_id: 181bsRPaVXVlUKXrxwZfHK
+    kworb_youtube_slug: megantheestallion
+    youtube_handle: megantheestallion
+    latest_release:
+      title: Tina Tuesday
+      released_on: "2026-10-24"
+      date_precision: day
+      title_contains:
+        - tina tuesday
+      note: "Spotify titles the 24 Oct 2026 release Tina Tuesday Freestyles. The Kworb songs page lists Tina Tuesday. Inside the four-month TikTok window. No sound page is configured."
+
+  - artist_key: ella_langley
+    name: Ella Langley
+    role: peer
+    spotify_artist_id: 6BRxQ8cD3eqnrVj6WKDok8
+    kworb_youtube_slug:
+    youtube_handle: ellalangley
+    latest_release:
+      title: Here Then We're Gone
+      released_on: "2026-11-13"
+      date_precision: day
+      title_contains:
+        - here then we're gone
+      note: "From The Hunger Games: Sunrise on the Reaping, out 13 Nov 2026. Inside the four-month TikTok window. No sound page is configured. Kworb has no YouTube artist page."
+
+  - artist_key: kehlani
+    name: Kehlani
+    role: peer
+    spotify_artist_id: 0cGUm45nv7Z6M6qdXYQGTX
+    kworb_youtube_slug: kehlani
+    youtube_handle: kehlani
+    latest_release:
+      title: Shoulda Never
+      released_on: "2026-04-23"
+      date_precision: day
+      title_contains:
+        - shoulda never
+      note: "With USHER, out 23 Apr 2026. Folded is the bigger older song and is not this frontline."
+
+  - artist_key: mariah_carey
+    name: Mariah Carey
+    role: peer
+    spotify_artist_id: 4iHNK0tOyZPYnBU7nGAgpQ
+    kworb_youtube_slug: mariahcarey
+    youtube_handle: mariahcarey
+    latest_release:
+      title: Here For It All
+      released_on: "2025-09-26"
+      date_precision: day
+      title_contains:
+        - here for it all
+      note: "Title track of the album, out 26 Sep 2025. Type Dangerous (6 Jun 2025) and Sugar Sweet (25 Jul 2025) are earlier songs from the same album. Later Spotify listings are a Christmas collection, the 1994 single, remixes of older songs, and a live. Didn't Mean To Turn You On with Rochelle Jordan (20 Aug 2026) is a new version of the 2001 Glitter song."
+
+  - artist_key: sza
+    name: SZA
+    role: peer
+    spotify_artist_id: 7tYKF4w9nC0nq9CsPZTHyP
+    kworb_youtube_slug: sza
+    youtube_handle: sza
+    latest_release:
+      title: Save The Day
+      released_on: "2026-02-20"
+      date_precision: day
+      title_contains:
+        - save the day
+      note: "From Hoppers, out 20 Feb 2026. Newer credits on the page are features on other artists' songs."
+
+  - artist_key: kelly_clarkson
+    name: Kelly Clarkson
+    role: peer
+    spotify_artist_id: 3BmGtnKgCSGYIUhmivXKWX
+    kworb_youtube_slug: kellyclarkson
+    youtube_handle: kellyclarkson
+    latest_release:
+      title: I'd Be Lyin'
+      released_on: "2026-07-17"
+      date_precision: day
+      title_contains:
+        - i'd be lyin
+      note: "Released 17 Jul 2026, before the four-month TikTok window. Underneath the Tree is the Christmas catalogue song and is not this frontline."
+
+  - artist_key: rihanna
+    name: Rihanna
+    role: peer
+    spotify_artist_id: 5pKCCKE2ajJHZ9KAiaK11H
+    kworb_youtube_slug: rihanna
+    youtube_handle: rihanna
+    latest_release:
+      title: Friend Of Mine
+      released_on: "2025-05-16"
+      date_precision: day
+      title_contains:
+        - friend of mine
+      note: "From the Smurfs movie, out 16 May 2025. It is the newest lead title on the Kworb page."
+
+  - artist_key: ashe
+    name: Ashe
+    role: peer
+    spotify_artist_id: 6P5NO5hzJbuOqSdyPB7SJM
+    kworb_youtube_slug:
+    youtube_handle: ashe
+    latest_release:
+      title: The Girl Of Your Dreams
+      released_on: "2026-10-16"
+      date_precision: day
+      title_contains:
+        - the girl of your dreams
+      note: "Title track of the album, out 16 Oct 2026. Stop The Wedding! (7 Aug) and Funeral (3 Sep) are earlier singles on the same album. The 15 Oct piano demo is Stop The Wedding!. Kworb has no YouTube artist page."
+
+  - artist_key: demi_lovato
+    name: Demi Lovato
+    role: peer
+    spotify_artist_id: 6S2OmqARrzebs0tKUEyXyp
+    kworb_youtube_slug: demilovato
+    youtube_handle: demilovato
+    latest_release:
+      title: Love Controller
+      released_on: "2026-04-24"
+      date_precision: day
+      title_contains:
+        - love controller
+      note: "From It's Not That Deep (Unless You Want It To Be), out 24 Apr 2026. Low Rise Jeans is the 17 Apr 2026 single and is older. Fantasy and Joshua Tree on that album are features. Outside the four-month TikTok window."
+
+  - artist_key: charli_xcx
+    name: Charli XCX
+    role: peer
+    spotify_artist_id: 25uiPmTg16RbhZWAqwLBy5
+    kworb_youtube_slug: charlixcx
+    youtube_handle: charlixcx
+    latest_release:
+      title: Card Declined
+      released_on: "2026-07-24"
+      date_precision: day
+      title_contains:
+        - card declined
+      note: "From Music, Fashion, Film, out 24 Jul 2026. Camera is the 21 Jul 2026 single and is older. Danceteria Afterhours (24 Sep 2026) is Madonna's song. Outside the four-month TikTok window."
+
+  - artist_key: lana_del_rey
+    name: Lana Del Rey
+    role: peer
+    spotify_artist_id: 00FQb4jTyendYWaN8pK0wa
+    kworb_youtube_slug: lanadelrey
+    youtube_handle: lanadelrey
+    latest_release:
+      title: First Light
+      released_on: "2026-04-16"
+      date_precision: day
+      title_contains:
+        - first light
+      note: "James Bond game song, Spotify date 16 Apr 2026. Calico Christmas came out 4 Dec 2026 and is not on the Kworb songs page yet, so it is not the phrase. Lies is Zach Bryan's record."

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+.firebase/
+
+# Local warehouse and fetched pages. Do not publish raw Kworb or chart dumps.
+data/
+
+.env
+
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/

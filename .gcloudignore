@@ -1,0 +1,15 @@
+.gcloudignore
+.git
+.gitignore
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+data/
+.env
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dashboard/

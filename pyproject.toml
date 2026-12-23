@@ -1,0 +1,30 @@
+[project]
+name = "pop-off-queens"
+version = "0.1.0"
+description = "Artist Audience Engagement Index for a pop peer set."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "google-cloud-bigquery>=3.25",
+  "PyYAML>=6",
+  "curl_cffi>=0.12",
+]
+
+[project.optional-dependencies]
+dbt = ["dbt-core>=1.8,<2", "dbt-bigquery>=1.8,<2"]
+warehouse = ["google-cloud-bigquery>=3.25"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pop-off-queens = "pop_off_queens.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,75 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: "{{ env_var('BQ_DATASET', 'pop_off_queens') }}"
+    description: >
+      Daily snapshots from the Python ingestion. snapshot_date is the partition.
+      Reloading a date deletes that date and inserts it again. artist_key is the
+      cluster column when the same tables are created in BigQuery.
+    tables:
+      - name: spotify_track_snapshots
+        description: One row per track on the Kworb Spotify songs page. Not redistributed.
+        columns:
+          - name: snapshot_date
+            description: Kworb "Last updated" date on the songs page. A rerun of the same date replaces the partition.
+          - name: artist_key
+            description: Stable peer-set key, not the display name.
+          - name: track_title
+            description: Title as published by Kworb, feature star removed. is_feature carries that flag.
+          - name: streams_daily
+            description: Kworb daily stream column for the track.
+          - name: is_feature
+            description: True when Kworb marks the row as a feature with a leading asterisk.
+      - name: spotify_artist_totals
+        description: The summary block on the Kworb songs page. streams_daily is the total daily row, not a sum we invented.
+        columns:
+          - name: streams_daily
+            description: Artist daily streams from the Kworb summary, used as the consumption level.
+          - name: streams_total
+            description: Lifetime streams on the Kworb page. Stored, not scored. Career length is not current engagement.
+      - name: spotify_listener_snapshots
+        description: >
+          Monthly listeners. source is kworb for the live page aligned to the songs-page date,
+          or wayback for an archived capture of the same table. The index joins only source = kworb.
+        columns:
+          - name: monthly_listeners
+            description: Spotify monthly listeners, a 28-day reach stock.
+          - name: listeners_daily_change
+            description: Kworb's published one-day listener change. A diagnostic, not an index input.
+          - name: source
+            description: kworb or wayback.
+      - name: youtube_artist_totals
+        description: Kworb YouTube artist header. daily_avg is the social-heat velocity.
+        columns:
+          - name: daily_avg
+            description: Kworb current daily average views for the artist.
+      - name: youtube_video_snapshots
+        description: Per-video rows from the Kworb YouTube artist page. Yesterday's views are a cross-check, not the scored metric.
+      - name: artist_dim
+        description: Peer-set dimension loaded from config/artists.yml on every run.
+        columns:
+          - name: latest_release_title
+            description: Saved frontline release from config. Kworb does not provide release dates. Spotify is not used to store this field.
+          - name: role
+            description: peer. Every artist in the set is a peer.
+      - name: frontline_rules
+        description: Lowercase phrases. A track is frontline when any phrase is contained in the title.
+        columns:
+          - name: phrase
+            description: Case-insensitive substring matched to track_title.
+      - name: tiktok_sound_snapshots
+        description: >
+          One row per single released in the four months before the snapshot.
+          video_count is the number on that song's TikTok sound page, and null
+          until the page has been read. An artist with no single in the window
+          has no row.
+        columns:
+          - name: video_count
+            description: >
+              Videos shown on this song's TikTok sound page. One page, one count.
+          - name: is_index_sound
+            description: >
+              Every stored row is a recent single and is included in the artist total.
+          - name: matched_sounds
+            description: 1 when a sound page URL is stored, otherwise 0.
