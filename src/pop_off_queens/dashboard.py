@@ -117,14 +117,36 @@ def _mast(current: str, when: str) -> str:
 </header>"""
 
 
+SITE_URL = "https://mahi-pop-off.web.app"
+PAGE_SHARE = {
+    "ranking": ("index.html", "Daily pop chart of streaming reach, momentum and fan engagement across 35 artists."),
+    "sounds": ("sounds.html", "TikTok sound leaderboard behind the Pop Off rankings."),
+    "methodology": ("methodology.html", "How the Pop Off score is calculated."),
+}
+
+
 def _html_page(current: str, page_name: str, body: str, when: str) -> str:
+    path, description = PAGE_SHARE[current]
+    page_url = f"{SITE_URL}/{path}"
+    image_url = f"{SITE_URL}/og.png"
+    title = f"Pop Off — {page_name}"
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="night-purple">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pop Off — {page_name}</title>
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{page_url}">
+<meta property="og:image" content="{image_url}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{image_url}">
 <script>
 {_theme_boot_script()}
 </script>
